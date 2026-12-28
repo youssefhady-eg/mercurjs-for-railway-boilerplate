@@ -15,6 +15,7 @@ import {
   ShoppingCart,
   SquaresPlus,
   Tag,
+  Trophy,
   Users,
 } from "@medusajs/icons";
 import { Avatar, Divider, DropdownMenu, Text, clx } from "@medusajs/ui";
@@ -315,6 +316,41 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
       icon: <ChatBubble />,
       label: t("messages.domain"),
       to: "/messages",
+    },
+    {
+      icon: <Trophy />,
+      label: t("auctions.nav.title"),
+      to: "/auctions/entry-fees",
+      items: [
+        {
+          label: t("auctions.nav.entryFees"),
+          to: "/auctions/entry-fees",
+        },
+        {
+          label: t("auctions.nav.tierPurchases"),
+          to: "/auctions/tier-purchases",
+        },
+        {
+          label: t("auctions.nav.disputes"),
+          to: "/auctions/disputes",
+        },
+        {
+          label: t("auctions.nav.ledger"),
+          to: "/auctions/ledger",
+        },
+        {
+          label: t("auctions.nav.settings"),
+          to: "/auctions/settings",
+        },
+        {
+          label: t("auctions.nav.vendorBilling"),
+          to: "/auctions/vendor-billing",
+        },
+        {
+          label: t("auctions.nav.list"),
+          to: "/auctions",
+        },
+      ],
     },
   ];
 };

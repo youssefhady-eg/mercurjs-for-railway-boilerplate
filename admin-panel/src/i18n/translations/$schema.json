@@ -12051,6 +12051,1250 @@
       },
       "required": ["domain"],
       "additionalProperties": false
+    },
+    "auctions": {
+      "type": "object",
+      "properties": {
+        "nav": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "entryFees": {
+              "type": "string"
+            },
+            "tierPurchases": {
+              "type": "string"
+            },
+            "disputes": {
+              "type": "string"
+            },
+            "ledger": {
+              "type": "string"
+            },
+            "settings": {
+              "type": "string"
+            },
+            "vendorBilling": {
+              "type": "string"
+            },
+            "list": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "entryFees",
+            "tierPurchases",
+            "disputes",
+            "ledger",
+            "settings",
+            "vendorBilling",
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        "common": {
+          "type": "object",
+          "properties": {
+            "actions": {
+              "type": "string"
+            },
+            "all": {
+              "type": "string"
+            },
+            "auctionId": {
+              "type": "string"
+            },
+            "cancel": {
+              "type": "string"
+            },
+            "close": {
+              "type": "string"
+            },
+            "created": {
+              "type": "string"
+            },
+            "disabled": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "string"
+            },
+            "errorTitle": {
+              "type": "string"
+            },
+            "notProvided": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "notePlaceholder": {
+              "type": "string"
+            },
+            "processing": {
+              "type": "string"
+            },
+            "productId": {
+              "type": "string"
+            },
+            "refresh": {
+              "type": "string"
+            },
+            "refreshing": {
+              "type": "string"
+            },
+            "retry": {
+              "type": "string"
+            },
+            "saveChanges": {
+              "type": "string"
+            },
+            "saving": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "actions",
+            "all",
+            "auctionId",
+            "cancel",
+            "close",
+            "created",
+            "disabled",
+            "enabled",
+            "errorTitle",
+            "notProvided",
+            "note",
+            "notePlaceholder",
+            "processing",
+            "productId",
+            "refresh",
+            "refreshing",
+            "retry",
+            "saveChanges",
+            "saving",
+            "status",
+            "vat"
+          ],
+          "additionalProperties": false
+        },
+        "errors": {
+          "type": "object",
+          "properties": {
+            "generic": {
+              "type": "string"
+            },
+            "codes": {
+              "type": "object",
+              "properties": {
+                "invalid_entry_fee_status": {
+                  "type": "string"
+                },
+                "entry_fee_payment_not_found": {
+                  "type": "string"
+                },
+                "invalid_reason": {
+                  "type": "string"
+                },
+                "invalid_status": {
+                  "type": "string"
+                },
+                "invalid_tier_purchase_status": {
+                  "type": "string"
+                },
+                "tier_purchase_not_found": {
+                  "type": "string"
+                },
+                "invalid_tier": {
+                  "type": "string"
+                },
+                "invalid_duration_kind": {
+                  "type": "string"
+                },
+                "invalid_transfer_reference": {
+                  "type": "string"
+                },
+                "invalid_tier_target": {
+                  "type": "string"
+                },
+                "product_auction_mismatch": {
+                  "type": "string"
+                },
+                "product_or_auction_required": {
+                  "type": "string"
+                },
+                "seller_not_found": {
+                  "type": "string"
+                },
+                "product_not_found": {
+                  "type": "string"
+                },
+                "auction_not_found": {
+                  "type": "string"
+                },
+                "invalid_decision": {
+                  "type": "string"
+                },
+                "invalid_note": {
+                  "type": "string"
+                },
+                "dispute_not_found": {
+                  "type": "string"
+                },
+                "invalid_dispute_status": {
+                  "type": "string"
+                },
+                "invalid_ledger_type": {
+                  "type": "string"
+                },
+                "invalid_ledger_status": {
+                  "type": "string"
+                },
+                "invalid_actor_type": {
+                  "type": "string"
+                },
+                "invalid_source_type": {
+                  "type": "string"
+                },
+                "invalid_date_range": {
+                  "type": "string"
+                },
+                "invalid_from": {
+                  "type": "string"
+                },
+                "invalid_to": {
+                  "type": "string"
+                },
+                "unknown_setting": {
+                  "type": "string"
+                },
+                "invalid_setting": {
+                  "type": "string"
+                },
+                "invalid_tier_price": {
+                  "type": "string"
+                },
+                "invalid_tier_slot_cap": {
+                  "type": "string"
+                },
+                "entry_fee_out_of_bounds": {
+                  "type": "string"
+                },
+                "duration_out_of_bounds": {
+                  "type": "string"
+                },
+                "invalid_base_listing_free": {
+                  "type": "string"
+                },
+                "seller_id_required": {
+                  "type": "string"
+                },
+                "auction_not_cancellable": {
+                  "type": "string"
+                },
+                "unauthorized": {
+                  "type": "string"
+                },
+                "forbidden": {
+                  "type": "string"
+                },
+                "not_found": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "invalid_entry_fee_status",
+                "entry_fee_payment_not_found",
+                "invalid_reason",
+                "invalid_status",
+                "invalid_tier_purchase_status",
+                "tier_purchase_not_found",
+                "invalid_tier",
+                "invalid_duration_kind",
+                "invalid_transfer_reference",
+                "invalid_tier_target",
+                "product_auction_mismatch",
+                "product_or_auction_required",
+                "seller_not_found",
+                "product_not_found",
+                "auction_not_found",
+                "invalid_decision",
+                "invalid_note",
+                "dispute_not_found",
+                "invalid_dispute_status",
+                "invalid_ledger_type",
+                "invalid_ledger_status",
+                "invalid_actor_type",
+                "invalid_source_type",
+                "invalid_date_range",
+                "invalid_from",
+                "invalid_to",
+                "unknown_setting",
+                "invalid_setting",
+                "invalid_tier_price",
+                "invalid_tier_slot_cap",
+                "entry_fee_out_of_bounds",
+                "duration_out_of_bounds",
+                "invalid_base_listing_free",
+                "seller_id_required",
+                "auction_not_cancellable",
+                "unauthorized",
+                "forbidden",
+                "not_found"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": ["generic", "codes"],
+          "additionalProperties": false
+        },
+        "statuses": {
+          "type": "object",
+          "properties": {
+            "pending": {
+              "type": "string"
+            },
+            "pending_confirmation": {
+              "type": "string"
+            },
+            "confirmed": {
+              "type": "string"
+            },
+            "waived": {
+              "type": "string"
+            },
+            "refunded": {
+              "type": "string"
+            },
+            "requested": {
+              "type": "string"
+            },
+            "paid_confirmed": {
+              "type": "string"
+            },
+            "active": {
+              "type": "string"
+            },
+            "queued": {
+              "type": "string"
+            },
+            "expired": {
+              "type": "string"
+            },
+            "revoked": {
+              "type": "string"
+            },
+            "rejected": {
+              "type": "string"
+            },
+            "open": {
+              "type": "string"
+            },
+            "upheld": {
+              "type": "string"
+            },
+            "resolved": {
+              "type": "string"
+            },
+            "draft": {
+              "type": "string"
+            },
+            "scheduled": {
+              "type": "string"
+            },
+            "live": {
+              "type": "string"
+            },
+            "ended": {
+              "type": "string"
+            },
+            "winner_pending": {
+              "type": "string"
+            },
+            "winner_confirmed": {
+              "type": "string"
+            },
+            "shipped": {
+              "type": "string"
+            },
+            "completed": {
+              "type": "string"
+            },
+            "no_sale": {
+              "type": "string"
+            },
+            "reserve_not_met": {
+              "type": "string"
+            },
+            "cancelled": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pending",
+            "pending_confirmation",
+            "confirmed",
+            "waived",
+            "refunded",
+            "requested",
+            "paid_confirmed",
+            "active",
+            "queued",
+            "expired",
+            "revoked",
+            "rejected",
+            "open",
+            "upheld",
+            "resolved",
+            "draft",
+            "scheduled",
+            "live",
+            "ended",
+            "winner_pending",
+            "winner_confirmed",
+            "shipped",
+            "completed",
+            "no_sale",
+            "reserve_not_met",
+            "cancelled"
+          ],
+          "additionalProperties": false
+        },
+        "entryFees": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            },
+            "auctionProduct": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "string"
+            },
+            "transferReference": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "tabs": {
+              "type": "object",
+              "properties": {
+                "pending": {
+                  "type": "string"
+                },
+                "confirmed": {
+                  "type": "string"
+                },
+                "waived": {
+                  "type": "string"
+                },
+                "rejected": {
+                  "type": "string"
+                },
+                "refunded": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pending",
+                "confirmed",
+                "waived",
+                "rejected",
+                "refunded"
+              ],
+              "additionalProperties": false
+            },
+            "confirm": {
+              "type": "string"
+            },
+            "reject": {
+              "type": "string"
+            },
+            "waive": {
+              "type": "string"
+            },
+            "confirmTitle": {
+              "type": "string"
+            },
+            "confirmDescription": {
+              "type": "string"
+            },
+            "rejectTitle": {
+              "type": "string"
+            },
+            "rejectDescription": {
+              "type": "string"
+            },
+            "waiveTitle": {
+              "type": "string"
+            },
+            "waiveDescription": {
+              "type": "string"
+            },
+            "confirmSuccess": {
+              "type": "string"
+            },
+            "rejectSuccess": {
+              "type": "string"
+            },
+            "waiveSuccess": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "customer",
+            "auctionProduct",
+            "amount",
+            "transferReference",
+            "empty",
+            "tabs",
+            "confirm",
+            "reject",
+            "waive",
+            "confirmTitle",
+            "confirmDescription",
+            "rejectTitle",
+            "rejectDescription",
+            "waiveTitle",
+            "waiveDescription",
+            "confirmSuccess",
+            "rejectSuccess",
+            "waiveSuccess"
+          ],
+          "additionalProperties": false
+        },
+        "tierPurchases": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "statusFilter": {
+              "type": "string"
+            },
+            "assign": {
+              "type": "string"
+            },
+            "assignTitle": {
+              "type": "string"
+            },
+            "assignDescription": {
+              "type": "string"
+            },
+            "assignRequired": {
+              "type": "string"
+            },
+            "assignSuccess": {
+              "type": "string"
+            },
+            "vendor": {
+              "type": "string"
+            },
+            "selectVendor": {
+              "type": "string"
+            },
+            "product": {
+              "type": "string"
+            },
+            "selectProduct": {
+              "type": "string"
+            },
+            "tier": {
+              "type": "string"
+            },
+            "tierLabel": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "transferReferencePlaceholder": {
+              "type": "string"
+            },
+            "seller": {
+              "type": "string"
+            },
+            "productAuction": {
+              "type": "string"
+            },
+            "tierDuration": {
+              "type": "string"
+            },
+            "price": {
+              "type": "string"
+            },
+            "slots": {
+              "type": "string"
+            },
+            "occupancy": {
+              "type": "string"
+            },
+            "queuedCount": {
+              "type": "string"
+            },
+            "queuePosition": {
+              "type": "string"
+            },
+            "assignedBy": {
+              "type": "string"
+            },
+            "auctionId": {
+              "type": "string"
+            },
+            "confirmPayment": {
+              "type": "string"
+            },
+            "revoke": {
+              "type": "string"
+            },
+            "confirmTitle": {
+              "type": "string"
+            },
+            "confirmDescription": {
+              "type": "string"
+            },
+            "revokeTitle": {
+              "type": "string"
+            },
+            "revokeDescription": {
+              "type": "string"
+            },
+            "confirmSuccess": {
+              "type": "string"
+            },
+            "revokeSuccess": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "statusFilter",
+            "assign",
+            "assignTitle",
+            "assignDescription",
+            "assignRequired",
+            "assignSuccess",
+            "vendor",
+            "selectVendor",
+            "product",
+            "selectProduct",
+            "tier",
+            "tierLabel",
+            "duration",
+            "transferReferencePlaceholder",
+            "seller",
+            "productAuction",
+            "tierDuration",
+            "price",
+            "slots",
+            "occupancy",
+            "queuedCount",
+            "queuePosition",
+            "assignedBy",
+            "auctionId",
+            "confirmPayment",
+            "revoke",
+            "confirmTitle",
+            "confirmDescription",
+            "revokeTitle",
+            "revokeDescription",
+            "confirmSuccess",
+            "revokeSuccess",
+            "empty"
+          ],
+          "additionalProperties": false
+        },
+        "disputes": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "statusFilter": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "auction": {
+              "type": "string"
+            },
+            "openedBy": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "view": {
+              "type": "string"
+            },
+            "viewAndDecide": {
+              "type": "string"
+            },
+            "detailTitle": {
+              "type": "string"
+            },
+            "detailDescription": {
+              "type": "string"
+            },
+            "evidenceText": {
+              "type": "string"
+            },
+            "evidenceFiles": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "decidedBy": {
+              "type": "string"
+            },
+            "refundDueAt": {
+              "type": "string"
+            },
+            "decideHeading": {
+              "type": "string"
+            },
+            "decisionLabel": {
+              "type": "string"
+            },
+            "uphold": {
+              "type": "string"
+            },
+            "reject": {
+              "type": "string"
+            },
+            "decide": {
+              "type": "string"
+            },
+            "confirmTitle": {
+              "type": "string"
+            },
+            "confirmUpheldDescription": {
+              "type": "string"
+            },
+            "confirmRejectedDescription": {
+              "type": "string"
+            },
+            "decideSuccess": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "statusFilter",
+            "id",
+            "auction",
+            "openedBy",
+            "reason",
+            "empty",
+            "view",
+            "viewAndDecide",
+            "detailTitle",
+            "detailDescription",
+            "evidenceText",
+            "evidenceFiles",
+            "decision",
+            "decidedBy",
+            "refundDueAt",
+            "decideHeading",
+            "decisionLabel",
+            "uphold",
+            "reject",
+            "decide",
+            "confirmTitle",
+            "confirmUpheldDescription",
+            "confirmRejectedDescription",
+            "decideSuccess"
+          ],
+          "additionalProperties": false
+        },
+        "ledger": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "readOnlyNotice": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "fromDate": {
+              "type": "string"
+            },
+            "toDate": {
+              "type": "string"
+            },
+            "clearFilters": {
+              "type": "string"
+            },
+            "actor": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "referenceNote": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "pageTotals": {
+              "type": "string"
+            },
+            "totalsHint": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "readOnlyNotice",
+            "type",
+            "fromDate",
+            "toDate",
+            "clearFilters",
+            "actor",
+            "amount",
+            "source",
+            "referenceNote",
+            "empty",
+            "pageTotals",
+            "totalsHint"
+          ],
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "saveSuccess": {
+              "type": "string"
+            },
+            "noChanges": {
+              "type": "string"
+            },
+            "noChangesToast": {
+              "type": "string"
+            },
+            "changesPending": {
+              "type": "string"
+            },
+            "tierTitle": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "object",
+              "properties": {
+                "entryFee": {
+                  "type": "string"
+                },
+                "entryFeeHint": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "string"
+                },
+                "durationHint": {
+                  "type": "string"
+                },
+                "tiers": {
+                  "type": "string"
+                },
+                "tiersHint": {
+                  "type": "string"
+                },
+                "other": {
+                  "type": "string"
+                },
+                "otherHint": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entryFee",
+                "entryFeeHint",
+                "duration",
+                "durationHint",
+                "tiers",
+                "tiersHint",
+                "other",
+                "otherHint"
+              ],
+              "additionalProperties": false
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "default": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "string"
+                },
+                "max": {
+                  "type": "string"
+                },
+                "slotCap": {
+                  "type": "string"
+                },
+                "price_per_auction": {
+                  "type": "string"
+                },
+                "price_24h": {
+                  "type": "string"
+                },
+                "price_72h": {
+                  "type": "string"
+                },
+                "price_7d": {
+                  "type": "string"
+                },
+                "disputeRefundDays": {
+                  "type": "string"
+                },
+                "suspensionThreshold": {
+                  "type": "string"
+                },
+                "baseListingFreeDefault": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "default",
+                "min",
+                "max",
+                "slotCap",
+                "price_per_auction",
+                "price_24h",
+                "price_72h",
+                "price_7d",
+                "disputeRefundDays",
+                "suspensionThreshold",
+                "baseListingFreeDefault"
+              ],
+              "additionalProperties": false
+            },
+            "hints": {
+              "type": "object",
+              "properties": {
+                "entry_fee": {
+                  "type": "object",
+                  "properties": {
+                    "default": {
+                      "type": "string"
+                    },
+                    "min": {
+                      "type": "string"
+                    },
+                    "max": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["default", "min", "max"],
+                  "additionalProperties": false
+                },
+                "auction": {
+                  "type": "object",
+                  "properties": {
+                    "duration": {
+                      "type": "object",
+                      "properties": {
+                        "min_days": {
+                          "type": "string"
+                        },
+                        "max_days": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["min_days", "max_days"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["duration"],
+                  "additionalProperties": false
+                },
+                "tier": {
+                  "type": "object",
+                  "properties": {
+                    "slotCap": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["slotCap", "price"],
+                  "additionalProperties": false
+                },
+                "dispute": {
+                  "type": "object",
+                  "properties": {
+                    "refund_days": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["refund_days"],
+                  "additionalProperties": false
+                },
+                "bidder": {
+                  "type": "object",
+                  "properties": {
+                    "suspension_threshold": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["suspension_threshold"],
+                  "additionalProperties": false
+                },
+                "baseListingFreeDefault": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry_fee",
+                "auction",
+                "tier",
+                "dispute",
+                "bidder",
+                "baseListingFreeDefault"
+              ],
+              "additionalProperties": false
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "string"
+                },
+                "invalid_integer": {
+                  "type": "string"
+                },
+                "must_be_non_negative": {
+                  "type": "string"
+                },
+                "entry_fee_out_of_bounds": {
+                  "type": "string"
+                },
+                "duration_out_of_bounds": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "required",
+                "invalid_integer",
+                "must_be_non_negative",
+                "entry_fee_out_of_bounds",
+                "duration_out_of_bounds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "saveSuccess",
+            "noChanges",
+            "noChangesToast",
+            "changesPending",
+            "tierTitle",
+            "sections",
+            "fields",
+            "hints",
+            "validation"
+          ],
+          "additionalProperties": false
+        },
+        "vendorBilling": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "noReadEndpoint": {
+              "type": "string"
+            },
+            "vendor": {
+              "type": "string"
+            },
+            "contact": {
+              "type": "string"
+            },
+            "baseListingFree": {
+              "type": "string"
+            },
+            "lastUpdated": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "toggleAria": {
+              "type": "string"
+            },
+            "updateSuccess": {
+              "type": "string"
+            },
+            "showingPartial": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "noReadEndpoint",
+            "vendor",
+            "contact",
+            "baseListingFree",
+            "lastUpdated",
+            "empty",
+            "toggleAria",
+            "updateSuccess",
+            "showingPartial"
+          ],
+          "additionalProperties": false
+        },
+        "list": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "apiLimitation": {
+              "type": "string"
+            },
+            "statusFilter": {
+              "type": "string"
+            },
+            "auction": {
+              "type": "string"
+            },
+            "product": {
+              "type": "string"
+            },
+            "seller": {
+              "type": "string"
+            },
+            "currentPrice": {
+              "type": "string"
+            },
+            "bidCount": {
+              "type": "string"
+            },
+            "winner": {
+              "type": "string"
+            },
+            "deadline": {
+              "type": "string"
+            },
+            "winnerDeadline": {
+              "type": "string"
+            },
+            "cancel": {
+              "type": "string"
+            },
+            "cancelTitle": {
+              "type": "string"
+            },
+            "cancelDescription": {
+              "type": "string"
+            },
+            "cancelSuccess": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "apiLimitation",
+            "statusFilter",
+            "auction",
+            "product",
+            "seller",
+            "currentPrice",
+            "bidCount",
+            "winner",
+            "deadline",
+            "winnerDeadline",
+            "cancel",
+            "cancelTitle",
+            "cancelDescription",
+            "cancelSuccess",
+            "empty"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "nav",
+        "common",
+        "errors",
+        "statuses",
+        "entryFees",
+        "tierPurchases",
+        "disputes",
+        "ledger",
+        "settings",
+        "vendorBilling",
+        "list"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -12116,7 +13360,8 @@
     "configuration",
     "algolia",
     "commission",
-    "commissionLines"
+    "commissionLines",
+    "auctions"
   ],
   "additionalProperties": false
 }
