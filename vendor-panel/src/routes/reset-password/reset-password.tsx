@@ -8,31 +8,14 @@ import * as z from "zod"
 import { useState } from "react"
 import { decodeToken } from "react-jwt"
 import { Form } from "../../components/common/form"
+import { LanguageSwitcher } from "../../components/common/language-switcher/language-switcher"
+import { PasswordInput } from "../../components/common/password-input/password-input"
 import { LogoBox } from "../../components/common/logo-box"
 import { i18n } from "../../components/utilities/i18n"
 import {
   useResetPasswordForEmailPass,
   useUpdateProviderForEmailPass,
 } from "../../hooks/api/auth"
-
-const ResetPasswordInstructionsSchema = z.object({
-  email: z.string().email(),
-})
-
-const ResetPasswordSchema = z
-  .object({
-    password: z.string().min(1),
-    repeat_password: z.string().min(1),
-  })
-  .superRefine(({ password, repeat_password }, ctx) => {
-    if (password !== repeat_password) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: i18n.t("resetPassword.passwordMismatch"),
-        path: ["repeat_password"],
-      })
-    }
-  })
 
 const ResetPasswordTokenSchema = z.object({
   entity_id: z.string(),
@@ -59,7 +42,8 @@ const InvalidResetToken = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
+      <LanguageSwitcher />
       <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
@@ -96,6 +80,21 @@ const InvalidResetToken = () => {
 
 const ChooseNewPassword = ({ token }: { token: string }) => {
   const { t } = useTranslation()
+
+  const ResetPasswordSchema = z
+    .object({
+      password: z.string().min(1, t("resetPassword.passwordRequired")),
+      repeat_password: z.string().min(1, t("resetPassword.passwordRequired")),
+    })
+    .superRefine(({ password, repeat_password }, ctx) => {
+      if (password !== repeat_password) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: t("resetPassword.passwordMismatch"),
+          path: ["repeat_password"],
+        })
+      }
+    })
 
   const [showAlert, setShowAlert] = useState(false)
 
@@ -143,7 +142,8 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   }
 
   return (
-    <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+      <LanguageSwitcher />
       <div className="m-4 flex w-full max-w-[280px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
@@ -167,9 +167,8 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                     return (
                       <Form.Item>
                         <Form.Control>
-                          <Input
+                          <PasswordInput
                             autoComplete="new-password"
-                            type="password"
                             {...field}
                             placeholder={t("resetPassword.newPassword")}
                           />
@@ -186,9 +185,8 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                     return (
                       <Form.Item>
                         <Form.Control>
-                          <Input
+                          <PasswordInput
                             autoComplete="off"
-                            type="password"
                             {...field}
                             placeholder={t("resetPassword.repeatNewPassword")}
                           />
@@ -241,6 +239,10 @@ export const ResetPassword = () => {
 
   const token = searchParams.get("token")
 
+  const ResetPasswordInstructionsSchema = z.object({
+    email: z.string().email(t("resetPassword.emailInvalid")),
+  })
+
   const form = useForm<z.infer<typeof ResetPasswordInstructionsSchema>>({
     resolver: zodResolver(ResetPasswordInstructionsSchema),
     defaultValues: {
@@ -272,7 +274,8 @@ export const ResetPassword = () => {
   }
 
   return (
-    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
+      <LanguageSwitcher />
       <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-4 flex flex-col items-center">

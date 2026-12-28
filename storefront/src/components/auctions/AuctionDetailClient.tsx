@@ -6,6 +6,7 @@ import { Button } from "@/components/atoms"
 import { ProductGallery } from "@/components/organisms"
 import {
   formatAuctionString,
+  formatBidCount,
   getAuctionErrorMessage,
   getAuctionStrings,
 } from "@/lib/auction-strings"
@@ -15,6 +16,7 @@ import {
   formatEgp,
   formatRelativeTime,
   isEndedOutcomeStatus,
+  localizeCondition,
   paymentArrangementLabel,
 } from "@/lib/auction-format"
 import {
@@ -302,7 +304,10 @@ export const AuctionDetailClient = ({
 
   const title = product?.title || strings.detail.productFallback
   const sellerName = product?.seller?.name || strings.detail.sellerFallback
-  const condition = extractCondition(product?.description)
+  const condition = localizeCondition(
+    extractCondition(product?.description),
+    locale
+  )
   const galleryImages = product?.images?.length
     ? product.images
     : product?.thumbnail
@@ -514,7 +519,7 @@ export const AuctionDetailClient = ({
                 </span>
                 {auction.shipping_fee !== null &&
                 auction.shipping_fee !== undefined
-                  ? formatEgp(auction.shipping_fee)
+                  ? formatEgp(auction.shipping_fee, locale)
                   : strings.detail.noShippingFee}
               </p>
             </div>
@@ -527,13 +532,11 @@ export const AuctionDetailClient = ({
                   {strings.detail.currentPrice}
                 </p>
                 <p className="heading-md text-primary">
-                  {formatEgp(auction.current_price)}
+                  {formatEgp(auction.current_price, locale)}
                 </p>
               </div>
               <p className="label-sm text-secondary">
-                {formatAuctionString(strings.detail.bidCount, {
-                  count: auction.bid_count,
-                })}
+                {formatBidCount(auction.bid_count, strings, "detail")}
               </p>
             </div>
 
@@ -543,7 +546,7 @@ export const AuctionDetailClient = ({
                   {strings.detail.minNextBid}
                 </p>
                 <p className="label-md text-primary">
-                  {formatEgp(auction.min_next_bid)}
+                  {formatEgp(auction.min_next_bid, locale)}
                 </p>
               </div>
               <div>
@@ -551,7 +554,7 @@ export const AuctionDetailClient = ({
                   {strings.detail.increment}
                 </p>
                 <p className="label-md text-primary">
-                  {formatEgp(auction.increment)}
+                  {formatEgp(auction.increment, locale)}
                 </p>
               </div>
               <div>
@@ -559,7 +562,7 @@ export const AuctionDetailClient = ({
                   {strings.detail.entryFee}
                 </p>
                 <p className="label-md text-primary">
-                  {formatEgp(auction.entry_fee)}
+                  {formatEgp(auction.entry_fee, locale)}
                 </p>
                 <p className="label-sm text-secondary">
                   {strings.detail.vatIncluded}
@@ -650,8 +653,8 @@ export const AuctionDetailClient = ({
                     onClick={openBuyNowFlow}
                     disabled={buyNowDisabled}
                   >
-                    {strings.detail.buyNow} ·{" "}
-                    {formatEgp(auction.buy_now_price ?? 0)}
+                    {strings.detail.buyNow} —{" "}
+                    {formatEgp(auction.buy_now_price ?? 0, locale)}
                   </Button>
                 )}
               </div>
@@ -713,13 +716,22 @@ export const AuctionDetailClient = ({
                 className="flex flex-wrap items-center justify-between gap-2 py-3"
               >
                 <div>
-                  <p className="label-md text-primary">{bid.bidder_label}</p>
+                  <p className="label-md text-primary">
+                    {(() => {
+                      const masked = /^Bidder #(\d+)$/.exec(bid.bidder_label)
+                      return masked
+                        ? formatAuctionString(strings.detail.bidderNumber, {
+                            number: masked[1],
+                          })
+                        : bid.bidder_label
+                    })()}
+                  </p>
                   <p className="label-sm text-secondary" suppressHydrationWarning>
                     {formatRelativeTime(bid.created_at, strings, nowMs)}
                   </p>
                 </div>
                 <p className="label-md font-medium text-primary">
-                  {formatEgp(bid.amount)}
+                  {formatEgp(bid.amount, locale)}
                 </p>
               </div>
             ))}

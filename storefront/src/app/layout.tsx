@@ -1,16 +1,23 @@
 import type { Metadata } from "next"
-import { Funnel_Display } from "next/font/google"
+import { Funnel_Display, IBM_Plex_Sans_Arabic } from "next/font/google"
 import { headers } from "next/headers"
 import "./globals.css"
 import { Toaster } from "@medusajs/ui"
 import Head from "next/head"
 import { retrieveCart } from "@/lib/data/cart"
 import { Providers } from "./providers"
+import { LocaleDirectionSync } from "@/components/molecules/LocaleDirectionSync/LocaleDirectionSync"
 
 const funnelDisplay = Funnel_Display({
   variable: "--font-funnel-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+})
+
+const arabicFont = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
@@ -121,8 +128,9 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://api.mercurjs.com" />
       </Head>
       <body
-        className={`${funnelDisplay.className} antialiased bg-primary text-secondary relative`}
+        className={`${funnelDisplay.className} ${arabicFont.variable} antialiased bg-primary text-secondary relative`}
       >
+        <LocaleDirectionSync />
         <Providers cart={cart}>{children}</Providers>
         <Toaster position="top-right" />
       </body>

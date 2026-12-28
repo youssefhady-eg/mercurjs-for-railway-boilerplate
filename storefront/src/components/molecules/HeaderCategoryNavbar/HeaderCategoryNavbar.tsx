@@ -2,7 +2,9 @@
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { cn } from "@/lib/utils"
+import { useParams } from "next/navigation"
 import { Button } from "@/components/atoms"
+import { localizeCategoryName } from "@/lib/storefront-i18n"
 
 export const HeaderCategoryNavbar = ({
   categories,
@@ -11,6 +13,9 @@ export const HeaderCategoryNavbar = ({
   categories: HttpTypes.StoreProductCategory[]
   onClose?: (state: boolean) => void
 }) => {
+  const params = useParams()
+  const locale = typeof params?.locale === "string" ? params.locale : undefined
+
   return (
     <nav className="flex items-center flex-col p-1 gap-1">
       {categories?.map(({ id, handle, name }) => (
@@ -20,7 +25,9 @@ export const HeaderCategoryNavbar = ({
           onClick={() => (onClose ? onClose(false) : null)}
           className={cn("label-md uppercase w-full")}
         >
-          <Button className="w-full rounded-sm">{name}</Button>
+          <Button className="w-full rounded-sm">
+            {localizeCategoryName(name, handle, locale)}
+          </Button>
         </LocalizedClientLink>
       ))}
     </nav>

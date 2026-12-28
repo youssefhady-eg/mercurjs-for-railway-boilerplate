@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { LocalizedTablePagination } from "../../../components/localization/localized-table-pagination"
 
 import { History } from "@medusajs/icons";
 import type { ProductDTO } from "@medusajs/types";
@@ -22,6 +24,7 @@ import { ProductSummaryDetail } from "@routes/requests/request-product-list/comp
 const PAGE_SIZE = 20;
 
 export const RequestProductList = () => {
+  const { t } = useTranslation();
   const [currentFilter, setCurrentFilter] = useState<FilterState>("");
   const [currentPage, setCurrentPage] = useState<number>(0);
 
@@ -46,7 +49,7 @@ export const RequestProductList = () => {
     <Container>
       <div className="flex items-center justify-between px-6 py-4">
         <div>
-          <Heading>Product requests</Heading>
+          <Heading>{t("requests.list.titles.request_product_list")}</Heading>
           <ProductSummaryDetail
             request={detailRequest}
             open={detailOpen}
@@ -62,16 +65,16 @@ export const RequestProductList = () => {
         </div>
       </div>
       <div className="flex size-full flex-col overflow-hidden">
-        {isLoading && <Text>Loading...</Text>}
+        {isLoading && <Text>{t("requests.list.loading")}</Text>}
         <Table>
           <Table.Header>
             <Table.Row>
-              <Table.HeaderCell>Product</Table.HeaderCell>
-              <Table.HeaderCell>Submitted By</Table.HeaderCell>
-              <Table.HeaderCell>Variants</Table.HeaderCell>
-              <Table.HeaderCell>Date</Table.HeaderCell>
-              <Table.HeaderCell>Status</Table.HeaderCell>
-              <Table.HeaderCell>Actions</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.product")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.submittedBy")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.variants")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.date")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.status")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.actions")}</Table.HeaderCell>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -86,7 +89,7 @@ export const RequestProductList = () => {
             })}
           </Table.Body>
         </Table>
-        <Table.Pagination
+        <LocalizedTablePagination
           canNextPage={PAGE_SIZE * (currentPage + 1) < count!}
           canPreviousPage={currentPage > 0}
           previousPage={() => {
@@ -112,6 +115,7 @@ const ProductRequestsRow = ({
   request: AdminRequest;
   handleDetail: (request: AdminRequest) => void;
 }) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const requestData = request.data as ProductDTO;
 
@@ -120,8 +124,9 @@ const ProductRequestsRow = ({
       <Table.Cell>{requestData.title}</Table.Cell>
       <Table.Cell>{request.seller?.name}</Table.Cell>
       <Table.Cell>
-        {requestData.variants?.length || 0}
-        {" variant(s)"}
+        {t("requests.list.variantsCount", {
+          count: requestData.variants?.length || 0,
+        })}
       </Table.Cell>
       <Table.Cell>
         <div className="flex items-center gap-2">

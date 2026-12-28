@@ -101,17 +101,27 @@ async function getHomeCategories(): Promise<CategoryTile[]> {
   }
 }
 
-export const HomeCategories = async ({ heading }: { heading: string }) => {
+export const HomeCategories = async ({
+  heading,
+  locale,
+}: {
+  heading: string
+  locale?: string
+}) => {
   const categories = await getHomeCategories()
 
   return (
     <section className="bg-primary py-8 w-full">
       <div className="mb-6">
-        <h2 className="heading-lg text-primary uppercase">{heading}</h2>
+        <h2 className="heading-lg text-primary uppercase text-start">{heading}</h2>
       </div>
       <Carousel
         items={categories.map((category) => (
-          <CategoryCard key={category.id} category={category} />
+          <CategoryCard
+            key={category.id}
+            category={category}
+            locale={locale}
+          />
         ))}
       />
     </section>

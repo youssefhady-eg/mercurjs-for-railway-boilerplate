@@ -47,31 +47,31 @@ export const UserDropdown = ({
           <div className="p-1">
             <div className="lg:w-[200px]">
               <h3 className="uppercase heading-xs border-b p-4">
-                Your account
+                {strings.nav.yourAccount}
               </h3>
             </div>
-            <NavigationItem href="/user/orders">Orders</NavigationItem>
+            <NavigationItem href="/user/orders">{strings.nav.orders}</NavigationItem>
             <NavigationItem href="/user/bids">{strings.nav.myBids}</NavigationItem>
             <NavigationItem href="/user/messages" className="relative">
-              Messages
+              {strings.nav.messages}
               {Boolean(unreads?.length) && (
                 <Badge className="absolute top-3 left-24 w-4 h-4 p-0">
                   {unreads?.length}
                 </Badge>
               )}
             </NavigationItem>
-            <NavigationItem href="/user/returns">Returns</NavigationItem>
-            <NavigationItem href="/user/addresses">Addresses</NavigationItem>
-            <NavigationItem href="/user/reviews">Reviews</NavigationItem>
-            <NavigationItem href="/user/wishlist">Wishlist</NavigationItem>
+            <NavigationItem href="/user/returns">{strings.nav.returns}</NavigationItem>
+            <NavigationItem href="/user/addresses">{strings.nav.addresses}</NavigationItem>
+            <NavigationItem href="/user/reviews">{strings.nav.reviews}</NavigationItem>
+            <NavigationItem href="/user/wishlist">{strings.nav.wishlist}</NavigationItem>
             <Divider />
-            <NavigationItem href="/user/settings">Settings</NavigationItem>
-            <LogoutButton />
+            <NavigationItem href="/user/settings">{strings.nav.settings}</NavigationItem>
+            <LogoutButton>{strings.nav.logout}</LogoutButton>
           </div>
         ) : (
           <div className="p-1">
-            <NavigationItem href="/user">Login</NavigationItem>
-            <NavigationItem href="/user/register">Register</NavigationItem>
+            <NavigationItem href="/user">{strings.nav.login}</NavigationItem>
+            <NavigationItem href="/user/register">{strings.nav.register}</NavigationItem>
           </div>
         )}
       </Dropdown>

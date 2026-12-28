@@ -154,8 +154,8 @@ button:disabled svg path {
 
 /* Arabic / RTL */
 html[dir="rtl"] body {
-  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI",
-    Tahoma, sans-serif;
+  font-family: var(--font-arabic), "IBM Plex Sans Arabic", "Noto Sans Arabic",
+    "Segoe UI", Tahoma, sans-serif;
 }
 html[dir="rtl"] .text-left {
   text-align: right;

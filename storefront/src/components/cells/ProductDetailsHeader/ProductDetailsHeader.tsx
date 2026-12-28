@@ -13,6 +13,7 @@ import { WishlistButton } from "../WishlistButton/WishlistButton"
 import { Wishlist } from "@/types/wishlist"
 import { toast } from "@/lib/helpers/toast"
 import { useCartContext } from "@/components/providers"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 const optionsAsKeymap = (
   variantOptions: HttpTypes.StoreProductVariant["options"]
@@ -44,9 +45,11 @@ export const ProductDetailsHeader = ({
   const { onAddToCart, cart } = useCartContext()
   const [isAdding, setIsAdding] = useState(false)
   const { allSearchParams } = useGetAllSearchParams()
+  const strings = getStorefrontStrings(locale)
 
   const { cheapestVariant, cheapestPrice } = getProductPrice({
     product,
+    locale,
   })
 
   // Check if product has any valid prices in current region
@@ -79,6 +82,7 @@ export const ProductDetailsHeader = ({
   const { variantPrice } = getProductPrice({
     product,
     variantId,
+    locale,
   })
 
   const variantStock =
@@ -124,8 +128,8 @@ export const ProductDetailsHeader = ({
       })
     } catch (error) {
       toast.error({
-        title: "Error adding to cart",
-        description: "Some variant does not have the required inventory",
+        title: strings.product.errorAddingToCart,
+        description: strings.product.errorAddingToCartDescription,
       })
     } finally {
       setIsAdding(false)
@@ -139,7 +143,7 @@ export const ProductDetailsHeader = ({
           <h2 className="label-md text-secondary">
             {/* {product?.brand || "No brand"} */}
           </h2>
-          <h1 className="heading-lg text-primary">{product.title}</h1>
+          <h1 className="heading-lg text-primary text-start">{product.title}</h1>
           <div className="mt-2 flex gap-2 items-center">
             {hasAnyPrice && variantPrice ? (
               <>
@@ -155,7 +159,7 @@ export const ProductDetailsHeader = ({
               </>
             ) : (
               <span className="label-md text-secondary pt-2 pb-4">
-                Not available in your region
+                {strings.product.notAvailableInRegion}
               </span>
             )}
           </div>
@@ -182,10 +186,10 @@ export const ProductDetailsHeader = ({
         size="large"
       >
         {!hasAnyPrice
-          ? "NOT AVAILABLE IN YOUR REGION"
+          ? strings.product.notAvailableInRegion
           : variantStock && variantHasPrice
-          ? "ADD TO CART"
-          : "OUT OF STOCK"}
+          ? strings.product.addToCart
+          : strings.product.outOfStock}
       </Button>
       {/* Seller message */}
 

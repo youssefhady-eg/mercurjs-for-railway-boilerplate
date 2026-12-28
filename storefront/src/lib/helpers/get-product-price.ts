@@ -3,7 +3,7 @@ import { getPercentageDiff } from "./get-precentage-diff"
 import { convertToLocale } from "./money"
 import { BaseHit, Hit } from "instantsearch.js"
 
-export const getPricesForVariant = (variant: any) => {
+export const getPricesForVariant = (variant: any, locale?: string) => {
   if (
     !variant?.calculated_price?.calculated_amount_with_tax &&
     !variant?.calculated_price?.calculated_amount
@@ -17,10 +17,12 @@ export const getPricesForVariant = (variant: any) => {
       calculated_price: convertToLocale({
         amount: variant.calculated_price.calculated_amount,
         currency_code: variant.calculated_price.currency_code,
+        locale,
       }),
       calculated_price_without_tax: convertToLocale({
         amount: variant.calculated_price.calculated_amount_without_tax,
         currency_code: variant.calculated_price.currency_code,
+        locale,
       }),
       calculated_price_without_tax_number:
         variant.calculated_price.calculated_amount_without_tax,
@@ -28,6 +30,7 @@ export const getPricesForVariant = (variant: any) => {
       original_price: convertToLocale({
         amount: variant.calculated_price.original_amount,
         currency_code: variant.calculated_price.currency_code,
+        locale,
       }),
       currency_code: variant.calculated_price.currency_code,
       price_type: variant.calculated_price.calculated_price.price_list_type,
@@ -44,10 +47,12 @@ export const getPricesForVariant = (variant: any) => {
     calculated_price: convertToLocale({
       amount: variant.calculated_price.calculated_amount_with_tax,
       currency_code: variant.calculated_price.currency_code,
+      locale,
     }),
     calculated_price_without_tax: convertToLocale({
       amount: variant.calculated_price.calculated_amount_without_tax,
       currency_code: variant.calculated_price.currency_code,
+      locale,
     }),
     calculated_price_without_tax_number:
       variant.calculated_price.calculated_amount_without_tax,
@@ -55,6 +60,7 @@ export const getPricesForVariant = (variant: any) => {
     original_price: convertToLocale({
       amount: variant.calculated_price.original_amount_with_tax,
       currency_code: variant.calculated_price.currency_code,
+      locale,
     }),
     currency_code: variant.calculated_price.currency_code,
     price_type: variant.calculated_price.calculated_price.price_list_type,
@@ -68,9 +74,11 @@ export const getPricesForVariant = (variant: any) => {
 export function getProductPrice({
   product,
   variantId,
+  locale,
 }: {
   product: Hit<HttpTypes.StoreProduct> | Partial<Hit<BaseHit>>
   variantId?: string
+  locale?: string
 }) {
   if (!product || !product.id) {
     throw new Error("No product provided")
@@ -99,7 +107,7 @@ export function getProductPrice({
 
     const variant: any = cheapestVariant()
 
-    return getPricesForVariant(variant)
+    return getPricesForVariant(variant, locale)
   }
 
   const variantPrice = () => {
@@ -115,7 +123,7 @@ export function getProductPrice({
       return null
     }
 
-    return getPricesForVariant(variant)
+    return getPricesForVariant(variant, locale)
   }
 
   return {

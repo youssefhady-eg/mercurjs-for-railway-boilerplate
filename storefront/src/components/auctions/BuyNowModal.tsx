@@ -62,11 +62,11 @@ export const BuyNowModal = ({
           <p className="label-sm text-secondary">
             {strings.buyNow.priceLabel}
           </p>
-          <p className="heading-md text-primary">{formatEgp(price)}</p>
+          <p className="heading-md text-primary">{formatEgp(price, locale)}</p>
         </div>
         <p className="label-sm text-secondary">
           {formatAuctionString(strings.buyNow.entryFeeNotice, {
-            amount: formatEgp(auction.entry_fee),
+            amount: formatEgp(auction.entry_fee, locale),
           })}
         </p>
         <p className="label-md text-negative">{strings.buyNow.note}</p>

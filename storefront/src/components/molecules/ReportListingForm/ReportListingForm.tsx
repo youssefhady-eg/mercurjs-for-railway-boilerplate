@@ -5,27 +5,32 @@ import { z } from 'zod';
 import { Button, Textarea } from '@/components/atoms';
 import { SelectField } from '../SelectField/SelectField';
 import { cn } from '@/lib/utils';
-
-const reasonOptions = [
-  { label: '', value: '', hidden: true },
-  {
-    label: 'Trademark, Copyright or DMCA Violation',
-    value: 'Trademark, Copyright or DMCA Violation',
-  },
-];
-
-const formSchema = z.object({
-  reason: z.string().nonempty('Please select reason'),
-  comment: z.string().nonempty('Please add comment'),
-});
-
-type FormData = z.infer<typeof formSchema>;
+import { getStorefrontStrings } from '@/lib/storefront-i18n';
 
 export const ReportListingForm = ({
   onClose,
+  locale,
 }: {
   onClose: () => void;
+  locale?: string;
 }) => {
+  const strings = getStorefrontStrings(locale);
+
+  const reasonOptions = [
+    { label: '', value: '', hidden: true },
+    {
+      label: strings.product.reportReasonCopyright,
+      value: strings.product.reportReasonCopyright,
+    },
+  ];
+
+  const formSchema = z.object({
+    reason: z.string().nonempty(strings.product.reportSelectReason),
+    comment: z.string().nonempty(strings.product.reportAddComment),
+  });
+
+  type FormData = z.infer<typeof formSchema>;
+
   const {
     register,
     handleSubmit,
@@ -55,7 +60,7 @@ export const ReportListingForm = ({
                   errors?.reason && 'text-negative'
                 )}
               >
-                Reason
+                {strings.product.reportReason}
               </p>
               <SelectField
                 options={reasonOptions}
@@ -82,7 +87,7 @@ export const ReportListingForm = ({
                   errors?.comment && 'text-negative'
                 )}
               >
-                Comment
+                {strings.product.reportComment}
               </p>
               <Textarea
                 rows={5}
@@ -104,7 +109,7 @@ export const ReportListingForm = ({
               type='submit'
               className='w-full py-3 uppercase'
             >
-              Report Listing
+              {strings.product.reportSubmit}
             </Button>
           </div>
         </form>
@@ -112,14 +117,10 @@ export const ReportListingForm = ({
         <div className='text-center'>
           <div className='px-4 pb-5'>
             <h4 className='heading-lg uppercase'>
-              Thank you!
+              {strings.product.reportThanksTitle}
             </h4>
             <p className='max-w-[466px] mx-auto mt-4 text-lg text-secondary'>
-              We&apos;ll check the listing to see if it
-              violates our guidelines and take the necessary
-              action to ensure a safe shopping experience
-              for everyone. Thank you for helping us
-              maintain a trusted community.
+              {strings.product.reportThanksBody}
             </p>
           </div>
 
@@ -128,7 +129,7 @@ export const ReportListingForm = ({
               className='w-full py-3 uppercase'
               onClick={onClose}
             >
-              Got it
+              {strings.product.reportGotIt}
             </Button>
           </div>
         </div>

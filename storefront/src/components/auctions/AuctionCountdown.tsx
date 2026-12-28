@@ -25,6 +25,9 @@ export const AuctionCountdown = ({
   className?: string
 }) => {
   const strings = getAuctionStrings(locale)
+  const dir = locale?.toLowerCase().startsWith("ar") ? "rtl" : "ltr"
+  const prefix = (label: string, duration: string) =>
+    variant === "detail" ? duration : `${label} ${duration}`
   const [now, setNow] = useState<number>(() => Date.now())
 
   useEffect(() => {
@@ -43,8 +46,8 @@ export const AuctionCountdown = ({
     }
     const parts = getCountdownParts(startsMs, now)
     return (
-      <span className={className} suppressHydrationWarning>
-        {strings.detail.startsIn} {formatCountdown(parts, strings)}
+      <span className={className} dir={dir} suppressHydrationWarning>
+        {prefix(strings.detail.startsIn, formatCountdown(parts, strings))}
       </span>
     )
   }
@@ -62,8 +65,8 @@ export const AuctionCountdown = ({
     }
     const parts = getCountdownParts(endsMs, now)
     return (
-      <span className={className} suppressHydrationWarning>
-        {strings.detail.endsIn} {formatCountdown(parts, strings)}
+      <span className={className} dir={dir} suppressHydrationWarning>
+        {prefix(strings.detail.endsIn, formatCountdown(parts, strings))}
       </span>
     )
   }

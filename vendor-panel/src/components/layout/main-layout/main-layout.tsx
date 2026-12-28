@@ -129,7 +129,7 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
   return [
     {
       icon: <Component />,
-      label: "Dashboard",
+      label: t("vendorPages.dashboard"),
       to: "/dashboard",
     },
     {
@@ -209,33 +209,33 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
     },
     {
       icon: <Star />,
-      label: "Reviews",
+      label: t("vendorPages.reviews"),
       to: "/reviews",
     },
     {
       icon: <ChatBubbleLeftRight />,
-      label: `Messages ${unreadMessages?.length && unreadMessages?.length > 0 ? `(${unreadMessages?.length})` : ""}`,
+      label: `${t("vendorPages.messages")} ${unreadMessages?.length && unreadMessages?.length > 0 ? `(${unreadMessages?.length})` : ""}`,
       to: "/messages",
     },
     {
       icon: <ListCheckbox />,
-      label: "Requests",
+      label: t("vendorPages.requests"),
       to: "/requests",
       items: [
         {
-          label: "Collections",
+          label: t("vendorPages.collectionsRequests"),
           to: "/requests/collections",
         },
         {
-          label: "Categories",
+          label: t("vendorPages.categoriesRequests"),
           to: "/requests/categories",
         },
         {
-          label: "Reviews",
+          label: t("vendorPages.reviews"),
           to: "/requests/reviews",
         },
         {
-          label: "Orders returns",
+          label: t("vendorPages.ordersReturns"),
           to: "/requests/orders",
         },
       ],
@@ -244,10 +244,11 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
 }
 
 const useExtensionRoutes = (): Omit<INavItem, "pathname">[] => {
+  const { t } = useTranslation()
   return [
     {
       icon: <StripeIcon />,
-      label: "Stripe Connect",
+      label: t("vendorPages.stripeConnect"),
       to: "/stripe-connect",
     },
   ]

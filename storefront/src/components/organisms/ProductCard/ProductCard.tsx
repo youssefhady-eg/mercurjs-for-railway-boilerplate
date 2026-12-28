@@ -7,23 +7,31 @@ import { BaseHit, Hit } from "instantsearch.js"
 import clsx from "clsx"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { getProductPrice } from "@/lib/helpers/get-product-price"
+import {
+  formatStorefrontString,
+  getStorefrontStrings,
+} from "@/lib/storefront-i18n"
 
 export const ProductCard = ({
   product,
   api_product,
+  locale,
 }: {
   product: Hit<HttpTypes.StoreProduct> | Partial<Hit<BaseHit>>
   api_product?: HttpTypes.StoreProduct | null
+  locale?: string
 }) => {
   if (!api_product) {
     return null
   }
 
+  const strings = getStorefrontStrings(locale)
   const { cheapestPrice } = getProductPrice({
     product: api_product! as HttpTypes.StoreProduct,
+    locale,
   })
 
-  const productName = String(product.title || "Product")
+  const productName = String(product.title || strings.productCard.productFallback)
 
   return (
     <div
@@ -34,14 +42,20 @@ export const ProductCard = ({
       <div className="relative w-full h-full bg-primary aspect-square">
         <LocalizedClientLink
           href={`/products/${product.handle}`}
-          aria-label={`View ${productName}`}
-          title={`View ${productName}`}
+          aria-label={formatStorefrontString(strings.productCard.view, {
+            name: productName,
+          })}
+          title={formatStorefrontString(strings.productCard.view, {
+            name: productName,
+          })}
         >
           <div className="overflow-hidden rounded-sm w-full h-full flex justify-center align-center ">
             {product.thumbnail ? (
               <Image
                 src={decodeURIComponent(product.thumbnail)}
-                alt={`${productName} image`}
+                alt={formatStorefrontString(strings.productCard.imageAlt, {
+                  name: productName,
+                })}
                 width={100}
                 height={100}
                 sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
@@ -50,7 +64,9 @@ export const ProductCard = ({
             ) : (
               <Image
                 src="/images/placeholder.svg"
-                alt={`${productName} image placeholder`}
+                alt={formatStorefrontString(strings.productCard.imagePlaceholder, {
+                  name: productName,
+                })}
                 width={100}
                 height={100}
                 sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
@@ -60,26 +76,37 @@ export const ProductCard = ({
         </LocalizedClientLink>
         <LocalizedClientLink
           href={`/products/${product.handle}`}
-          aria-label={`See more about ${productName}`}
-          title={`See more about ${productName}`}
+          aria-label={formatStorefrontString(strings.productCard.viewMore, {
+            name: productName,
+          })}
+          title={formatStorefrontString(strings.productCard.viewMore, {
+            name: productName,
+          })}
         >
           <Button className="absolute rounded-sm bg-action text-action-on-primary h-auto lg:h-[48px] lg:group-hover:block hidden w-full uppercase bottom-1 z-10">
-            See More
+            {strings.productCard.seeMore}
           </Button>
         </LocalizedClientLink>
       </div>
       <LocalizedClientLink
         href={`/products/${product.handle}`}
-        aria-label={`Go to ${productName} page`}
-        title={`Go to ${productName} page`}
+        aria-label={formatStorefrontString(strings.productCard.goToPage, {
+          name: productName,
+        })}
+        title={formatStorefrontString(strings.productCard.goToPage, {
+          name: productName,
+        })}
       >
         <div className="flex justify-between p-4">
-          <div className="w-full">
-            <h3 className="heading-sm truncate">{product.title}</h3>
+          <div className="w-full text-start">
+            <h3 className="heading-sm truncate text-start">{product.title}</h3>
             <div className="flex items-center gap-2 mt-2">
-              <p className="font-medium">{cheapestPrice?.calculated_price}</p>
-              {cheapestPrice?.calculated_price !==
-                cheapestPrice?.original_price && (
+              <p className="font-medium">
+                {cheapestPrice?.calculated_price || strings.productCard.notAvailable}
+              </p>
+              {cheapestPrice?.calculated_price &&
+                cheapestPrice?.calculated_price !==
+                  cheapestPrice?.original_price && (
                 <p className="text-sm text-gray-500 line-through">
                   {cheapestPrice?.original_price}
                 </p>

@@ -1,3 +1,5 @@
+import i18n from "i18next"
+
 export type BadgeColor = "green" | "red" | "blue" | "orange" | "grey" | "purple"
 
 export const formatEgp = (amount: number | null | undefined): string => {
@@ -5,7 +7,11 @@ export const formatEgp = (amount: number | null | undefined): string => {
     return "-"
   }
 
-  return new Intl.NumberFormat("en-US", {
+  const locale = i18n.language?.toLowerCase().startsWith("ar")
+    ? "ar-EG"
+    : "en-US"
+
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "EGP",
     minimumFractionDigits: 0,

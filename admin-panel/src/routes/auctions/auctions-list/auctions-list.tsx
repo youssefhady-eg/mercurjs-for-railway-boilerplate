@@ -124,7 +124,7 @@ export const AuctionsList = () => {
             <option value="">{t("auctions.common.all")}</option>
             {AUCTION_STATUSES.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.statuses.${value}`)}
               </option>
             ))}
           </NativeSelect>

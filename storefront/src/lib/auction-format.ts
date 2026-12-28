@@ -3,12 +3,13 @@ import type { AuctionStrings } from "@/lib/auction-strings"
 import { formatAuctionString } from "@/lib/auction-strings"
 import type { AuctionStatus, PaymentArrangement } from "@/types/auction"
 
-export const formatEgp = (amount: number) =>
+export const formatEgp = (amount: number, locale?: string | null) =>
   convertToLocale({
     amount,
     currency_code: "egp",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
+    locale: locale?.toLowerCase().startsWith("ar") ? "ar-EG" : "en-US",
   })
 
 export const computeVatPortion = (amount: number) =>
@@ -36,14 +37,16 @@ export const formatCountdown = (
   parts: CountdownParts,
   strings: AuctionStrings
 ): string => {
+  const arabic = strings.detail.relativeJustNow === "الآن"
+  const sep = arabic ? " " : ""
   const chunks: string[] = []
-  if (parts.days > 0) chunks.push(`${parts.days}${strings.detail.daysShort}`)
+  if (parts.days > 0) chunks.push(`${parts.days}${sep}${strings.detail.daysShort}`)
   if (parts.hours > 0 || parts.days > 0) {
-    chunks.push(`${parts.hours}${strings.detail.hoursShort}`)
+    chunks.push(`${parts.hours}${sep}${strings.detail.hoursShort}`)
   }
-  chunks.push(`${parts.minutes}${strings.detail.minutesShort}`)
-  chunks.push(`${parts.seconds}${strings.detail.secondsShort}`)
-  return chunks.join(" ")
+  chunks.push(`${parts.minutes}${sep}${strings.detail.minutesShort}`)
+  chunks.push(`${parts.seconds}${sep}${strings.detail.secondsShort}`)
+  return chunks.join(" ").trim()
 }
 
 export const formatRelativeTime = (
@@ -162,4 +165,27 @@ export const extractCondition = (description?: string | null): string | null => 
     /\b(sealed new|like new|open box|excellent|very good|good condition)\b/i
   )
   return titleCondition ? titleCondition[1] : null
+}
+
+const AR_CONDITION_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/\bSealed New\b/gi, "جديد مغلق"],
+  [/\bLike New\b/gi, "كالجديد"],
+  [/\bOpen Box\b/gi, "مفتوح العلبة"],
+  [/\bVery Good\b/gi, "جيد جداً"],
+  [/\bGood Condition\b/gi, "حالة جيدة"],
+  [/\bExcellent\b/gi, "ممتاز"],
+  [/\bUsed\b/gi, "مستعمل"],
+  [/\bCondition\b/gi, "الحالة"],
+  [/\bGrade\b/gi, "فئة"],
+]
+
+export const localizeCondition = (
+  value: string | null,
+  locale?: string | null
+): string | null => {
+  if (!value || !locale?.toLowerCase().startsWith("ar")) return value
+  return AR_CONDITION_REPLACEMENTS.reduce(
+    (text, [pattern, replacement]) => text.replace(pattern, replacement),
+    value
+  )
 }

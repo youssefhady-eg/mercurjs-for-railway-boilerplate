@@ -40,15 +40,17 @@ export const ProductDetails = async ({
         user={user}
         wishlist={wishlist}
       />
-      <ProductPageDetails details={product?.description || ""} />
+      <ProductPageDetails details={product?.description || ""} locale={locale} />
       <ProductAdditionalAttributes
         attributes={product?.attribute_values || []}
+        locale={locale}
       />
-      <ProductDetailsShipping />
-      <ProductDetailsSeller seller={product?.seller} />
+      <ProductDetailsShipping locale={locale} />
+      <ProductDetailsSeller seller={product?.seller} locale={locale} />
       <ProductDetailsFooter
         tags={product?.tags || []}
         posted={product?.created_at}
+        locale={locale}
       />
     </div>
   )

@@ -7,6 +7,7 @@ import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedL
 import { Button } from "@/components/atoms"
 import {
   formatAuctionString,
+  formatBidCount,
   getAuctionErrorMessage,
   getAuctionStrings,
   type AuctionStrings,
@@ -225,12 +226,12 @@ const WonBidCard = ({
           </div>
           <p className="label-md text-primary">
             {formatAuctionString(strings.myBids.yourBid, {
-              amount: formatEgp(bid.amount),
+              amount: formatEgp(bid.amount, locale),
             })}
           </p>
           <p className="label-sm text-secondary">
             {formatAuctionString(strings.myBids.currentPrice, {
-              amount: formatEgp(bid.auction.current_price),
+              amount: formatEgp(bid.auction.current_price, locale),
             })}
           </p>
           <p className="label-sm text-secondary">
@@ -241,7 +242,7 @@ const WonBidCard = ({
             {strings.myBids.shippingFee}:{" "}
             {detail?.shipping_fee !== null &&
             detail?.shipping_fee !== undefined
-              ? formatEgp(detail.shipping_fee)
+              ? formatEgp(detail.shipping_fee, locale)
               : strings.detail.noShippingFee}
           </p>
         </div>
@@ -489,18 +490,16 @@ export const MyBidsView = ({
                 </div>
                 <p className="label-md text-primary">
                   {formatAuctionString(strings.myBids.yourBid, {
-                    amount: formatEgp(bid.amount),
+                    amount: formatEgp(bid.amount, locale),
                   })}
                 </p>
                 <p className="label-sm text-secondary">
                   {formatAuctionString(strings.myBids.currentPrice, {
-                    amount: formatEgp(bid.auction.current_price),
+                    amount: formatEgp(bid.auction.current_price, locale),
                   })}
                 </p>
                 <p className="label-sm text-secondary">
-                  {formatAuctionString(strings.myBids.bidCount, {
-                    count: bid.auction.bid_count,
-                  })}
+                  {formatBidCount(bid.auction.bid_count, strings, "myBids")}
                 </p>
                 <LocalizedClientLink
                   href={`/auctions/${bid.auction_id}`}
@@ -577,12 +576,12 @@ export const MyBidsView = ({
                     )}
                     <p className="label-md">
                       {formatAuctionString(strings.myBids.feeAmount, {
-                        amount: formatEgp(fee.amount),
+                        amount: formatEgp(fee.amount, locale),
                       })}
                     </p>
                     <p className="label-sm text-secondary">
                       {formatAuctionString(strings.myBids.vatAmount, {
-                        amount: formatEgp(fee.vat_amount),
+                        amount: formatEgp(fee.vat_amount, locale),
                       })}
                     </p>
                     {fee.transfer_reference && (

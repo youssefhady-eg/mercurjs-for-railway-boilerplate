@@ -46,7 +46,7 @@ export const Header = async ({ locale }: { locale?: string }) => {
             childrenCategories={categories}
           />
           <div className="hidden lg:block">
-            <SellNowButton />
+            <SellNowButton locale={locale} />
           </div>
         </div>
         <div className="flex lg:justify-center lg:w-1/3 items-center pl-2 lg:pl-0 shrink-0">
@@ -59,7 +59,7 @@ export const Header = async ({ locale }: { locale?: string }) => {
         </div>
         <div className="flex items-center justify-end gap-1 lg:gap-4 min-w-0 flex-1 lg:w-1/3 py-2">
           <LanguageSwitcher />
-          <CountrySelector regions={regions} />
+          <CountrySelector regions={regions} locale={locale} />
           {user && (
             <LocalizedClientLink
               href="/user/bids"
@@ -84,7 +84,7 @@ export const Header = async ({ locale }: { locale?: string }) => {
           <CartDropdown />
         </div>
       </div>
-      <Navbar categories={categories} />
+      <Navbar categories={categories} locale={locale} />
     </header>
   )
 }

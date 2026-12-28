@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { LocalizedTablePagination } from "../../../components/localization/localized-table-pagination"
 
 import { History } from "@medusajs/icons";
 import { Container, Heading, Table, Text } from "@medusajs/ui";
@@ -20,6 +22,7 @@ import { ReturnRequestDetail } from "@routes/requests/request-return-list/compon
 const PAGE_SIZE = 20;
 
 export const OrderReturnRequestsPage = () => {
+  const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [detailOpen, setDetailOpen] = useState(false);
   const [detailRequest, setDetailRequest] = useState<
@@ -48,7 +51,7 @@ export const OrderReturnRequestsPage = () => {
     <Container>
       <div className="flex items-center justify-between px-6 py-4">
         <div>
-          <Heading>Order return requests</Heading>
+          <Heading>{t("requests.list.titles.request_return_list")}</Heading>
           <ReturnRequestDetail
             request={detailRequest}
             open={detailOpen}
@@ -67,17 +70,17 @@ export const OrderReturnRequestsPage = () => {
         </div>
       </div>
       <div className="flex size-full flex-col overflow-hidden">
-        {isLoading && <Text>Loading...</Text>}
+        {isLoading && <Text>{t("requests.list.loading")}</Text>}
         <Table>
           <Table.Header>
             <Table.Row>
-              <Table.HeaderCell>Order ID</Table.HeaderCell>
-              <Table.HeaderCell>Customer</Table.HeaderCell>
-              <Table.HeaderCell>Seller</Table.HeaderCell>
-              <Table.HeaderCell>Reason</Table.HeaderCell>
-              <Table.HeaderCell>Escalated Date</Table.HeaderCell>
-              <Table.HeaderCell>Status</Table.HeaderCell>
-              <Table.HeaderCell>Actions</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.orderId")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.customer")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.seller")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.reason")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.escalatedDate")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.status")}</Table.HeaderCell>
+              <Table.HeaderCell>{t("requests.list.actions")}</Table.HeaderCell>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -108,7 +111,7 @@ export const OrderReturnRequestsPage = () => {
             })}
           </Table.Body>
         </Table>
-        <Table.Pagination
+        <LocalizedTablePagination
           canNextPage={PAGE_SIZE * (currentPage + 1) < count!}
           canPreviousPage={currentPage > 0}
           previousPage={() => {

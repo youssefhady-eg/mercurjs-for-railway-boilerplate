@@ -1,15 +1,19 @@
 import { ProductPageAccordion } from "@/components/molecules"
 import { AdditionalAttributeProps } from "@/types/product"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export const ProductAdditionalAttributes = ({
   attributes,
+  locale,
 }: {
   attributes: AdditionalAttributeProps[]
+  locale?: string
 }) => {
   if (!attributes.length) return null
+  const strings = getStorefrontStrings(locale)
 
   return (
-    <ProductPageAccordion heading="Additional attributes" defaultOpen={false}>
+    <ProductPageAccordion heading={strings.product.additionalAttributes} defaultOpen={false}>
       {attributes.map((attribute) => (
         <div
           key={attribute.id}

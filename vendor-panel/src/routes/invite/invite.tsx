@@ -9,6 +9,7 @@ import { decodeToken } from "react-jwt"
 import { Link, useSearchParams } from "react-router-dom"
 import * as z from "zod"
 import { Form } from "../../components/common/form"
+import { PasswordInput } from "../../components/common/password-input/password-input"
 import AvatarBox from "../../components/common/logo-box/avatar-box"
 import { PoweredByGriffin } from "../../components/common/logo-box/powered-by-griffin"
 import { useSignUpForInvite } from "../../hooks/api/auth"
@@ -309,9 +310,8 @@ const CreateView = ({
                 return (
                   <Form.Item>
                     <Form.Control>
-                      <Input
+                      <PasswordInput
                         autoComplete="new-password"
-                        type="password"
                         {...field}
                         className="bg-ui-bg-field-component"
                         placeholder={t("fields.password")}
@@ -328,9 +328,8 @@ const CreateView = ({
                 return (
                   <Form.Item>
                     <Form.Control>
-                      <Input
+                      <PasswordInput
                         autoComplete="off"
-                        type="password"
                         {...field}
                         className="bg-ui-bg-field-component"
                         placeholder={t("fields.repeatPassword")}

@@ -9,16 +9,20 @@ import {
 import { Button } from "@/components/atoms"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { LabeledInput } from "@/components/cells"
-import { registerFormSchema, RegisterFormData } from "./schema"
+import { getRegisterFormSchema, RegisterFormData } from "./schema"
 import { signup } from "@/lib/data/customer"
 import { useState } from "react"
 import { Container } from "@medusajs/ui"
-import Link from "next/link"
 import { PasswordValidator } from "@/components/cells/PasswordValidator/PasswordValidator"
+import { usePathname } from "next/navigation"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
+import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 
 export const RegisterForm = () => {
+  const pathname = usePathname()
+  const locale = pathname?.split("/")[1] || ""
   const methods = useForm<RegisterFormData>({
-    resolver: zodResolver(registerFormSchema),
+    resolver: zodResolver(getRegisterFormSchema(locale)),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -30,12 +34,13 @@ export const RegisterForm = () => {
 
   return (
     <FormProvider {...methods}>
-      <Form />
+      <Form locale={locale} />
     </FormProvider>
   )
 }
 
-const Form = () => {
+const Form = ({ locale }: { locale: string }) => {
+  const strings = getStorefrontStrings(locale).auth.register
   const [passwordError, setPasswordError] = useState({
     isValid: false,
     lower: false,
@@ -68,21 +73,21 @@ const Form = () => {
     <main className="container">
       <Container className="border max-w-xl mx-auto mt-8 p-4">
         <h1 className="heading-md text-primary uppercase mb-8">
-          Create account
+          {strings.title}
         </h1>
         <form onSubmit={handleSubmit(submit)}>
           <div className="flex flex-col md:flex-row gap-4 mb-4">
             <LabeledInput
               className="md:w-1/2"
-              label="First name"
-              placeholder="Your first name"
+              label={strings.firstNameLabel}
+              placeholder={strings.firstNamePlaceholder}
               error={errors.firstName as FieldError}
               {...register("firstName")}
             />
             <LabeledInput
               className="md:w-1/2"
-              label="Last name"
-              placeholder="Your last name"
+              label={strings.lastNameLabel}
+              placeholder={strings.lastNamePlaceholder}
               error={errors.lastName as FieldError}
               {...register("lastName")}
             />
@@ -90,15 +95,15 @@ const Form = () => {
           <div className="flex flex-col md:flex-row gap-4 mb-4">
             <LabeledInput
               className="md:w-1/2"
-              label="E-mail"
-              placeholder="Your e-mail address"
+              label={strings.emailLabel}
+              placeholder={strings.emailPlaceholder}
               error={errors.email as FieldError}
               {...register("email")}
             />
             <LabeledInput
               className="md:w-1/2"
-              label="Phone"
-              placeholder="Your phone number"
+              label={strings.phoneLabel}
+              placeholder={strings.phonePlaceholder}
               error={errors.phone as FieldError}
               {...register("phone")}
             />
@@ -106,8 +111,8 @@ const Form = () => {
           <div>
             <LabeledInput
               className="mb-4"
-              label="Password"
-              placeholder="Your password"
+              label={strings.passwordLabel}
+              placeholder={strings.passwordPlaceholder}
               type="password"
               error={errors.password as FieldError}
               {...register("password")}
@@ -115,6 +120,7 @@ const Form = () => {
             <PasswordValidator
               password={watch("password")}
               setError={setPasswordError}
+              locale={locale}
             />
           </div>
 
@@ -124,23 +130,23 @@ const Form = () => {
             disabled={isSubmitting}
             loading={isSubmitting}
           >
-            Create account
+            {strings.submit}
           </Button>
         </form>
       </Container>
       <Container className="border max-w-xl mx-auto mt-8 p-4">
         <h1 className="heading-md text-primary uppercase mb-8">
-          Already have an account?
+          {strings.haveAccount}
         </h1>
         <p className="text-center label-md">
-          <Link href="/user">
+          <LocalizedClientLink href="/user">
             <Button
               variant="tonal"
               className="w-full flex justify-center mt-8 uppercase"
             >
-              Log in
+              {strings.loginLink}
             </Button>
-          </Link>
+          </LocalizedClientLink>
         </p>
       </Container>
     </main>

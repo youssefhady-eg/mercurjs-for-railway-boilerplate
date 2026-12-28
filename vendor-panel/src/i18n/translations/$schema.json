@@ -9878,9 +9878,30 @@
         },
         "notSellerYet": {
           "type": "string"
+        },
+        "invalidCredentials": {
+          "type": "string"
+        },
+        "serverError": {
+          "type": "string"
+        },
+        "unauthorizedTitle": {
+          "type": "string"
+        },
+        "unauthorizedDescription": {
+          "type": "string"
         }
       },
-      "required": ["forgotPassword", "title", "hint", "notSellerYet"],
+      "required": [
+        "forgotPassword",
+        "title",
+        "hint",
+        "notSellerYet",
+        "invalidCredentials",
+        "serverError",
+        "unauthorizedTitle",
+        "unauthorizedDescription"
+      ],
       "additionalProperties": false
     },
     "register": {
@@ -9894,9 +9915,61 @@
         },
         "alreadySeller": {
           "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "companyPlaceholder": {
+          "type": "string"
+        },
+        "createAccount": {
+          "type": "string"
+        },
+        "thankYouTitle": {
+          "type": "string"
+        },
+        "thankYouBody": {
+          "type": "string"
+        },
+        "backToLogin": {
+          "type": "string"
+        },
+        "nameInvalid": {
+          "type": "string"
+        },
+        "emailInvalid": {
+          "type": "string"
+        },
+        "passwordMin": {
+          "type": "string"
+        },
+        "confirmPasswordMin": {
+          "type": "string"
+        },
+        "passwordMismatch": {
+          "type": "string"
+        },
+        "emailTaken": {
+          "type": "string"
         }
       },
-      "required": ["title", "hint", "alreadySeller"],
+      "required": [
+        "title",
+        "hint",
+        "alreadySeller",
+        "companyName",
+        "companyPlaceholder",
+        "createAccount",
+        "thankYouTitle",
+        "thankYouBody",
+        "backToLogin",
+        "nameInvalid",
+        "emailInvalid",
+        "passwordMin",
+        "confirmPasswordMin",
+        "passwordMismatch",
+        "emailTaken"
+      ],
       "additionalProperties": false
     },
     "invite": {
@@ -10035,6 +10108,12 @@
         },
         "invalidLinkHint": {
           "type": "string"
+        },
+        "emailInvalid": {
+          "type": "string"
+        },
+        "passwordRequired": {
+          "type": "string"
         }
       },
       "required": [
@@ -10058,7 +10137,9 @@
         "successfulReset",
         "passwordMismatch",
         "invalidLinkTitle",
-        "invalidLinkHint"
+        "invalidLinkHint",
+        "emailInvalid",
+        "passwordRequired"
       ],
       "additionalProperties": false
     },
@@ -12253,6 +12334,112 @@
         "errors"
       ],
       "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        }
+      },
+      "required": ["language"],
+      "additionalProperties": false
+    },
+    "vendorPages": {
+      "type": "object",
+      "properties": {
+        "dashboard": {
+          "type": "string"
+        },
+        "reviews": {
+          "type": "string"
+        },
+        "messages": {
+          "type": "string"
+        },
+        "requests": {
+          "type": "string"
+        },
+        "collectionsRequests": {
+          "type": "string"
+        },
+        "categoriesRequests": {
+          "type": "string"
+        },
+        "reviewsRequests": {
+          "type": "string"
+        },
+        "ordersReturns": {
+          "type": "string"
+        },
+        "stripeConnect": {
+          "type": "string"
+        },
+        "requestsTitle": {
+          "type": "string"
+        },
+        "requestsSubtitle": {
+          "type": "string"
+        },
+        "collectionsRequestsTitle": {
+          "type": "string"
+        },
+        "categoriesRequestsTitle": {
+          "type": "string"
+        },
+        "reviewsRequestsTitle": {
+          "type": "string"
+        },
+        "orderReturnRequestsTitle": {
+          "type": "string"
+        },
+        "messagesTitle": {
+          "type": "string"
+        },
+        "noTalkjsTitle": {
+          "type": "string"
+        },
+        "noTalkjsBody": {
+          "type": "string"
+        },
+        "reviewsTitle": {
+          "type": "string"
+        },
+        "reviewsSubtitle": {
+          "type": "string"
+        },
+        "reviewsCount": {
+          "type": "string"
+        },
+        "noReviewsMessage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dashboard",
+        "reviews",
+        "messages",
+        "requests",
+        "collectionsRequests",
+        "categoriesRequests",
+        "reviewsRequests",
+        "ordersReturns",
+        "stripeConnect",
+        "requestsTitle",
+        "requestsSubtitle",
+        "collectionsRequestsTitle",
+        "categoriesRequestsTitle",
+        "reviewsRequestsTitle",
+        "orderReturnRequestsTitle",
+        "messagesTitle",
+        "noTalkjsTitle",
+        "noTalkjsBody",
+        "reviewsTitle",
+        "reviewsSubtitle",
+        "reviewsCount",
+        "noReviewsMessage"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -12309,7 +12496,9 @@
     "labels",
     "fields",
     "dateTime",
-    "auctions"
+    "auctions",
+    "auth",
+    "vendorPages"
   ],
   "additionalProperties": false
 }

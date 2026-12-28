@@ -1,33 +1,31 @@
 "use client"
-import { SelectField } from "@/components/molecules"
-import { usePathname } from "next/navigation"
-import { useRouter } from "next/navigation"
+import {
+  formatStorefrontString,
+  getStorefrontStrings,
+} from "@/lib/storefront-i18n"
 
-const selectOptions = [
-  { label: "Newest", value: "created_at" },
-  { label: "Price: Low to High", value: "price_asc" },
-  { label: "Price: High to Low", value: "price_desc" },
-]
-
-export const ProductListingHeader = ({ total }: { total: number }) => {
-  const router = useRouter()
-  const pathname = usePathname()
-
-  const selectOptionHandler = (value: string) => {
-    router.push(`${pathname}?sortBy=${value}`)
-  }
+export const ProductListingHeader = ({
+  total,
+  locale,
+  query,
+}: {
+  total: number
+  locale?: string
+  query?: string
+}) => {
+  const strings = getStorefrontStrings(locale)
+  const countLabel = formatStorefrontString(
+    total === 1 ? strings.listing.listingsOne : strings.listing.listingsMany,
+    { count: total }
+  )
 
   return (
-    <div className="flex justify-between w-full items-center">
-      <div>{total} listings</div>
-      {/* <div className='hidden md:flex gap-2 items-center'>
-        Sort by:{' '}
-        <SelectField
-          className='min-w-[200px]'
-          options={selectOptions}
-          selectOption={selectOptionHandler}
-        />
-      </div> */}
+    <div className="flex justify-between w-full items-center text-start">
+      <div className="text-start">
+        {query
+          ? formatStorefrontString(strings.listing.resultsFor, { query })
+          : countLabel}
+      </div>
     </div>
   )
 }

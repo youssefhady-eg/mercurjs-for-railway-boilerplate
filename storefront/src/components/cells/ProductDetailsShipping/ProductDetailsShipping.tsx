@@ -1,20 +1,15 @@
 import { ProductPageAccordion } from "@/components/molecules"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
-export const ProductDetailsShipping = () => {
+export const ProductDetailsShipping = ({ locale }: { locale?: string }) => {
+  const strings = getStorefrontStrings(locale)
   return (
-    <ProductPageAccordion heading="Delivery & Returns" defaultOpen={false}>
+    <ProductPageAccordion heading={strings.product.deliveryReturns} defaultOpen={false}>
       <div className="product-details">
         <ul>
-          <li>
-            Delivery across Egypt is arranged by the seller after order
-            confirmation. Shipping fees and estimated delivery timelines vary by
-            governorate and courier.
-          </li>
-          <li>
-            Returns and buyer protection follow BidRoom platform policy. Items
-            must match the listed condition, battery health, and included
-            accessories described by the seller.
-          </li>
+          {strings.product.deliveryReturnsBullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
         </ul>
       </div>
     </ProductPageAccordion>

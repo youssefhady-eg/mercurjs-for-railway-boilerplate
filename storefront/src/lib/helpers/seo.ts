@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { Metadata } from "next"
 import { headers } from "next/headers"
+import { isArabicLocale } from "@/lib/storefront-i18n"
 
 const stripTrailingSlash = (url: string) => url.replace(/\/$/, "")
 
@@ -45,7 +46,9 @@ export const generateProductMetadata = async (
 
   const description =
     truncate(normalizeText(product?.description)) ||
-    `${product?.title} for sale in Egypt on BidRoom — verified seller, EGP pricing.`
+    (isArabicLocale(locale)
+      ? `${product?.title} للبيع في مصر على BidRoom — بائع موثوق وأسعار بالجنيه المصري.`
+      : `${product?.title} for sale in Egypt on BidRoom — verified seller, EGP pricing.`)
 
   const image =
     product?.thumbnail || `${baseUrl}/images/placeholder.svg`

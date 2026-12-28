@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { LocalizedTablePagination } from "../../components/localization/localized-table-pagination"
 
 import {
   Alert,
@@ -12,8 +13,11 @@ import {
   Table,
   Text,
 } from "@medusajs/ui"
+import { format } from "date-fns"
+import { ar } from "date-fns/locale"
 import { useTranslation } from "react-i18next"
 
+import { i18n } from "@components/utilities/i18n/i18n"
 import { getAuctionErrorDetails } from "@lib/auction-fetch"
 
 const KNOWN_ERROR_CODES = [
@@ -57,8 +61,18 @@ const KNOWN_ERROR_CODES = [
   "not_found",
 ] as const
 
+const isArabic = () => i18n.language?.toLowerCase().startsWith("ar")
+
 export function formatMoney(amount: number | null | undefined): string {
   const value = Number(amount ?? 0)
+  if (isArabic()) {
+    return new Intl.NumberFormat("ar-EG", {
+      style: "currency",
+      currency: "EGP",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value)
+  }
   return `${value.toLocaleString("en-EG")} EGP`
 }
 
@@ -69,6 +83,9 @@ export function formatDateTime(value?: string | null): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) {
     return String(value)
+  }
+  if (isArabic()) {
+    return format(date, "d MMMM yyyy HH:mm", { locale: ar })
   }
   return date.toLocaleString()
 }
@@ -318,7 +335,7 @@ export const AuctionPagination = ({
   const pageCount = Math.max(1, Math.ceil(count / limit))
   const pageIndex = Math.floor(offset / limit)
   return (
-    <Table.Pagination
+    <LocalizedTablePagination
       className="w-full"
       count={count}
       pageSize={limit}

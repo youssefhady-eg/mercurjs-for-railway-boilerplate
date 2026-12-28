@@ -122,7 +122,7 @@ export const Ledger = () => {
             <option value="">{t("auctions.common.all")}</option>
             {LEDGER_TYPES.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.ledger.types.${value}`)}
               </option>
             ))}
           </NativeSelect>
@@ -138,7 +138,7 @@ export const Ledger = () => {
             <option value="">{t("auctions.common.all")}</option>
             {LEDGER_STATUSES.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.ledger.statuses.${value}`)}
               </option>
             ))}
           </NativeSelect>

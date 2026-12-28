@@ -60,7 +60,7 @@ export const BidModal = ({
     if (!Number.isInteger(parsed) || parsed < minNextBid) {
       setError(
         formatAuctionString(strings.bidModal.invalidAmount, {
-          min: formatEgp(minNextBid),
+          min: formatEgp(minNextBid, locale),
         })
       )
       return
@@ -78,7 +78,7 @@ export const BidModal = ({
       setStep("form")
       setError(
         formatAuctionString(strings.bidModal.invalidAmount, {
-          min: formatEgp(minNextBid),
+          min: formatEgp(minNextBid, locale),
         })
       )
       return
@@ -120,7 +120,7 @@ export const BidModal = ({
       setStep("form")
       setError(
         formatAuctionString(strings.bidModal.bidTooLow, {
-          min: formatEgp(newMin),
+          min: formatEgp(newMin, locale),
         })
       )
       return
@@ -172,17 +172,17 @@ export const BidModal = ({
         <div className="border rounded-sm p-4 space-y-1">
           <p className="label-sm text-secondary">
             {formatAuctionString(strings.bidModal.currentPrice, {
-              amount: formatEgp(auction.current_price),
+              amount: formatEgp(auction.current_price, locale),
             })}
           </p>
           <p className="label-md text-primary">
             {formatAuctionString(strings.bidModal.minNextBid, {
-              amount: formatEgp(minNextBid),
+              amount: formatEgp(minNextBid, locale),
             })}
           </p>
           <p className="label-sm text-secondary">
             {formatAuctionString(strings.bidModal.incrementHint, {
-              amount: formatEgp(increment),
+              amount: formatEgp(increment, locale),
             })}
           </p>
         </div>
@@ -211,7 +211,7 @@ export const BidModal = ({
                 disabled={submitting}
               >
                 {formatAuctionString(strings.bidModal.quick1, {
-                  amount: formatEgp(minNextBid + increment),
+                  amount: formatEgp(minNextBid + increment, locale),
                 })}
               </button>
               <button
@@ -221,7 +221,7 @@ export const BidModal = ({
                 disabled={submitting}
               >
                 {formatAuctionString(strings.bidModal.quick2, {
-                  amount: formatEgp(minNextBid + 2 * increment),
+                  amount: formatEgp(minNextBid + 2 * increment, locale),
                 })}
               </button>
               <button
@@ -231,7 +231,7 @@ export const BidModal = ({
                 disabled={submitting}
               >
                 {formatAuctionString(strings.bidModal.quick5, {
-                  amount: formatEgp(minNextBid + 5 * increment),
+                  amount: formatEgp(minNextBid + 5 * increment, locale),
                 })}
               </button>
             </div>
@@ -254,7 +254,7 @@ export const BidModal = ({
             </p>
             <p className="label-lg">
               {formatAuctionString(strings.bidModal.confirmAmount, {
-                amount: formatEgp(Number(amount)),
+                amount: formatEgp(Number(amount), locale),
               })}
             </p>
             <p className="label-md text-negative">

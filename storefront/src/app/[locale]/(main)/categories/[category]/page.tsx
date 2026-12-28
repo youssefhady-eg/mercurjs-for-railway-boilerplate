@@ -13,6 +13,11 @@ import Script from "next/script"
 import { getRegion } from "@/lib/data/regions"
 import { listProducts } from "@/lib/data/products"
 import { buildAlternates } from "@/lib/helpers/hreflang"
+import {
+  formatStorefrontString,
+  getStorefrontStrings,
+  localizeCategoryName,
+} from "@/lib/storefront-i18n"
 
 export const revalidate = 60
 
@@ -26,16 +31,24 @@ export async function generateMetadata({
   const host = headersList.get("host")
   const protocol = headersList.get("x-forwarded-proto") || "https"
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+  const strings = getStorefrontStrings(locale)
 
   const cat = await getCategoryByHandle([category])
   if (!cat) {
     return {}
   }
 
-  const title = /phone/i.test(cat.name)
-    ? `${cat.name} in Egypt`
-    : `${cat.name} Phones in Egypt`
-  const description = `Browse ${cat.name} listings from verified sellers in Egypt. EGP prices, condition and battery health on every listing — only on BidRoom.`
+  const displayName = localizeCategoryName(cat.name, cat.handle, locale)
+  const title = formatStorefrontString(
+    /phone/i.test(cat.name) || cat.handle.toLowerCase() === "phones"
+      ? strings.meta.categoryTitlePhone
+      : strings.meta.categoryTitleOther,
+    { name: displayName }
+  )
+  const description = formatStorefrontString(
+    strings.meta.categoryDescription,
+    { name: displayName }
+  )
   const alternates = buildAlternates(
     baseUrl,
     `/categories/${cat.handle}`,
@@ -60,27 +73,40 @@ export async function generateMetadata({
 
 async function Category({
   params,
+  searchParams,
 }: {
   params: Promise<{
     category: string
     locale: string
   }>
+  searchParams: Promise<{ query?: string }>
 }) {
   const { category: handle, locale } = await params
+  const { query } = await searchParams
+  const strings = getStorefrontStrings(locale)
 
   const category = await getCategoryByHandle([handle])
 
   if (!category) {
     return notFound()
   }
+  const displayName = localizeCategoryName(
+    category.name,
+    category.handle,
+    locale
+  )
   const currency_code = (await getRegion(locale))?.currency_code || "usd"
   const ua = (await headers()).get("user-agent") || ""
   const bot = isBot(ua)
 
   const breadcrumbsItems = [
     {
-      path: category?.handle,
-      label: category?.name,
+      path: "/categories",
+      label: strings.listing.allProducts,
+    },
+    {
+      path: `/categories/${category.handle}`,
+      label: displayName,
     },
   ]
 
@@ -117,7 +143,13 @@ async function Category({
               {
                 "@type": "ListItem",
                 position: 1,
-                name: category.name,
+                name: strings.listing.allProducts,
+                item: `${baseUrl}/${locale}/categories`,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: displayName,
                 item: `${baseUrl}/${locale}/categories/${category.handle}`,
               },
             ],
@@ -135,15 +167,19 @@ async function Category({
           }),
         }}
       />
-      <div className="hidden md:block mb-2">
+      <div className="hidden md:block mb-2 text-start">
         <Breadcrumbs items={breadcrumbsItems} />
       </div>
 
-      <h1 className="heading-xl uppercase">{category.name}</h1>
+      <h1 className="heading-xl uppercase text-start">{displayName}</h1>
 
       <Suspense fallback={<ProductListingSkeleton />}>
         {bot || !isAlgoliaConfigured ? (
-          <ProductListing category_id={category.id} locale={locale} />
+          <ProductListing
+            category_id={category.id}
+            locale={locale}
+            query={query}
+          />
         ) : (
           <AlgoliaProductsListing
             category_id={category.id}

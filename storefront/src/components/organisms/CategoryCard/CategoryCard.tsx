@@ -1,4 +1,5 @@
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
+import { localizeCategoryName } from "@/lib/storefront-i18n"
 import Image from "next/image"
 
 const CATEGORY_IMAGES: Record<string, string> = {
@@ -13,23 +14,30 @@ const CATEGORY_IMAGES: Record<string, string> = {
 
 export function CategoryCard({
   category,
+  locale,
 }: {
   category: { name: string; handle: string; href?: string }
+  locale?: string
 }) {
   const imageSrc =
     CATEGORY_IMAGES[category.handle.toLowerCase()] ||
     "/images/categories/phones.jpg"
+  const displayName = localizeCategoryName(
+    category.name,
+    category.handle,
+    locale
+  )
 
   return (
     <LocalizedClientLink
       href={category.href || `/categories/${category.handle}`}
-      className="relative flex flex-col items-center justify-between border rounded-sm bg-component transition-all hover:border-primary p-3 mr-4 w-[233px] aspect-square"
+      className="relative flex flex-col items-center justify-between border rounded-sm bg-component transition-all hover:border-primary p-3 me-4 w-[233px] aspect-square"
     >
       <div className="flex relative aspect-square overflow-hidden w-[184px] rounded-sm">
         <Image
           loading="lazy"
           src={imageSrc}
-          alt={`category - ${category.name}`}
+          alt={displayName}
           width={200}
           height={200}
           sizes="(min-width: 1024px) 200px, 40vw"
@@ -37,7 +45,7 @@ export function CategoryCard({
         />
       </div>
       <h3 className="w-full text-center label-lg text-primary pt-1">
-        {category.name}
+        {displayName}
       </h3>
     </LocalizedClientLink>
   )

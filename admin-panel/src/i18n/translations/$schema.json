@@ -10394,9 +10394,21 @@
         },
         "hint": {
           "type": "string"
+        },
+        "invalidCredentials": {
+          "type": "string"
+        },
+        "serverError": {
+          "type": "string"
         }
       },
-      "required": ["forgotPassword", "title", "hint"],
+      "required": [
+        "forgotPassword",
+        "title",
+        "hint",
+        "invalidCredentials",
+        "serverError"
+      ],
       "additionalProperties": false
     },
     "invite": {
@@ -10535,6 +10547,12 @@
         },
         "invalidLinkHint": {
           "type": "string"
+        },
+        "emailInvalid": {
+          "type": "string"
+        },
+        "passwordRequired": {
+          "type": "string"
         }
       },
       "required": [
@@ -10558,7 +10576,9 @@
         "successfulReset",
         "passwordMismatch",
         "invalidLinkTitle",
-        "invalidLinkHint"
+        "invalidLinkHint",
+        "emailInvalid",
+        "passwordRequired"
       ],
       "additionalProperties": false
     },
@@ -11915,6 +11935,159 @@
         },
         "product-update": {
           "type": "string"
+        },
+        "list": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "loading": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "actions": {
+              "type": "string"
+            },
+            "sellerCreation": {
+              "type": "string"
+            },
+            "titles": {
+              "type": "object",
+              "properties": {
+                "request_product_category_list": {
+                  "type": "string"
+                },
+                "request_product_collection_list": {
+                  "type": "string"
+                },
+                "request_product_list": {
+                  "type": "string"
+                },
+                "request_product_tag_list": {
+                  "type": "string"
+                },
+                "request_product_type_list": {
+                  "type": "string"
+                },
+                "request_product_update_list": {
+                  "type": "string"
+                },
+                "request_return_list": {
+                  "type": "string"
+                },
+                "request_review_remove_list": {
+                  "type": "string"
+                },
+                "request_seller_list": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "request_product_category_list",
+                "request_product_collection_list",
+                "request_product_list",
+                "request_product_tag_list",
+                "request_product_type_list",
+                "request_product_update_list",
+                "request_return_list",
+                "request_review_remove_list",
+                "request_seller_list"
+              ],
+              "additionalProperties": false
+            },
+            "handle": {
+              "type": "string"
+            },
+            "submittedBy": {
+              "type": "string"
+            },
+            "product": {
+              "type": "string"
+            },
+            "variants": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "orderId": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            },
+            "seller": {
+              "type": "string"
+            },
+            "escalatedDate": {
+              "type": "string"
+            },
+            "edit": {
+              "type": "string"
+            },
+            "suspend": {
+              "type": "string"
+            },
+            "unsuspend": {
+              "type": "string"
+            },
+            "activateAccount": {
+              "type": "string"
+            },
+            "suspendAccount": {
+              "type": "string"
+            },
+            "confirmActivate": {
+              "type": "string"
+            },
+            "confirmSuspend": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "loading",
+            "name",
+            "email",
+            "date",
+            "status",
+            "actions",
+            "sellerCreation",
+            "titles",
+            "handle",
+            "submittedBy",
+            "product",
+            "variants",
+            "value",
+            "reason",
+            "orderId",
+            "customer",
+            "seller",
+            "escalatedDate",
+            "edit",
+            "suspend",
+            "unsuspend",
+            "activateAccount",
+            "suspendAccount",
+            "confirmActivate",
+            "confirmSuspend"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -11927,7 +12100,8 @@
         "product-category",
         "product-tag",
         "product-type",
-        "product-update"
+        "product-update",
+        "list"
       ],
       "additionalProperties": false
     },
@@ -11969,6 +12143,15 @@
             },
             "tax_id": {
               "type": "string"
+            },
+            "created": {
+              "type": "string"
+            },
+            "accountStatus": {
+              "type": "string"
+            },
+            "actions": {
+              "type": "string"
             }
           },
           "required": [
@@ -11981,7 +12164,10 @@
             "postal_code",
             "city",
             "country_code",
-            "tax_id"
+            "tax_id",
+            "created",
+            "accountStatus",
+            "actions"
           ],
           "additionalProperties": false
         },
@@ -11997,9 +12183,31 @@
           },
           "required": ["header", "successToast"],
           "additionalProperties": false
+        },
+        "invite": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": ["title", "description", "action", "success", "error"],
+          "additionalProperties": false
         }
       },
-      "required": ["domain", "fields", "edit"],
+      "required": ["domain", "fields", "edit", "invite"],
       "additionalProperties": false
     },
     "messages": {
@@ -12007,9 +12215,27 @@
       "properties": {
         "domain": {
           "type": "string"
+        },
+        "loading": {
+          "type": "string"
+        },
+        "noAppTitle": {
+          "type": "string"
+        },
+        "noAppDescription": {
+          "type": "string"
+        },
+        "adminName": {
+          "type": "string"
         }
       },
-      "required": ["domain"],
+      "required": [
+        "domain",
+        "loading",
+        "noAppTitle",
+        "noAppDescription",
+        "adminName"
+      ],
       "additionalProperties": false
     },
     "configuration": {
@@ -13295,6 +13521,16 @@
         "list"
       ],
       "additionalProperties": false
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        }
+      },
+      "required": ["language"],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -13361,7 +13597,8 @@
     "algolia",
     "commission",
     "commissionLines",
-    "auctions"
+    "auctions",
+    "auth"
   ],
   "additionalProperties": false
 }

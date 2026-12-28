@@ -135,10 +135,10 @@ export const EntryFeeModal = ({
               <p className="label-sm text-secondary">
                 {strings.entryFee.feeLabel}
               </p>
-              <p className="heading-md text-primary">{formatEgp(entryFee)}</p>
+              <p className="heading-md text-primary">{formatEgp(entryFee, locale)}</p>
               <p className="label-sm text-secondary">
                 {formatAuctionString(strings.entryFee.vatIncluded, {
-                  amount: formatEgp(vatPortion),
+                  amount: formatEgp(vatPortion, locale),
                 })}
               </p>
               <p className="label-sm text-negative pt-1">
