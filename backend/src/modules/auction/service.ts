@@ -1603,6 +1603,7 @@ class AuctionModuleService extends MedusaService({
       tier_badge: tier,
       reserve_met: reserveMetFor(row.reserve_price, currentPrice),
       created_at: row.created_at,
+      shipped_at: row.shipped_at ?? null,
       bids,
     }
 
