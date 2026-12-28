@@ -2,7 +2,7 @@
 
 Captured in Arabic against the local auction fixture (`auc_rtlfix1`, `bid_rtlfix1`) plus the cart/checkout fixture (`cart_01MAY1TVT2XSCS9T2JAFW5Y1R4`).
 
-Final run: **97 screenshots** (`01`–`97`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; all `01`–`74` were recaptured against the final build. Proof captures `75`–`97` cover EN/AR hero parity, header+hero parity, wordmark identity, admin/vendor reset polish, pagination, zoomed pill centering, and the admin forgot-password line. All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero document horizontal overflow, zero console/page errors, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
+Final run: **103 screenshots** (`01`–`103`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; all `01`–`74` were recaptured against the final build. Proof captures `75`–`103` cover EN/AR hero parity, tall boxed hero CTAs default+hover (desktop and mobile), header+hero parity, wordmark identity, admin/vendor reset polish, pagination, and the admin forgot-password line. All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero document horizontal overflow, zero console/page errors, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
 
 ## Storefront `/ar`
 
@@ -97,7 +97,7 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 | `73-vendor-login-unauthorized-ar-desktop.png` | `/login?reason=Unauthorized` (unauthorized banner) | 1440×900 |
 | `74-vendor-login-unauthorized-ar-mobile.png` | `/login?reason=Unauthorized` (unauthorized banner) | 390×844 |
 
-## Fix 3 proof captures
+## Fix 3 / Fix 4 proof captures
 
 | File | Route / proof | Viewport |
 | --- | --- | --- |
@@ -116,26 +116,33 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 | `87-storefront-ar-pagination-mobile.png` | `/ar/categories` pagination crop | 390×844 viewport |
 | `88-storefront-en-pagination-desktop.png` | `/eg/categories` pagination crop | 1440×900 viewport |
 | `89-storefront-en-pagination-mobile.png` | `/eg/categories` pagination crop | 390×844 viewport |
-| `90-hero-pill-en-desktop.png` | `/eg` hero pills crop (EN) | 1440×900 viewport |
-| `91-hero-pill-ar-desktop.png` | `/ar` hero pills crop (AR) | 1440×900 viewport |
-| `92-hero-pill-en-mobile.png` | `/eg` hero pills crop (EN mobile) | 390×844 viewport |
-| `93-hero-pill-ar-mobile.png` | `/ar` hero pills crop (AR mobile) | 390×844 viewport |
-| `94-proof-hero-pills-en-ar-desktop.png` | EN/AR zoomed pill crops side by side | 1440×900 viewport each |
-| `95-proof-hero-pills-en-ar-mobile.png` | EN/AR zoomed pill crops side by side (mobile) | 390×844 viewport each |
+| `90-hero-boxed-en-desktop-default.png` | `/eg` hero tall boxed CTAs default crop (EN) | 1440×900 viewport |
+| `91-hero-boxed-ar-desktop-default.png` | `/ar` hero tall boxed CTAs default crop (AR) | 1440×900 viewport |
+| `92-hero-boxed-en-mobile-default.png` | `/eg` hero tall boxed CTAs default crop (EN mobile) | 390×844 viewport |
+| `93-hero-boxed-ar-mobile-default.png` | `/ar` hero tall boxed CTAs default crop (AR mobile) | 390×844 viewport |
+| `94-proof-hero-boxed-en-ar-desktop-default.png` | EN/AR tall boxed CTAs default side by side | 1440×900 viewport each |
+| `95-proof-hero-boxed-en-ar-mobile-default.png` | EN/AR tall boxed CTAs default side by side (mobile) | 390×844 viewport each |
 | `96-proof-admin-forgot-line-ar-desktop.png` | Admin login forgot-password line crop (AR) | 1440×900 viewport |
 | `97-proof-admin-forgot-line-ar-mobile.png` | Admin login forgot-password line crop (AR mobile) | 390×844 viewport |
+| `98-hero-boxed-en-desktop-hover.png` | `/eg` hero first tall boxed CTA hover: `#`, white label, arrow far right (EN) | 1440×900 viewport |
+| `99-hero-boxed-ar-desktop-hover.png` | `/ar` hero first tall boxed CTA hover: `#`, white label, arrow far left pointing left (AR) | 1440×900 viewport |
+| `100-hero-boxed-en-mobile-hover.png` | `/eg` hero first tall boxed CTA hover (EN mobile) | 390×844 viewport |
+| `101-hero-boxed-ar-mobile-hover.png` | `/ar` hero first tall boxed CTA hover (AR mobile) | 390×844 viewport |
+| `102-proof-hero-boxed-en-ar-desktop-hover.png` | EN/AR tall boxed first CTA hover side by side | 1440×900 viewport each |
+| `103-proof-hero-boxed-en-ar-mobile-hover.png` | EN/AR tall boxed first CTA hover side by side (mobile) | 390×844 viewport each |
 
-### Fix 3 measurements
+### Fix 3 / Fix 4 measurements
 
-- **Hero CTAs:** computed radius `1000px` (`rounded-full`), `inline-flex items-center justify-center gap-2`, label+arrow group center delta `0`/`0` on desktop. EN label sits left of arrow with arrow transform `none`; AR label sits right of arrow with arrow transform `matrix(-1, 0, 0, 1, 0, 0)` (points left). EN desktop buttons 214.19×50 and 156.17×50; AR 179.86×50 and 129.22×50. No horizontal overflow at 390px (EN buttons wrap to two rows at 390px, AR fits one row).
+- **Hero CTAs (restored tall boxed panels, live parity):** desktop `h-[144px]`, `w-1/2`, `rounded-sm` (`8px`), `p-6` (24px inset), `flex justify-between items-end`; white default (`bg-content`, text `rgb(9, 9, 9)`, label bottom-left, `#` hidden, arrow white-on-white and not visible). Hover inverts to `rgb(9, 9, 9)` background with white label, shows `#` inline (`#BROWSE PHONES`), arrow white and parked far right on the same bottom baseline. Measured EN desktop matches live `https://bidroom-eg.com/eg`: image 688×516 at (32,214), heading panel 688×372 at (720,214), CTAs 344×144 at y=586, x=720/1064; labels y=681, arrow x=1015/1359 (24px right inset). Mobile CTAs 179×72 at y=520, x=16/195.
+- **Hero CTAs AR mirror:** RTL puts the heading panel on the left and image on the right; CTAs 344×144 at y=586, x=32/376 (first CTA right, label bottom-right inset 24px). Hover `#` appears at the right edge, arrow is at the far left (`matrix(-1, 0, 0, 1, 0, 0)`, pointing left), same invert colors and baseline. Mobile AR CTAs 179×72 at y=448, x=16/195; label wraps on the browse CTA as on live. No horizontal overflow, zero console errors, zero visible `#` by default in EN/AR desktop+mobile. Proofs: `75`–`81` (parity), `90`–`95` (default), `98`–`103` (hover).
 - **Hero AR period:** last letter `ر` right edge 104.5625px; period x 101.109375px, width 3.46875px → gap `-0.02px` (attached), desktop and mobile; paragraph is one line on desktop, two on mobile.
 - **Fonts / wordmark:** EN h1/p/logo/price render `Funnel Display Light`; AR h1 is `IBM Plex Sans Arabic Medium` for Arabic glyphs (Latin runs stay Funnel Display), AR p `IBM Plex Sans Arabic Light`; hierarchy is identical `h1 48px/500`, `p 16px/300`, `logo 32px/800`. Wordmark PNG SHA-256 EN = AR = `b3833b934efed3ad0f0448da2c600116d06ab1cc617d5ebf26a85d3bf7157918` (1832 bytes each), box 136.14×32 at y=20.
 - **Pagination:** AR previous `الصفحة السابقة` matrix `(0, -1, 1, 0, 0, 0)` points right; AR next `الصفحة التالية` matrix `(0, 1, -1, 0, 0, 0)` points left; EN previous points left, EN next points right.
 - **English product titles:** `dir=ltr`, computed `direction: ltr`, `text-align: right` in RTL (left in LTR), `ellipsis`/`nowrap`, and title/price outer edges match on `/ar`, `/ar/categories`, and `/ar/categories/phones` (and mirrored on EN). Live-auction cards use the same treatment.
 - **Vendor unauthorized banner:** `?reason` is trimmed + lowercased before comparison; capital-R `?reason=Unauthorized` and lowercase both render `وصول غير مصرح به` on first load in Arabic and `Unauthorized access` in English. The banner is a full-width RTL flow layout (`dir=rtl`, no horizontal overflow), body text spans the available width, and the close button carries `aria-label="إغلاق"`/`Close`. Captures `73`/`74` use the capital-R URL.
 - **Admin / vendor reset:** 340px card, subtle page background, Arabic email label, LTR `name@example.com` placeholder, consistent link color `rgb(59, 130, 246)`.
-- **Hero pills (final geometry):** EN and AR pills use `inline-flex items-center justify-center gap-2`, measured label+arrow gap `8px`, group center delta `0px` and vertical center delta `0px` on desktop and mobile. Arrow is on the right in EN (`transform: none`) and on the left in AR (`matrix(-1, 0, 0, 1, 0, 0)`).
 - **Admin forgot-password line:** single line with `ms-1.5` spacing before the reset link and `line-height: 24px`; captured in `96`/`97` and live admin login `34`/`35`.
+- **Vendor auth no overflow / footer:** vendor `/login` and `/reset-password` at 1440×900, 390×844, and 390×600 have `scrollWidth == clientWidth` (1440/1440, 390/390), footer lockup unclipped, banner body width 291px inside 340px alert, close button 20×20 with `aria-label="إغلاق"`; clicking close removes the alert. Admin login first load with `lng=ar` cookie or localStorage paints `lang=ar`, `dir=rtl`, and language selector at top-left (x=16, y=16) before app mount.
 - **Vendor bidder masking:** backend `bidder_label: "Bidder #N"` is localized to `المزايد #N` in the vendor auction detail table; `22`/`63` show `المزايد #1` with no English chrome.
 - **Early RTL bootstrap:** admin and vendor `index.html` apply `lang=ar`/`dir=rtl` from the persisted `lng` cookie/localStorage before the app bundle paints, so the language selector and page direction are already mirrored on first load.
 
@@ -168,7 +175,7 @@ No UI labels, buttons, headings, badges, table chrome, pagination, dates, status
 - Forgot-password link request flow is out of scope per prompt; no request flow exists.
 - Cart drawer captures (`67`/`68`) are the header cart dropdown opened by hover; user dropdown captures (`69`/`70`) open the authenticated account menu.
 - Vendor `73`/`74` intentionally show the `?reason=Unauthorized` (capital-R) login banner; the handler normalizes the value case-insensitively so the production redirect works.
-- **Hero CTA pill deviation:** pre-patch `origin/master` `28ac7b0` uses wide two-column boxed buttons (`h-[72px] lg:h-[144px]`, no `rounded-full`), so Fix-3's "identical to pre-patch" wording conflicts with its concrete pill description. The shipped implementation keeps the normal-height (`50px`) `rounded-full` pills with centered label+arrow, matching the prior Fix-3 captures and explicit Fix-3 measurements; see `75`–`81` and `90`–`95`.
+- **Hero CTAs restored (Fix-4 correction):** the prior Fix-3 pills were removed in favor of the live tall boxed panels; EN default matches `https://bidroom-eg.com/eg` geometry and hover, and AR is the mirrored equivalent. No pill files remain in the proof set. The default arrow SVG is present with live's white fill on the white surface, so it is visually absent until hover exactly as on live; `#` is `display:none` until hover.
 - **Admin `/requests` blank body (pre-existing):** desktop capture has the Arabic page title/shell only; mobile capture body length is 7 (`الطلبات` only). No console or API errors; the route renders no request data in the current fixture, independent of RTL.
 - **Admin/vendor `/messages` TalkJS notice:** both panels show the existing `TALK_JS_APP_ID` environment-identifier message when no TalkJS app ID is configured; the surrounding chrome is Arabic and the identifier is a config key.
 - Product titles, descriptions, attributes and seller/store names are English DB fixture data, not UI chrome; English product titles inside RTL grids are `dir=ltr` with right-edge alignment and truncation, matching price edges on storefront home, categories, and home live-auction cards.
@@ -181,6 +188,6 @@ No UI labels, buttons, headings, badges, table chrome, pagination, dates, status
 - Storefront: `node node_modules\next\dist\bin\next build` (compiled clean), served with `next start -p 3000`.
 - Admin panel: `cmd /c "node_modules\.bin\tsup.cmd && node_modules\.bin\vite.cmd build && node .\scripts\generate-types.js"` (clean).
 - Vendor panel: `cmd /c "node_modules\.bin\vite.cmd build && node_modules\.bin\tsup.cmd && node .\scripts\generate-types.js"` (clean).
-- Backend: `cmd /c "node_modules\.bin\medusa.cmd build"` (completed successfully); integration Jest run with `TEST_TYPE=integration:http`, `PORT=9099`, `NODE_OPTIONS=--experimental-vm-modules`: 2 suites, 10 tests passed (`admin-auctions.spec.ts` 9 tests + `health.spec.ts` 1 test).
+- Backend: `cmd /c "node_modules\.bin\medusa.cmd build"` (completed successfully); integration Jest run with `TEST_TYPE=integration:http`, `PORT=9099`, `NODE_OPTIONS=--experimental-vm-modules`, `DB_HOST=localhost`, `DB_USERNAME=postgres`, `DB_PASSWORD=postgres`, `DB_PORT=5433`: 2 suites, 10 tests passed (`admin-auctions.spec.ts` 9 tests + `health.spec.ts` 1 test); unit suites `ensure-publishable-key.unit.spec.ts` 5 tests and `storage.unit.spec.ts` 5 tests passed: **20 tests total, 0 failed**.
 - Fixtures removed: baseline restored to `auction=0 bid=0 product=10 seller=3 customer=0 cart=0`.
 - Final DOM audit over all 74 Arabic captures: 74/74 `lang=ar`, `dir=rtl`, 0 horizontal overflow, 0 console/page errors, 0 Arabic-Indic digits, 0 English Show/Hide password strings.
