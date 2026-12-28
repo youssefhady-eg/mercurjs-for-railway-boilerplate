@@ -2,7 +2,7 @@
 
 Captured in Arabic against the local auction fixture (`auc_rtlfix1`, `bid_rtlfix1`) plus the cart/checkout fixture (`cart_01MAY1TVT2XSCS9T2JAFW5Y1R4`).
 
-Final run: **103 screenshots** (`01`–`103`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; all `01`–`74` were recaptured against the final build. Proof captures `75`–`103` cover EN/AR hero parity, tall boxed hero CTAs default+hover (desktop and mobile), header+hero parity, wordmark identity, admin/vendor reset polish, pagination, and the admin forgot-password line. All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero document horizontal overflow, zero console/page errors, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
+Final run: **109 screenshots** (`01`–`109`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; all `01`–`74` were recaptured against the final build. Proof captures `75`–`109` cover EN/AR hero parity, tall boxed hero CTAs default+hover (desktop and mobile), header+hero parity, wordmark identity, admin/vendor reset polish, pagination, the admin forgot-password line, and the Fix-5 header `SELL NOW` / `ابدأ البيع` CTA parity (desktop + 390, zoomed crops). All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero document horizontal overflow, zero console/page errors, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
 
 ## Storefront `/ar`
 
@@ -130,6 +130,12 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 | `101-hero-boxed-ar-mobile-hover.png` | `/ar` hero first tall boxed CTA hover (AR mobile) | 390×844 viewport |
 | `102-proof-hero-boxed-en-ar-desktop-hover.png` | EN/AR tall boxed first CTA hover side by side | 1440×900 viewport each |
 | `103-proof-hero-boxed-en-ar-mobile-hover.png` | EN/AR tall boxed first CTA hover side by side (mobile) | 390×844 viewport each |
+| `104-storefront-en-header-desktop.png` | `/eg` header (EN) | 1440×900 viewport |
+| `105-storefront-ar-header-desktop.png` | `/ar` header (AR) | 1440×900 viewport |
+| `106-storefront-en-header-mobile.png` | `/eg` header (EN mobile) | 390×844 viewport |
+| `107-storefront-ar-header-mobile.png` | `/ar` header (AR mobile) | 390×844 viewport |
+| `108-proof-header-cta-en-ar-desktop-zoom.png` | EN/AR header `SELL NOW` vs `ابدأ البيع` pill crops at 2× | 1440×900 viewport each |
+| `109-proof-header-en-ar-mobile-zoom.png` | EN/AR 390 header crops at 2× | 390×844 viewport each |
 
 ### Fix 3 / Fix 4 measurements
 
@@ -145,6 +151,14 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 - **Vendor auth no overflow / footer:** vendor `/login` and `/reset-password` at 1440×900, 390×844, and 390×600 have `scrollWidth == clientWidth` (1440/1440, 390/390), footer lockup unclipped, banner body width 291px inside 340px alert, close button 20×20 with `aria-label="إغلاق"`; clicking close removes the alert. Admin login first load with `lng=ar` cookie or localStorage paints `lang=ar`, `dir=rtl`, and language selector at top-left (x=16, y=16) before app mount.
 - **Vendor bidder masking:** backend `bidder_label: "Bidder #N"` is localized to `المزايد #N` in the vendor auction detail table; `22`/`63` show `المزايد #1` with no English chrome.
 - **Early RTL bootstrap:** admin and vendor `index.html` apply `lang=ar`/`dir=rtl` from the persisted `lng` cookie/localStorage before the app bundle paints, so the language selector and page direction are already mirrored on first load.
+
+### Fix 5 header CTA measurements
+
+- **EN `/eg` `SELL NOW` (desktop):** rect `x=32, y=17, w=159.89, h=38`; padding `8px 16px 8px 48px`; font `14px / 700`, line-height `22px`; radius `8px`; bg `rgb(9, 9, 9)`, text `rgb(247, 247, 247)`; text rect `x=80, y=27, w=71.89, h=18`, center delta `+4px`; arrow `20×20` at `x=155.89, y=26` same right-side content slot, `opacity: 0`, `transform: none`.
+- **AR `/ar` `ابدأ البيع` (desktop):** rect `x=1271.67, y=17, w=136.33, h=38`; padding `8px 48px 8px 16px` (mirrored: `rtl:pl-4` = `16px`, arrow slot `48px` on the left); same `14px / 700`, line-height `22px`, radius `8px`, bg `rgb(9, 9, 9)`, text `rgb(247, 247, 247)`; text rect `x=1311.67, y=27, w=48.33, h=18`, center delta `-4px` (mirror of EN `+4px`); arrow `20×20` at `x=1287.67, y=26` on the left slot, `opacity: 0`, `transform: matrix(-1, 0, 0, -1, 0, 0)` (180° rotation).
+- **Arrow parity:** EN arrow is present but hidden at `opacity: 0` until group hover, occupying the right content slot; AR uses the identical hidden arrow rotated 180° into the left content slot. No extra arrow added; presence matches.
+- **Mobile 390:** header CTA is hidden below `lg` in both locales (`rect 0×0`), matching live behavior; header height `162px`, `scrollWidth == clientWidth == 390`, zero console/page errors in both locales (`106`/`107`/`109`).
+- **Zoom proofs:** `108` pairs 2× crops of the EN and AR pill; `109` pairs 2× crops of the EN and AR 390 header.
 
 ## Zero-leftovers audit
 
@@ -182,6 +196,7 @@ No UI labels, buttons, headings, badges, table chrome, pagination, dates, status
 - Admin reset card polish and vendor reset email placeholder are proven in `84`/`85` and refreshed `53`/`54`.
 - English product title handling in RTL was applied to both `ProductCard` and `AuctionCard` so home live-auction rows match the categories grid.
 - Vendor auction detail bid rows localize the backend mask `Bidder #N` to `المزايد #N`, verified in `22` and `63`.
+- **Header CTA (Fix-5):** AR header `ابدأ البيع` label is centered in the black pill (mirrored text-center delta `-4px` vs EN `+4px`, same height/radius/font weight). Deviation from EN padding `8px 16px 8px 48px` is only the mirrored direction (`8px 48px 8px 16px`) because it preserves the same 48px arrow slot; width differs (`136.33` vs `159.89`) solely from text measurement. Header CTA remains hidden at 390 in both locales (`hidden lg:block`), matching live.
 
 ## Final verification
 
