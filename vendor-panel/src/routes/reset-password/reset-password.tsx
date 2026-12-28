@@ -11,6 +11,7 @@ import { Form } from "../../components/common/form"
 import { LanguageSwitcher } from "../../components/common/language-switcher/language-switcher"
 import { PasswordInput } from "../../components/common/password-input/password-input"
 import { LogoBox } from "../../components/common/logo-box"
+import { PoweredByGriffin } from "../../components/common/logo-box/powered-by-griffin"
 import { i18n } from "../../components/utilities/i18n"
 import {
   useResetPasswordForEmailPass,
@@ -44,7 +45,7 @@ const InvalidResetToken = () => {
   return (
     <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.invalidLinkTitle")}</Heading>
@@ -73,6 +74,7 @@ const InvalidResetToken = () => {
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )
@@ -144,7 +146,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   return (
     <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[280px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
@@ -159,17 +161,31 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               className="flex w-full flex-col gap-y-6"
             >
               <div className="flex flex-col gap-y-4">
-                <Input type="email" disabled value={invite?.entity_id} />
+                <div className="flex flex-col gap-y-2">
+                  <Text size="small" weight="plus" leading="compact">
+                    {t("fields.email")}
+                  </Text>
+                  <Input
+                    type="email"
+                    dir="ltr"
+                    disabled
+                    value={invite?.entity_id}
+                    className="text-left"
+                  />
+                </div>
                 <Form.Field
                   control={form.control}
                   name="password"
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>{t("fields.password")}</Form.Label>
                         <Form.Control>
                           <PasswordInput
                             autoComplete="new-password"
                             {...field}
+                            dir="ltr"
+                            className="text-left"
                             placeholder={t("resetPassword.newPassword")}
                           />
                         </Form.Control>
@@ -184,10 +200,15 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>
+                          {t("fields.repeatNewPassword")}
+                        </Form.Label>
                         <Form.Control>
                           <PasswordInput
                             autoComplete="off"
                             {...field}
+                            dir="ltr"
+                            className="text-left"
                             placeholder={t("resetPassword.repeatNewPassword")}
                           />
                         </Form.Control>
@@ -227,6 +248,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )
@@ -276,7 +298,7 @@ export const ResetPassword = () => {
   return (
     <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-4 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
@@ -297,10 +319,13 @@ export const ResetPassword = () => {
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>{t("fields.email")}</Form.Label>
                         <Form.Control>
                           <Input
                             autoComplete="email"
                             {...field}
+                            dir="ltr"
+                            className="text-left"
                             placeholder={t("fields.email")}
                           />
                         </Form.Control>
@@ -342,6 +367,7 @@ export const ResetPassword = () => {
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )

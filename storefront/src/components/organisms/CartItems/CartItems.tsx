@@ -6,23 +6,34 @@ import {
 import { HttpTypes } from "@medusajs/types"
 import { EmptyCart } from "./EmptyCart"
 
-export const CartItems = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
+export const CartItems = ({
+  cart,
+  locale,
+}: {
+  cart: HttpTypes.StoreCart | null
+  locale?: string
+}) => {
   if (!cart) return null
 
   const groupedItems: any = groupItemsBySeller(cart)
 
-  if (!Object.keys(groupedItems).length) return <EmptyCart />
+  if (!Object.keys(groupedItems).length) return <EmptyCart locale={locale} />
 
   return Object.keys(groupedItems).map((key) => (
     <div key={key} className="mb-4">
-      <CartItemsHeader seller={groupedItems[key]?.seller} />
+      <CartItemsHeader
+        seller={groupedItems[key]?.seller}
+        locale={locale}
+      />
       <CartItemsProducts
         products={groupedItems[key].items || []}
         currency_code={cart.currency_code}
+        locale={locale}
       />
       <CartItemsFooter
         currency_code={cart.currency_code}
         price={cart.shipping_subtotal}
+        locale={locale}
       />
     </div>
   ))

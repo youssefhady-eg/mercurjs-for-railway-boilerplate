@@ -3,16 +3,23 @@ import { HttpTypes } from "@medusajs/types"
 import { Button, Input } from "@/components/atoms"
 import { Heading, Label } from "@medusajs/ui"
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 import { applyPromotions } from "@/lib/data/cart"
 import { toast } from "@/lib/helpers/toast"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export default function CartPromotionCode({
   cart,
+  locale,
 }: {
   cart:
     | (HttpTypes.StoreCart & { promotions?: HttpTypes.StorePromotion[] })
     | null
+  locale?: string
 }) {
+  const pathname = usePathname()
+  const activeLocale = locale || pathname?.split("/")[1] || ""
+  const strings = getStorefrontStrings(activeLocale).cart
   const [promotionCode, setPromotionCode] = useState("")
   const [isLoading, setIsLoading] = useState(false)
 
@@ -21,9 +28,9 @@ export default function CartPromotionCode({
     try {
       const res = await applyPromotions([promotionCode])
       if (res) {
-        toast.success({ title: "Promotion code applied" })
+        toast.success({ title: strings.promotionApplied })
       } else {
-        toast.error({ title: "Promotion code not found" })
+        toast.error({ title: strings.promotionNotFound })
       }
       setPromotionCode("")
     } catch (err) {
@@ -39,7 +46,7 @@ export default function CartPromotionCode({
         level="h2"
         className="flex flex-row text-3xl-regular gap-x-2 items-baseline items-center"
       >
-        Promotion codes
+        {strings.promotionCodes}
       </Heading>
       <div>
         {cart?.promotions?.map((promo) => (
@@ -52,7 +59,7 @@ export default function CartPromotionCode({
         ))}
       </div>
       <Input
-        placeholder="Enter your promotion code"
+        placeholder={strings.promotionPlaceholder}
         value={promotionCode}
         onChange={(e) => setPromotionCode(e.target.value)}
       />
@@ -64,7 +71,7 @@ export default function CartPromotionCode({
           loading={isLoading}
           variant="tonal"
         >
-          Use promotion code
+          {strings.usePromotion}
         </Button>
       </div>
     </div>

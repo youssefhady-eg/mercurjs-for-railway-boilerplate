@@ -10,6 +10,7 @@ import { getProductPrice } from "@/lib/helpers/get-product-price"
 import {
   formatStorefrontString,
   getStorefrontStrings,
+  isArabicLocale,
 } from "@/lib/storefront-i18n"
 
 export const ProductCard = ({
@@ -32,6 +33,10 @@ export const ProductCard = ({
   })
 
   const productName = String(product.title || strings.productCard.productFallback)
+  const titleDirection =
+    isArabicLocale(locale) && !/[\u0600-\u06FF]/.test(productName)
+      ? "ltr"
+      : undefined
 
   return (
     <div
@@ -99,7 +104,12 @@ export const ProductCard = ({
       >
         <div className="flex justify-between p-4">
           <div className="w-full text-start">
-            <h3 className="heading-sm truncate text-start">{product.title}</h3>
+            <h3
+              className="heading-sm truncate text-start"
+              dir={titleDirection}
+            >
+              {product.title}
+            </h3>
             <div className="flex items-center gap-2 mt-2">
               <p className="font-medium">
                 {cheapestPrice?.calculated_price || strings.productCard.notAvailable}

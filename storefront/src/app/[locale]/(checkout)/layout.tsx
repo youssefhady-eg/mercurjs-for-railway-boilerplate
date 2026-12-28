@@ -1,12 +1,18 @@
 import { Button } from "@/components/atoms"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { CollapseIcon } from "@/icons"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode
+  params: Promise<{ locale: string }>
 }>) {
+  const { locale } = await params
+  const strings = getStorefrontStrings(locale)
+
   return (
     <>
       <header>
@@ -14,15 +20,15 @@ export default async function RootLayout({
           <div className="absolute top-3">
             <LocalizedClientLink href="/cart">
               <Button variant="tonal" className="flex items-center gap-2">
-                <CollapseIcon className="rotate-90" />
-                <span className="hidden lg:block">Back to cart</span>
+                <CollapseIcon className="rotate-90 rtl:-scale-x-100" />
+                <span className="hidden lg:block">{strings.cart.backToCart}</span>
               </Button>
             </LocalizedClientLink>
           </div>
-          <div className="flex items-center justify-center pl-4 lg:pl-0 w-full">
+          <div className="flex items-center justify-center ps-4 lg:ps-0 w-full">
             <LocalizedClientLink
               href="/"
-              className="text-primary text-3xl lg:text-[32px] font-extrabold tracking-tight leading-none"
+              className="brand-wordmark text-primary text-3xl lg:text-[32px] font-extrabold tracking-tight leading-none"
             >
               BidRoom
             </LocalizedClientLink>

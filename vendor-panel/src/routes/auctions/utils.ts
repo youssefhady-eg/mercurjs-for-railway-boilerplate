@@ -8,7 +8,7 @@ export const formatEgp = (amount: number | null | undefined): string => {
   }
 
   const locale = i18n.language?.toLowerCase().startsWith("ar")
-    ? "ar-EG"
+    ? "ar-EG-u-nu-latn"
     : "en-US"
 
   return new Intl.NumberFormat(locale, {

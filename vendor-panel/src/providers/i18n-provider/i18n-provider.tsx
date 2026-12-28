@@ -20,6 +20,8 @@ export const I18nProvider = ({ children }: I18nProviderProps) => {
   useEffect(() => {
     document.documentElement.setAttribute("dir", direction)
     document.documentElement.setAttribute("lang", locale)
+    document.title =
+      locale === "ar" ? "لوحة بائعي BidRoom" : "BidRoom Seller Panel"
   }, [direction, locale])
 
   return <Provider locale={formatLocaleCode(locale)}>{children}</Provider>

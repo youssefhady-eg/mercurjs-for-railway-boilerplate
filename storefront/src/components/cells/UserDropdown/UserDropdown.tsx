@@ -14,6 +14,7 @@ import { useUnreads } from "@talkjs/react"
 import { useParams } from "next/navigation"
 import { useState } from "react"
 import { getAuctionStrings } from "@/lib/auction-strings"
+import { getIntlLocale, getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export const UserDropdown = ({
   user,
@@ -22,11 +23,14 @@ export const UserDropdown = ({
 }) => {
   const [open, setOpen] = useState(false)
   const params = useParams()
-  const strings = getAuctionStrings(
+  const locale =
     typeof params?.locale === "string" ? params.locale : undefined
-  )
-
+  const strings = getAuctionStrings(locale)
+  const navigation = getStorefrontStrings(locale).navigation
   const unreads = useUnreads()
+  const unreadCount = new Intl.NumberFormat(getIntlLocale(locale)).format(
+    unreads?.length || 0
+  )
 
   return (
     <div
@@ -38,7 +42,7 @@ export const UserDropdown = ({
       <LocalizedClientLink
         href="/user"
         className="relative"
-        aria-label="Go to user profile"
+        aria-label={navigation.goToProfile}
       >
         <ProfileIcon size={20} />
       </LocalizedClientLink>
@@ -54,9 +58,9 @@ export const UserDropdown = ({
             <NavigationItem href="/user/bids">{strings.nav.myBids}</NavigationItem>
             <NavigationItem href="/user/messages" className="relative">
               {strings.nav.messages}
-              {Boolean(unreads?.length) && (
-                <Badge className="absolute top-3 left-24 w-4 h-4 p-0">
-                  {unreads?.length}
+              {Boolean(unreadCount !== "0") && (
+                <Badge className="absolute top-3 end-2 w-4 h-4 p-0">
+                  {unreadCount}
                 </Badge>
               )}
             </NavigationItem>

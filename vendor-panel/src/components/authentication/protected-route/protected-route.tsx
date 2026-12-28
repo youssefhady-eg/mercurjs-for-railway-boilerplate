@@ -20,7 +20,7 @@ export const ProtectedRoute = () => {
   if (!seller) {
     return (
       <Navigate
-        to={`/login${error?.message ? "?reason=unauthorized" : ""}`}
+        to="/login?reason=unauthorized"
         state={{ from: location }}
         replace
       />

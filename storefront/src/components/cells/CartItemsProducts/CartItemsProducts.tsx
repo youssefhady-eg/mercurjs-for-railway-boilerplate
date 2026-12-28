@@ -2,6 +2,7 @@ import Image from "next/image"
 import { HttpTypes } from "@medusajs/types"
 import { convertToLocale } from "@/lib/helpers/money"
 import { filterValidCartItems } from "@/lib/helpers/filter-valid-cart-items"
+import { getIntlLocale, getStorefrontStrings } from "@/lib/storefront-i18n"
 import { DeleteCartItemButton } from "@/components/molecules"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { UpdateCartItemButton } from "@/components/molecules/UpdateCartItemButton/UpdateCartItemButton"
@@ -11,12 +12,17 @@ export const CartItemsProducts = ({
   currency_code,
   delete_item = true,
   change_quantity = true,
+  locale,
 }: {
   products: HttpTypes.StoreCartLineItem[]
   currency_code: string
   delete_item?: boolean
   change_quantity?: boolean
+  locale?: string
 }) => {
+  const strings = getStorefrontStrings(locale).cart
+  const intlLocale = getIntlLocale(locale)
+  const numberFormat = new Intl.NumberFormat(intlLocale)
   // Filter out items with invalid data (missing prices/variants)
   const validProducts = filterValidCartItems(products)
 
@@ -28,6 +34,7 @@ export const CartItemsProducts = ({
         const total = convertToLocale({
           amount: product.subtotal ?? 0,
           currency_code,
+          locale: intlLocale,
         })
 
         return (
@@ -37,7 +44,7 @@ export const CartItemsProducts = ({
                 {product.thumbnail ? (
                   <Image
                     src={decodeURIComponent(product.thumbnail)}
-                    alt="Product thumbnail"
+                    alt={product.product_title || strings.productThumbnail}
                     width={100}
                     height={132}
                     className="rounded-xs w-[100px] h-[132px] object-contain"
@@ -45,7 +52,7 @@ export const CartItemsProducts = ({
                 ) : (
                   <Image
                     src={"/images/placeholder.svg"}
-                    alt="Product thumbnail"
+                    alt={strings.productThumbnail}
                     width={50}
                     height={66}
                     className="rounded-xs w-[50px] h-[66px] object-contain opacity-30"
@@ -60,7 +67,10 @@ export const CartItemsProducts = ({
                   href={`/products/${product.product_handle}`}
                 >
                   <div className="w-[100px] md:w-[200px] lg:w-[280px] mb-4 lg:mb-0">
-                    <h3 className="heading-xs uppercase truncate">
+                    <h3
+                      className="heading-xs uppercase truncate text-start"
+                      dir="ltr"
+                    >
                       {product.product_title}
                       {product.subtitle && ` - ${product.subtitle}`}
                     </h3>
@@ -68,7 +78,7 @@ export const CartItemsProducts = ({
                 </LocalizedClientLink>
                 {delete_item && (
                   <div className="lg:flex">
-                    <DeleteCartItemButton id={product.id} />
+                    <DeleteCartItemButton id={product.id} locale={locale} />
                   </div>
                 )}
               </div>
@@ -93,15 +103,18 @@ export const CartItemsProducts = ({
                     <UpdateCartItemButton
                       quantity={product.quantity}
                       lineItemId={product.id}
+                      locale={locale}
                     />
                   ) : (
                     <p>
-                      Quantity:{" "}
-                      <span className="text-primary">{product.quantity}</span>
+                      {strings.quantity}:{" "}
+                      <span className="text-primary">
+                        {numberFormat.format(product.quantity)}
+                      </span>
                     </p>
                   )}
                 </div>
-                <div className="lg:text-right flex lg:block items-center gap-2 mt-4 lg:mt-0">
+                <div className="lg:text-end flex lg:block items-center gap-2 mt-4 lg:mt-0">
                   <p className="label-lg">{total}</p>
                 </div>
               </div>

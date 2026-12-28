@@ -152,6 +152,12 @@ button:disabled svg path {
   -moz-appearance: textfield;
 }
 
+.brand-wordmark {
+  color: rgb(var(--content-primary));
+  text-shadow: none;
+  filter: none;
+}
+
 /* Arabic / RTL */
 html[dir="rtl"] body {
   font-family: var(--font-arabic), "IBM Plex Sans Arabic", "Noto Sans Arabic",

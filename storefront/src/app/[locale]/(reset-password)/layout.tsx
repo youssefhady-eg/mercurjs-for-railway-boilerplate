@@ -9,10 +9,10 @@ export default function ResetPasswordLayout({
     <>
       <header>
         <div className="relative w-full py-2 lg:px-8 px-4">
-          <div className="flex items-center justify-center pl-4 lg:pl-0 w-full">
+          <div className="flex items-center justify-center ps-4 lg:ps-0 w-full">
             <LocalizedClientLink
               href="/"
-              className="text-primary text-3xl lg:text-[32px] font-extrabold tracking-tight leading-none"
+              className="brand-wordmark text-primary text-3xl lg:text-[32px] font-extrabold tracking-tight leading-none"
             >
               BidRoom
             </LocalizedClientLink>

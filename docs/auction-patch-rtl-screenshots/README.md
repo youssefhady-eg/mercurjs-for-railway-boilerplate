@@ -1,8 +1,8 @@
 # Auction Patch RTL Screenshots
 
-Captured in Arabic against the local auction fixture (`auc_rtlfix1`, `bid_rtlfix1`).
-All 64 captures verified `lang=ar`, `dir=rtl`, zero console errors and no document horizontal overflow.
-The full 64-shot run was repeated after the localized password-visibility controls were added; the final diagnostics contain no English `Show password` / `Hide password` text.
+Captured in Arabic against the local auction fixture (`auc_rtlfix1`, `bid_rtlfix1`) plus the cart/checkout fixture (`cart_01MAY1TVT2XSCS9T2JAFW5Y1R4`).
+
+Final run: **74 screenshots** (`01`–`74`), all verified with `lang=ar`, `dir=rtl`, zero console errors, zero document horizontal overflow, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=unauthorized` URL is the intentional vendor unauthorized-banner capture (`73`/`74`).
 
 ## Storefront `/ar`
 
@@ -30,8 +30,18 @@ The full 64-shot run was repeated after the localized password-visibility contro
 | `31-storefront-ar-register-mobile.png` | `/ar/user/register` | 390×844 |
 | `32-storefront-ar-reset-password-desktop.png` | `/ar/reset-password` | 1440×900 |
 | `33-storefront-ar-reset-password-mobile.png` | `/ar/reset-password` | 390×844 |
+| `65-storefront-ar-cart-desktop.png` | `/ar/cart` (authenticated customer + cart fixture) | 1440×900 |
+| `66-storefront-ar-cart-mobile.png` | `/ar/cart` (authenticated customer + cart fixture) | 390×844 |
+| `67-storefront-ar-cart-drawer-open-desktop.png` | `/ar` with cart dropdown open | 1440×900 |
+| `68-storefront-ar-cart-drawer-open-mobile.png` | `/ar` with cart dropdown open | 390×844 |
+| `69-storefront-ar-user-dropdown-open-desktop.png` | `/ar` with user dropdown open | 1440×900 |
+| `70-storefront-ar-user-dropdown-open-mobile.png` | `/ar` with user dropdown open | 390×844 |
+| `71-storefront-ar-login-desktop.png` | `/ar/user` (login) | 1440×900 |
+| `72-storefront-ar-login-mobile.png` | `/ar/user` (login) | 390×844 |
 
 ## Admin panel — Arabic RTL
+
+Titles render as `لوحة تحكم Griffin`.
 
 | File | Route | Viewport |
 | --- | --- | --- |
@@ -60,6 +70,8 @@ The full 64-shot run was repeated after the localized password-visibility contro
 
 ## Vendor panel — Arabic RTL
 
+Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR inside the RTL layout.
+
 | File | Route | Viewport |
 | --- | --- | --- |
 | `20-vendor-auctions-list-ar.png` | `/auctions` | 1440×900 |
@@ -82,21 +94,24 @@ The full 64-shot run was repeated after the localized password-visibility contro
 | `62-vendor-auction-create-ar-mobile.png` | `/auctions/create` | 390×844 |
 | `63-vendor-auction-detail-ar-mobile.png` | `/auctions/auc_rtlfix1` | 390×844 |
 | `64-vendor-tier-purchases-ar-mobile.png` | `/auctions/tiers` | 390×844 |
+| `73-vendor-login-unauthorized-ar-desktop.png` | `/login?reason=unauthorized` (unauthorized banner) | 1440×900 |
+| `74-vendor-login-unauthorized-ar-mobile.png` | `/login?reason=unauthorized` (unauthorized banner) | 390×844 |
 
-## Zero-English-leftovers audit
+## Zero-leftovers audit
 
-The audit over all 64 pages found **zero remaining English UI-chrome strings**. The remaining Latin tokens fall into these non-chrome categories:
+Audit run over all **74** pages: **0** pages with `lang != ar`, `dir != rtl`, `overflowX`, console/page errors, English `Show/Hide password`, or Arabic-Indic digits.
+
+SQLite/DB fixture data and identifiers stay Latin by design. The remaining Latin tokens (85 unique phrases in the DOM audit) fall into these non-chrome categories:
 
 | Category | Tokens | Where |
 | --- | --- | --- |
-| Brand and rebrand wordmarks | `BidRoom`, `Griffin`, `BidRoom Seller Panel`, `Powered by Griffin`, `BidRoom.` | Storefront header/footer, admin login, vendor panel |
+| Brand and rebrand wordmarks | `BidRoom`, `Griffin`, `BidRoom.` | Storefront header/footer, admin/vendor panels; `POWERED BY Griffin` lockup stays Latin per `docs/REBRAND-SPEC.md` (only its `alt`/`title` are localized) |
 | Language switcher labels | `EN`, `AR`, `English` | Storefront header, admin/vendor auth switchers |
 | Country code | `EG` | Storefront shipping selector and `/ar` header |
 | External service names | `Stripe Connect`, `TalkJS`, `Facebook`, `Instagram`, `LinkedIn`, `API` | Vendor sidebar/messages, storefront footer, tier-purchase copy |
-| Data identifiers and technical fields | `auc_rtlfix1`, `prod_01...`, `sel_01...`, `TALK_JS_APP_ID`, `admin@local.test`, `bidroom.eg`, `cmd+K` | Fixture/DB IDs, env-var hint, emails, domains |
-| Seller/store/product fixture content | `Cairo Mobile Hub`, `Tarek Mansour`, `Alexandria Phones`, `Maadi Tech Store`, `iPhone 15 Pro Max...`, `Samsung Galaxy S24 Ultra...`, `Like New`, `Sealed New`, product description/attributes | Database fixture data rendered as content |
-| Search terms | `iphone`, `zzzzzz` | Search query shown in the search-results fixture |
-| Route/title technical strings | `prod` in dev-only fixture labels | Fixture data |
+| Data identifiers and technical fields | `auc_rtlfix1`, `prod_01...`, `sel_01...`, `TALK_JS_APP_ID`, `admin@local.test`, `bidroom.eg`, `iphone`, `zzzzzz` | Fixture/DB IDs, env-var hint, emails, domains, search terms |
+| Seller/store/product fixture content | `Cairo Mobile Hub`, `Tarek Mansour`, `Cairo Mobile Hub`, `Alexandria Phones`, `Maadi Tech Store`, `iPhone 15 Pro Max...`, `Samsung Galaxy S24 Ultra...`, `Like New`, `Sealed New`, grades, battery text, product descriptions/attributes | English database fixture rendered as content |
+| Auth fixture values | `Bidder`, `admin` | Fixture account names shown in authenticated captures |
 
 No UI labels, buttons, headings, badges, table chrome, pagination, dates, statuses, empty states, auth forms or validation strings remain in English in the captured Arabic pages.
 
@@ -105,5 +120,9 @@ No UI labels, buttons, headings, badges, table chrome, pagination, dates, status
 - Product titles, descriptions, attributes and seller/store names come from the English database fixture; they are data, not interface chrome, and were left untranslated.
 - `Stripe Connect` is kept as the vendor payment-provider brand name; `TalkJS` and `TALK_JS_APP_ID` are external-service identifiers; social footer links use the brand names.
 - Admin sidebar store name `BidRoom` is loaded from backend `store.name`.
-- `Griffin` branding on admin login and `Powered by Griffin` on vendor auth follow `docs/REBRAND-SPEC.md`; the storefront and vendor wordmark use `BidRoom`.
-- `Show password` / `Hide password` accessibility text is now localized via a custom `PasswordInput` in both panels instead of the `@medusajs/ui` input's hardcoded English `sr-only` label.
+- `Griffin` branding on admin login and `POWERED BY Griffin` on vendor/storefront auth follow `docs/REBRAND-SPEC.md`; the lockup remains Latin and only its alt/title text is Arabic-localized.
+- `Show password` / `Hide password` accessibility text is localized via a custom `PasswordInput` in both panels instead of the `@medusajs/ui` input's hardcoded English `sr-only` label.
+- Western digits are enforced everywhere, including admin `formatMoney` (`ar-EG-u-nu-latn`) and vendor `formatEgp` (`ar-EG-u-nu-latn`), plus storefront `getIntlLocale` (`ar-EG-u-nu-latn`).
+- Forgot-password link request flow is out of scope per prompt; no request flow exists.
+- Cart drawer captures (`67`/`68`) are the header cart dropdown opened by hover; user dropdown captures (`69`/`70`) open the authenticated account menu.
+- Vendor `73`/`74` intentionally show the `?reason=unauthorized` login banner after `ProtectedRoute` redirects unauthenticated visits to `/login?reason=unauthorized`.

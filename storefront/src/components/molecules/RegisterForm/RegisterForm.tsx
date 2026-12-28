@@ -72,7 +72,7 @@ const Form = ({ locale }: { locale: string }) => {
   return (
     <main className="container">
       <Container className="border max-w-xl mx-auto mt-8 p-4">
-        <h1 className="heading-md text-primary uppercase mb-8">
+        <h1 className="heading-md text-primary uppercase mb-8 text-center">
           {strings.title}
         </h1>
         <form onSubmit={handleSubmit(submit)}>
@@ -135,7 +135,7 @@ const Form = ({ locale }: { locale: string }) => {
         </form>
       </Container>
       <Container className="border max-w-xl mx-auto mt-8 p-4">
-        <h1 className="heading-md text-primary uppercase mb-8">
+        <h1 className="heading-md text-primary uppercase mb-8 text-center">
           {strings.haveAccount}
         </h1>
         <p className="text-center label-md">

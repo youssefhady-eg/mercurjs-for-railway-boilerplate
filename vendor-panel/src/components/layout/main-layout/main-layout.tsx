@@ -95,7 +95,7 @@ const Header = () => {
   const fallback = seller?.photo || "B"
 
   return (
-    <div className="w-full p-3 p-0.5 pr-2 bg-ui-bg-subtle grid w-full grid-cols-[24px_1fr_15px] items-center gap-x-3">
+    <div className="w-full p-3 p-0.5 pe-2 bg-ui-bg-subtle grid w-full grid-cols-[24px_1fr_15px] items-center gap-x-3">
       {fallback ? (
         <div className="w-7 h-7">
           <ImageAvatar src={seller?.photo || "/logo.svg"} size={7} rounded />
@@ -103,7 +103,7 @@ const Header = () => {
       ) : (
         <Skeleton className="h-6 w-6 rounded-md" />
       )}
-      <div className="block overflow-hidden text-left">
+      <div className="block overflow-hidden text-start">
         {name ? (
           <Text
             size="small"
@@ -269,7 +269,7 @@ const Searchbar = () => {
         )}
       >
         <MagnifyingGlass />
-        <div className="flex-1 text-left">
+        <div className="flex-1 text-start">
           <Text size="small" leading="compact" weight="plus">
             {t("app.search.label")}
           </Text>

@@ -66,7 +66,7 @@ const isArabic = () => i18n.language?.toLowerCase().startsWith("ar")
 export function formatMoney(amount: number | null | undefined): string {
   const value = Number(amount ?? 0)
   if (isArabic()) {
-    return new Intl.NumberFormat("ar-EG", {
+    return new Intl.NumberFormat("ar-EG-u-nu-latn", {
       style: "currency",
       currency: "EGP",
       minimumFractionDigits: 0,

@@ -18,17 +18,18 @@ const inputBaseStyles = clx(
 export const PasswordInput = React.forwardRef<
   HTMLInputElement,
   PasswordInputProps
->(({ className, ...props }, ref) => {
+>(({ className, dir, ...props }, ref) => {
   const { t } = useTranslation()
   const [visible, setVisible] = React.useState(false)
 
   return (
-    <div className="relative">
+    <div className="relative" dir={dir}>
       <input
         ref={ref}
         type={visible ? "text" : "password"}
         className={clx(inputBaseStyles, "txt-compact-small h-8 pe-8 ps-2 py-1.5", className)}
         {...props}
+        dir={dir}
       />
       <div className="absolute end-0 bottom-0 flex h-8 w-8 items-center justify-center border-s">
         <button

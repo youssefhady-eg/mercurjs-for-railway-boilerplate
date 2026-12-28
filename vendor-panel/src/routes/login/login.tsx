@@ -110,7 +110,8 @@ export const Login = () => {
                           <Input
                             autoComplete="email"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="name@example.com"
                           />
                         </Form.Control>
@@ -129,7 +130,8 @@ export const Login = () => {
                           <PasswordInput
                             autoComplete="current-password"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="••••••••"
                           />
                         </Form.Control>
@@ -154,7 +156,7 @@ export const Login = () => {
                   {serverError}
                 </Alert>
               )}
-              {!serverError && reason && (
+              {!serverError && reason === "unauthorized" && (
                 <Alert
                   className="bg-ui-bg-base items-start p-3"
                   dismissible

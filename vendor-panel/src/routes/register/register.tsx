@@ -167,7 +167,8 @@ export const Register = () => {
                           <Input
                             autoComplete="email"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="name@example.com"
                           />
                         </Form.Control>
@@ -186,7 +187,8 @@ export const Register = () => {
                           <PasswordInput
                             autoComplete="new-password"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="••••••••"
                           />
                         </Form.Control>
@@ -201,13 +203,14 @@ export const Register = () => {
                     return (
                       <Form.Item>
                         <Form.Label>
-                          {t("resetPassword.repeatNewPassword")}
+                          {t("fields.confirmPassword")}
                         </Form.Label>
                         <Form.Control>
                           <PasswordInput
                             autoComplete="new-password"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="••••••••"
                           />
                         </Form.Control>

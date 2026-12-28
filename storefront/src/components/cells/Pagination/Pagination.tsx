@@ -1,6 +1,12 @@
 "use client"
 import { PaginationButton } from "@/components/atoms"
 import { CollapseIcon, MeatballsMenuIcon } from "@/icons"
+import { usePathname } from "next/navigation"
+import {
+  formatStorefrontString,
+  getIntlLocale,
+  getStorefrontStrings,
+} from "@/lib/storefront-i18n"
 
 export const Pagination = ({
   pages,
@@ -11,12 +17,22 @@ export const Pagination = ({
   setPage: (page: number) => void
   currentPage: number
 }) => {
+  const pathname = usePathname()
+  const locale = pathname?.split("/")[1] || ""
+  const strings = getStorefrontStrings(locale).navigation
+  const numberFormat = new Intl.NumberFormat(getIntlLocale(locale))
+  const pageLabel = (page: number) => numberFormat.format(page)
+
   const renderPaginationButtons = () => {
     const buttons = [] as React.ReactNode[]
 
     if (currentPage > 2) {
       buttons.push(
-        <PaginationButton key={`gap-left`} disabled aria-label="More pages">
+        <PaginationButton
+          key={`gap-left`}
+          disabled
+          aria-label={strings.morePages}
+        >
           <MeatballsMenuIcon />
         </PaginationButton>
       )
@@ -26,10 +42,12 @@ export const Pagination = ({
       buttons.push(
         <PaginationButton
           key={`page-${currentPage - 1}`}
-          aria-label={`Go to page ${currentPage - 1}`}
+          aria-label={formatStorefrontString(strings.goToPage, {
+            page: pageLabel(currentPage - 1),
+          })}
           onClick={() => setPage(currentPage - 1)}
         >
-          {currentPage - 1}
+          {pageLabel(currentPage - 1)}
         </PaginationButton>
       )
     }
@@ -38,9 +56,11 @@ export const Pagination = ({
       <PaginationButton
         key={`page-${currentPage}`}
         isActive
-        aria-label={`Current page, page ${currentPage}`}
+        aria-label={formatStorefrontString(strings.currentPage, {
+          page: pageLabel(currentPage),
+        })}
       >
-        {currentPage}
+        {pageLabel(currentPage)}
       </PaginationButton>
     )
 
@@ -48,17 +68,23 @@ export const Pagination = ({
       buttons.push(
         <PaginationButton
           key={`page-${currentPage + 1}`}
-          aria-label={`Go to page ${currentPage + 1}`}
+          aria-label={formatStorefrontString(strings.goToPage, {
+            page: pageLabel(currentPage + 1),
+          })}
           onClick={() => setPage(currentPage + 1)}
         >
-          {currentPage + 1}
+          {pageLabel(currentPage + 1)}
         </PaginationButton>
       )
     }
 
     if (currentPage < pages - 1) {
       buttons.push(
-        <PaginationButton key={`gap-right`} disabled aria-label="More pages">
+        <PaginationButton
+          key={`gap-right`}
+          disabled
+          aria-label={strings.morePages}
+        >
           <MeatballsMenuIcon />
         </PaginationButton>
       )
@@ -73,9 +99,9 @@ export const Pagination = ({
         disabled={Boolean(currentPage === 1)}
         onClick={() => setPage(currentPage - 1)}
         className="border-none"
-        aria-label="Previous page"
+        aria-label={strings.previousPage}
       >
-        <CollapseIcon size={20} className="rotate-90" />
+        <CollapseIcon size={20} className="rotate-90 rtl:-scale-x-100" />
       </PaginationButton>
 
       {renderPaginationButtons()}
@@ -84,9 +110,9 @@ export const Pagination = ({
         disabled={Boolean(currentPage === pages)}
         onClick={() => setPage(currentPage + 1)}
         className="border-none"
-        aria-label="Next page"
+        aria-label={strings.nextPage}
       >
-        <CollapseIcon size={20} className="-rotate-90" />
+        <CollapseIcon size={20} className="-rotate-90 rtl:-scale-x-100" />
       </PaginationButton>
     </div>
   )

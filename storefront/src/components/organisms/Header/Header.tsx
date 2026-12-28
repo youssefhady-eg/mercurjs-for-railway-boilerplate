@@ -49,10 +49,10 @@ export const Header = async ({ locale }: { locale?: string }) => {
             <SellNowButton locale={locale} />
           </div>
         </div>
-        <div className="flex lg:justify-center lg:w-1/3 items-center pl-2 lg:pl-0 shrink-0">
+        <div className="flex lg:justify-center lg:w-1/3 items-center ps-2 lg:ps-0 shrink-0">
           <LocalizedClientLink
             href="/"
-            className="text-primary text-2xl lg:text-[32px] font-extrabold tracking-tight leading-none"
+            className="brand-wordmark text-primary text-2xl lg:text-[32px] font-extrabold tracking-tight leading-none"
           >
             BidRoom
           </LocalizedClientLink>
@@ -74,7 +74,7 @@ export const Header = async ({ locale }: { locale?: string }) => {
             <LocalizedClientLink href="/user/wishlist" className="relative">
               <HeartIcon size={20} />
               {Boolean(wishlistCount) && (
-                <Badge className="absolute -top-2 -right-2 w-4 h-4 p-0">
+                <Badge className="absolute -top-2 -end-2 w-4 h-4 p-0">
                   {wishlistCount}
                 </Badge>
               )}

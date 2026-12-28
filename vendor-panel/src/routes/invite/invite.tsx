@@ -259,7 +259,8 @@ const CreateView = ({
                       <Input
                         autoComplete="off"
                         {...field}
-                        className="bg-ui-bg-field-component"
+                        dir="ltr"
+                        className="bg-ui-bg-field-component text-left"
                         placeholder={t("fields.email")}
                       />
                     </Form.Control>
@@ -313,7 +314,8 @@ const CreateView = ({
                       <PasswordInput
                         autoComplete="new-password"
                         {...field}
-                        className="bg-ui-bg-field-component"
+                        dir="ltr"
+                        className="bg-ui-bg-field-component text-left"
                         placeholder={t("fields.password")}
                       />
                     </Form.Control>
@@ -331,7 +333,8 @@ const CreateView = ({
                       <PasswordInput
                         autoComplete="off"
                         {...field}
-                        className="bg-ui-bg-field-component"
+                        dir="ltr"
+                        className="bg-ui-bg-field-component text-left"
                         placeholder={t("fields.repeatPassword")}
                       />
                     </Form.Control>

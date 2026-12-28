@@ -2653,7 +2653,7 @@
   },
   "login": {
     "forgotPassword": "نسيت كلمة المرور؟ <0>إعادة تعيين</0>",
-    "title": "مرحبًا بك في BidRoom Seller Panel",
+    "title": "مرحبًا بك في لوحة بائعي BidRoom",
     "hint": "سجل الدخول للوصول إلى منطقة الحساب",
     "notSellerYet": "لست بائعًا بعد؟ <0>أنشئ حسابًا</0>",
     "invalidCredentials": "بريد إلكتروني أو كلمة مرور غير صحيحة",
@@ -2662,7 +2662,7 @@
     "unauthorizedDescription": "انتهت جلستك أو حساب البائع الخاص بك غير مصرح له بعد. سجّل الدخول بحساب بائع معتمد، أو انتظر موافقة المسؤول إذا كنت قد سجلت مؤخرًا."
   },
   "register": {
-    "title": "انضم إلى BidRoom Seller Panel",
+    "title": "انضم إلى لوحة بائعي BidRoom",
     "hint": "سجّل للبدء في البيع",
     "alreadySeller": "هل لديك حساب بالفعل؟ <0>تسجيل الدخول</0>",
     "companyName": "اسم الشركة",
@@ -2679,7 +2679,7 @@
     "emailTaken": "هذا البريد الإلكتروني مسجل بالفعل"
   },
   "invite": {
-    "title": "مرحبًا بك في BidRoom Seller Panel",
+    "title": "مرحبًا بك في لوحة بائعي BidRoom",
     "hint": "أنشئ حسابك أدناه",
     "backToLogin": "العودة إلى تسجيل الدخول",
     "createAccount": "إنشاء حساب",
@@ -2687,8 +2687,8 @@
     "emailTooltip": "لا يمكن تغيير بريدك الإلكتروني. إذا كنت ترغب في استخدام بريد إلكتروني آخر، يجب إرسال دعوة جديدة.",
     "invalidInvite": "الدعوة غير صالحة أو انتهت صلاحيتها.",
     "successTitle": "تم تسجيل حسابك بنجاح",
-    "successHint": "ابدأ باستخدام BidRoom Seller Panel الآن.",
-    "successAction": "ابدأ BidRoom Seller Panel",
+    "successHint": "ابدأ باستخدام لوحة بائعي BidRoom الآن.",
+    "successAction": "ابدأ لوحة بائعي BidRoom",
     "invalidTokenTitle": "رمز الدعوة غير صالح",
     "invalidTokenHint": "حاول طلب رابط دعوة جديد.",
     "passwordMismatch": "كلمات المرور غير متطابقة",
@@ -3286,7 +3286,8 @@
   "auth": {
     "language": "اللغة",
     "showPassword": "إظهار كلمة المرور",
-    "hidePassword": "إخفاء كلمة المرور"
+    "hidePassword": "إخفاء كلمة المرور",
+    "poweredBy": "مدعوم من Griffin"
   },
   "vendorPages": {
     "dashboard": "لوحة التحكم",

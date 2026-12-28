@@ -15,8 +15,11 @@ export const convertToLocale = ({
   maximumFractionDigits,
   locale = "en-US",
 }: ConvertToLocaleParams) => {
+  const resolvedLocale = locale?.toLowerCase().startsWith("ar")
+    ? "ar-EG-u-nu-latn"
+    : locale
   return currency_code && !isEmpty(currency_code)
-    ? new Intl.NumberFormat(locale, {
+    ? new Intl.NumberFormat(resolvedLocale, {
         style: "currency",
         currency: currency_code,
         minimumFractionDigits,

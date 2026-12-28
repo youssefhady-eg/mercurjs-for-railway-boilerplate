@@ -3286,7 +3286,8 @@
   "auth": {
     "language": "Language",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "poweredBy": "Powered by Griffin"
   },
   "vendorPages": {
     "dashboard": "Dashboard",

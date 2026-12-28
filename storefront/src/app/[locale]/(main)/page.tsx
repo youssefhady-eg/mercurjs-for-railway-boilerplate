@@ -120,6 +120,7 @@ export default async function Home({
       />
 
       <Hero
+        locale={locale}
         image="/images/hero/phones-hero.jpg"
         heading={
           isArabic

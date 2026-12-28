@@ -10,7 +10,7 @@ export const isArabicLocale = (locale?: string | null) =>
   getStorefrontLanguage(locale) === "ar"
 
 export const getIntlLocale = (locale?: string | null) =>
-  isArabicLocale(locale) ? "ar-EG" : "en-US"
+  isArabicLocale(locale) ? "ar-EG-u-nu-latn" : "en-US"
 
 type DeepString<T> = {
   [K in keyof T]: T[K] extends string ? string : DeepString<T[K]>
@@ -51,6 +51,9 @@ const EN = {
     xiaomi: "Xiaomi",
     google: "Google",
     pixel: "Pixel",
+  },
+  hero: {
+    imageAlt: "Hero banner - {heading}",
   },
   productCard: {
     view: "View {name}",
@@ -126,6 +129,63 @@ const EN = {
     categoryTitleOther: "{name} Phones in Egypt",
     categoryDescription:
       "Browse {name} listings from verified sellers in Egypt. EGP prices, condition and battery health on every listing — only on BidRoom.",
+  },
+  cart: {
+    metaTitle: "Cart",
+    metaDescription: "My cart page",
+    title: "Shopping cart",
+    emptyTitle: "Your shopping cart is currently empty",
+    emptyBody: "Your shopping cart is currently empty.",
+    emptyDropdownTitle: "Your shopping cart is empty",
+    lookingForPhones: "Looking for phones?",
+    explore: "Explore",
+    exploreHome: "Explore Home Page",
+    goToCart: "Go to cart",
+    goToCheckout: "Go to checkout",
+    items: "Items",
+    delivery: "Delivery",
+    tax: "Tax",
+    total: "Total",
+    discount: "Discount",
+    promotionCodes: "Promotion codes",
+    promotionPlaceholder: "Enter your promotion code",
+    usePromotion: "Use promotion code",
+    promotionApplied: "Promotion code applied",
+    promotionNotFound: "Promotion code not found",
+    quantity: "Quantity",
+    productThumbnail: "Product thumbnail",
+    joined: "Joined",
+    removeItem: "Remove item",
+    errorUpdating: "Error updating cart",
+    loading: "Loading...",
+    backToCart: "Back to cart",
+    welcome: "Welcome {name}",
+    accountReady: "Your account is ready to go!",
+  },
+  navigation: {
+    goToCart: "Go to cart",
+    goToProfile: "Go to user profile",
+    language: "Language",
+    breadcrumb: "Breadcrumb",
+    previousPage: "Previous page",
+    nextPage: "Next page",
+    morePages: "More pages",
+    goToPage: "Go to page {page}",
+    currentPage: "Current page, page {page}",
+  },
+  input: {
+    showPassword: "Show password",
+    hidePassword: "Hide password",
+    clear: "Clear",
+  },
+  settings: {
+    title: "Settings",
+    password: "Password",
+    changePassword: "Change password",
+    currentPassword: "Current password",
+    passwordHint:
+      "Always remember to choose a unique password to protect your account.",
+    sendResetEmail: "Send reset password email",
   },
   auth: {
     login: {
@@ -223,6 +283,9 @@ const AR: DeepString<typeof EN> = {
     google: "جوجل",
     pixel: "بيكسل",
   },
+  hero: {
+    imageAlt: "بانر رئيسي - {heading}",
+  },
   productCard: {
     view: "عرض {name}",
     viewMore: "المزيد عن {name}",
@@ -297,6 +360,63 @@ const AR: DeepString<typeof EN> = {
     categoryTitleOther: "موبايلات {name} في مصر",
     categoryDescription:
       "تصفح إعلانات {name} من بائعين معتمدين في مصر. أسعار بالجنيه المصري وحالة وبطارية موضحة في كل إعلان — على BidRoom فقط.",
+  },
+  cart: {
+    metaTitle: "السلة",
+    metaDescription: "صفحة سلتي",
+    title: "سلة التسوق",
+    emptyTitle: "سلة التسوق الخاصة بك فارغة حاليًا",
+    emptyBody: "سلة التسوق الخاصة بك فارغة حاليًا.",
+    emptyDropdownTitle: "سلة التسوق الخاصة بك فارغة",
+    lookingForPhones: "هل تبحث عن هواتف؟",
+    explore: "استكشف",
+    exploreHome: "استكشف الصفحة الرئيسية",
+    goToCart: "الانتقال إلى السلة",
+    goToCheckout: "الانتقال إلى الدفع",
+    items: "العناصر",
+    delivery: "التوصيل",
+    tax: "الضريبة",
+    total: "الإجمالي",
+    discount: "الخصم",
+    promotionCodes: "أكواد الخصم",
+    promotionPlaceholder: "أدخل كود الخصم الخاص بك",
+    usePromotion: "استخدام كود الخصم",
+    promotionApplied: "تم تطبيق كود الخصم",
+    promotionNotFound: "كود الخصم غير موجود",
+    quantity: "الكمية",
+    productThumbnail: "صورة المنتج المصغرة",
+    joined: "تاريخ الانضمام",
+    removeItem: "إزالة المنتج",
+    errorUpdating: "حدث خطأ أثناء تحديث السلة",
+    loading: "جارٍ التحميل...",
+    backToCart: "العودة إلى السلة",
+    welcome: "مرحبًا {name}",
+    accountReady: "حسابك جاهز للاستخدام!",
+  },
+  navigation: {
+    goToCart: "الانتقال إلى السلة",
+    goToProfile: "الانتقال إلى الملف الشخصي",
+    language: "اللغة",
+    breadcrumb: "مسار التنقل",
+    previousPage: "الصفحة السابقة",
+    nextPage: "الصفحة التالية",
+    morePages: "المزيد من الصفحات",
+    goToPage: "الانتقال إلى الصفحة {page}",
+    currentPage: "الصفحة الحالية، الصفحة {page}",
+  },
+  input: {
+    showPassword: "إظهار كلمة المرور",
+    hidePassword: "إخفاء كلمة المرور",
+    clear: "مسح",
+  },
+  settings: {
+    title: "الإعدادات",
+    password: "كلمة المرور",
+    changePassword: "تغيير كلمة المرور",
+    currentPassword: "كلمة المرور الحالية",
+    passwordHint:
+      "تذكّر دائمًا اختيار كلمة مرور فريدة لحماية حسابك.",
+    sendResetEmail: "إرسال بريد إعادة تعيين كلمة المرور",
   },
   auth: {
     login: {

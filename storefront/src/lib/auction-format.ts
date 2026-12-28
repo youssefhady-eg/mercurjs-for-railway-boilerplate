@@ -2,6 +2,7 @@ import { convertToLocale } from "@/lib/helpers/money"
 import type { AuctionStrings } from "@/lib/auction-strings"
 import { formatAuctionString } from "@/lib/auction-strings"
 import type { AuctionStatus, PaymentArrangement } from "@/types/auction"
+import { getIntlLocale } from "@/lib/storefront-i18n"
 
 export const formatEgp = (amount: number, locale?: string | null) =>
   convertToLocale({
@@ -9,8 +10,12 @@ export const formatEgp = (amount: number, locale?: string | null) =>
     currency_code: "egp",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-    locale: locale?.toLowerCase().startsWith("ar") ? "ar-EG" : "en-US",
+    locale: getIntlLocale(locale),
   })
+
+const countdownNumber = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 0,
+})
 
 export const computeVatPortion = (amount: number) =>
   Math.round((amount * 14) / 114)
@@ -39,13 +44,14 @@ export const formatCountdown = (
 ): string => {
   const arabic = strings.detail.relativeJustNow === "الآن"
   const sep = arabic ? " " : ""
+  const num = (value: number) => countdownNumber.format(value)
   const chunks: string[] = []
-  if (parts.days > 0) chunks.push(`${parts.days}${sep}${strings.detail.daysShort}`)
+  if (parts.days > 0) chunks.push(`${num(parts.days)}${sep}${strings.detail.daysShort}`)
   if (parts.hours > 0 || parts.days > 0) {
-    chunks.push(`${parts.hours}${sep}${strings.detail.hoursShort}`)
+    chunks.push(`${num(parts.hours)}${sep}${strings.detail.hoursShort}`)
   }
-  chunks.push(`${parts.minutes}${sep}${strings.detail.minutesShort}`)
-  chunks.push(`${parts.seconds}${sep}${strings.detail.secondsShort}`)
+  chunks.push(`${num(parts.minutes)}${sep}${strings.detail.minutesShort}`)
+  chunks.push(`${num(parts.seconds)}${sep}${strings.detail.secondsShort}`)
   return chunks.join(" ").trim()
 }
 
