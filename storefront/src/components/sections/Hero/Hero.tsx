@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import tailwindConfig from "../../../../tailwind.config"
 import { ArrowRightIcon } from "@/icons"
 import Link from "next/link"
 import {
@@ -33,7 +34,7 @@ export const Hero = ({ image, heading, paragraph, buttons, locale }: HeroProps) 
         sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
       />
       <div className="w-full lg:order-2 flex flex-col">
-        <div className="border rounded-sm w-full px-6 py-10 flex items-center justify-center text-center flex-1">
+        <div className="border rounded-sm w-full px-6 flex items-end h-[calc(100%-144px)]">
           <div>
             <h1
               dir={isArabic ? "rtl" : "ltr"}
@@ -45,28 +46,31 @@ export const Hero = ({ image, heading, paragraph, buttons, locale }: HeroProps) 
             <p
               dir={isArabic ? "rtl" : "ltr"}
               lang={isArabic ? "ar" : "en"}
-              className="text-lg mb-8 text-center"
+              className="text-lg mb-8"
             >
               {paragraph}
             </p>
           </div>
         </div>
         {buttons.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2 font-bold uppercase">
+          <div className="h-[72px] lg:h-[144px] flex font-bold uppercase">
             {buttons.map(({ label, path }) => (
               <Link
                 key={path}
                 href={path}
-                className="group inline-flex items-center justify-center gap-2 rounded-full border bg-content px-5 py-3 text-primary whitespace-nowrap hover:bg-action hover:text-tertiary transition-all duration-300"
+                className="group flex border rounded-sm h-full w-1/2 bg-content hover:bg-action hover:text-tertiary transition-all duration-300 p-6 justify-between items-end"
                 aria-label={label}
                 title={label}
               >
-                <span>{label}</span>
+                <span>
+                  <span className="group-hover:inline-flex hidden">#</span>
+                  {label}
+                </span>
 
                 <ArrowRightIcon
-                  color="currentColor"
+                  color={tailwindConfig.theme.extend.backgroundColor.primary}
                   aria-hidden
-                  className="shrink-0 rtl:-scale-x-100"
+                  className="rtl:-scale-x-100"
                 />
               </Link>
             ))}

@@ -41,9 +41,9 @@ const InvalidResetToken = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.invalidLinkTitle")}</Heading>
@@ -141,9 +141,9 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   }
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
@@ -279,9 +279,9 @@ export const ResetPassword = () => {
   }
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>

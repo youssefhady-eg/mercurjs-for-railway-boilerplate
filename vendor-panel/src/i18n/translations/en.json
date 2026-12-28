@@ -3186,7 +3186,8 @@
         "bidder": "Bidder",
         "amount": "Amount",
         "time": "Time"
-      }
+      },
+      "bidderNumber": "Bidder #{{number}}"
     },
     "tiers": {
       "title": "Tier purchases",

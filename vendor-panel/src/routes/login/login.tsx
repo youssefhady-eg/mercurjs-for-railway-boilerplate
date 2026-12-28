@@ -1,5 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
+import { XCircleSolid, XMarkMini } from "@medusajs/icons"
 import { Alert, Button, Heading, Hint, Input, Text } from "@medusajs/ui"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { Trans, useTranslation } from "react-i18next"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
@@ -20,6 +22,7 @@ export const Login = () => {
   const [searchParams] = useSearchParams()
 
   const reason = (searchParams.get("reason") || "").trim().toLowerCase()
+  const [showUnauthorized, setShowUnauthorized] = useState(true)
 
   const LoginSchema = z.object({
     email: z.string().email(t("resetPassword.emailInvalid")),
@@ -79,9 +82,9 @@ export const Login = () => {
     form.formState.errors.password?.message
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <AvatarBox />
         <div className="mb-6 flex flex-col items-center gap-y-1 text-center">
           <Heading className="text-center">{t("login.title")}</Heading>
@@ -156,13 +159,13 @@ export const Login = () => {
                   {serverError}
                 </Alert>
               )}
-              {!serverError && reason === "unauthorized" && (
-                <Alert
-                  className="bg-ui-bg-base items-start p-3"
-                  dismissible
-                  variant="error"
+              {!serverError && reason === "unauthorized" && showUnauthorized && (
+                <div
+                  role="alert"
+                  className="relative flex w-full items-start gap-2 rounded-lg border bg-ui-bg-base p-3 text-start"
                 >
-                  <div className="flex flex-col gap-y-1 text-start">
+                  <XCircleSolid className="mt-0.5 shrink-0 text-ui-tag-red-icon" />
+                  <div className="flex min-w-0 flex-1 flex-col gap-y-1 pe-6">
                     <span className="txt-small font-medium">
                       {t("login.unauthorizedTitle")}
                     </span>
@@ -170,7 +173,15 @@ export const Login = () => {
                       {t("login.unauthorizedDescription")}
                     </span>
                   </div>
-                </Alert>
+                  <button
+                    type="button"
+                    aria-label={t("actions.close")}
+                    onClick={() => setShowUnauthorized(false)}
+                    className="absolute end-3 top-3 inline-flex h-5 w-5 items-center justify-center rounded-md text-ui-fg-subtle transition-fg hover:bg-ui-bg-base-hover hover:text-ui-fg-base focus-visible:outline-none focus-visible:shadow-borders-interactive-with-focus"
+                  >
+                    <XMarkMini />
+                  </button>
+                </div>
               )}
               <Button
                 className="w-full !bg-zinc-950 !text-white hover:!bg-zinc-800 active:!bg-zinc-900 dark:!bg-zinc-100 dark:!text-zinc-950 dark:hover:!bg-white after:!hidden"

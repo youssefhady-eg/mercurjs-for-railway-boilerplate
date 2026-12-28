@@ -2,7 +2,7 @@
 
 Captured in Arabic against the local auction fixture (`auc_rtlfix1`, `bid_rtlfix1`) plus the cart/checkout fixture (`cart_01MAY1TVT2XSCS9T2JAFW5Y1R4`).
 
-Final run: **89 screenshots** (`01`–`89`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; `01`, `05`, `07`, `11`, `24`, `25`, `53`, `54`, `73`, `74` were recaptured against the final Fix-3 build. Proof captures `75`–`89` cover EN/AR hero parity, header+hero parity, wordmark identity, admin/vendor reset polish, and mirrored pagination. All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero console errors, zero document horizontal overflow, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
+Final run: **97 screenshots** (`01`–`97`). Captures `01`–`74` cover the Arabic RTL page set against the fixtures above; all `01`–`74` were recaptured against the final build. Proof captures `75`–`97` cover EN/AR hero parity, header+hero parity, wordmark identity, admin/vendor reset polish, pagination, zoomed pill centering, and the admin forgot-password line. All Arabic page captures (`01`–`74`) verified with `lang=ar`, `dir=rtl`, zero document horizontal overflow, zero console/page errors, no English `Show password` / `Hide password` text, and **zero Arabic-Indic digits** (prices, counts, countdown, and pagination render Western digits everywhere, including admin and vendor auction pages). No page redirected unexpectedly; the only `?reason=Unauthorized` URLs are the intentional vendor unauthorized-banner captures (`73`/`74`). Proof captures were measured for parity (hero geometry, fonts, wordmark SHA-256, pagination matrices) with zero console errors.
 
 ## Storefront `/ar`
 
@@ -116,6 +116,14 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 | `87-storefront-ar-pagination-mobile.png` | `/ar/categories` pagination crop | 390×844 viewport |
 | `88-storefront-en-pagination-desktop.png` | `/eg/categories` pagination crop | 1440×900 viewport |
 | `89-storefront-en-pagination-mobile.png` | `/eg/categories` pagination crop | 390×844 viewport |
+| `90-hero-pill-en-desktop.png` | `/eg` hero pills crop (EN) | 1440×900 viewport |
+| `91-hero-pill-ar-desktop.png` | `/ar` hero pills crop (AR) | 1440×900 viewport |
+| `92-hero-pill-en-mobile.png` | `/eg` hero pills crop (EN mobile) | 390×844 viewport |
+| `93-hero-pill-ar-mobile.png` | `/ar` hero pills crop (AR mobile) | 390×844 viewport |
+| `94-proof-hero-pills-en-ar-desktop.png` | EN/AR zoomed pill crops side by side | 1440×900 viewport each |
+| `95-proof-hero-pills-en-ar-mobile.png` | EN/AR zoomed pill crops side by side (mobile) | 390×844 viewport each |
+| `96-proof-admin-forgot-line-ar-desktop.png` | Admin login forgot-password line crop (AR) | 1440×900 viewport |
+| `97-proof-admin-forgot-line-ar-mobile.png` | Admin login forgot-password line crop (AR mobile) | 390×844 viewport |
 
 ### Fix 3 measurements
 
@@ -124,14 +132,18 @@ Titles render as `لوحة بائعي BidRoom`. Vendor auth fields are LTR insid
 - **Fonts / wordmark:** EN h1/p/logo/price render `Funnel Display Light`; AR h1 is `IBM Plex Sans Arabic Medium` for Arabic glyphs (Latin runs stay Funnel Display), AR p `IBM Plex Sans Arabic Light`; hierarchy is identical `h1 48px/500`, `p 16px/300`, `logo 32px/800`. Wordmark PNG SHA-256 EN = AR = `b3833b934efed3ad0f0448da2c600116d06ab1cc617d5ebf26a85d3bf7157918` (1832 bytes each), box 136.14×32 at y=20.
 - **Pagination:** AR previous `الصفحة السابقة` matrix `(0, -1, 1, 0, 0, 0)` points right; AR next `الصفحة التالية` matrix `(0, 1, -1, 0, 0, 0)` points left; EN previous points left, EN next points right.
 - **English product titles:** `dir=ltr`, computed `direction: ltr`, `text-align: right` in RTL (left in LTR), `ellipsis`/`nowrap`, and title/price outer edges match on `/ar`, `/ar/categories`, and `/ar/categories/phones` (and mirrored on EN). Live-auction cards use the same treatment.
-- **Vendor unauthorized banner:** `?reason` is trimmed + lowercased before comparison; capital-R `?reason=Unauthorized` and lowercase both render `وصول غير مصرح به` on first load in Arabic and `Unauthorized access` in English.
+- **Vendor unauthorized banner:** `?reason` is trimmed + lowercased before comparison; capital-R `?reason=Unauthorized` and lowercase both render `وصول غير مصرح به` on first load in Arabic and `Unauthorized access` in English. The banner is a full-width RTL flow layout (`dir=rtl`, no horizontal overflow), body text spans the available width, and the close button carries `aria-label="إغلاق"`/`Close`. Captures `73`/`74` use the capital-R URL.
 - **Admin / vendor reset:** 340px card, subtle page background, Arabic email label, LTR `name@example.com` placeholder, consistent link color `rgb(59, 130, 246)`.
+- **Hero pills (final geometry):** EN and AR pills use `inline-flex items-center justify-center gap-2`, measured label+arrow gap `8px`, group center delta `0px` and vertical center delta `0px` on desktop and mobile. Arrow is on the right in EN (`transform: none`) and on the left in AR (`matrix(-1, 0, 0, 1, 0, 0)`).
+- **Admin forgot-password line:** single line with `ms-1.5` spacing before the reset link and `line-height: 24px`; captured in `96`/`97` and live admin login `34`/`35`.
+- **Vendor bidder masking:** backend `bidder_label: "Bidder #N"` is localized to `المزايد #N` in the vendor auction detail table; `22`/`63` show `المزايد #1` with no English chrome.
+- **Early RTL bootstrap:** admin and vendor `index.html` apply `lang=ar`/`dir=rtl` from the persisted `lng` cookie/localStorage before the app bundle paints, so the language selector and page direction are already mirrored on first load.
 
 ## Zero-leftovers audit
 
 Audit run over all **74** base page captures (`01`–`74`): **0** pages with `lang != ar`, `dir != rtl`, `overflowX`, console/page errors, English `Show/Hide password`, or Arabic-Indic digits.
 
-SQLite/DB fixture data and identifiers stay Latin by design. The remaining Latin tokens (85 unique phrases in the DOM audit) fall into these non-chrome categories:
+DB fixture data and identifiers stay Latin by design. The remaining Latin tokens (72 unique phrases in the DOM audit) fall into these non-chrome categories:
 
 | Category | Tokens | Where |
 | --- | --- | --- |
@@ -141,7 +153,7 @@ SQLite/DB fixture data and identifiers stay Latin by design. The remaining Latin
 | External service names | `Stripe Connect`, `TalkJS`, `Facebook`, `Instagram`, `LinkedIn`, `API` | Vendor sidebar/messages, storefront footer, tier-purchase copy |
 | Data identifiers and technical fields | `auc_rtlfix1`, `prod_01...`, `sel_01...`, `TALK_JS_APP_ID`, `admin@local.test`, `bidroom.eg`, `iphone`, `zzzzzz` | Fixture/DB IDs, env-var hint, emails, domains, search terms |
 | Seller/store/product fixture content | `Cairo Mobile Hub`, `Tarek Mansour`, `Cairo Mobile Hub`, `Alexandria Phones`, `Maadi Tech Store`, `iPhone 15 Pro Max...`, `Samsung Galaxy S24 Ultra...`, `Like New`, `Sealed New`, grades, battery text, product descriptions/attributes | English database fixture rendered as content |
-| Auth fixture values | `Bidder`, `admin` | Fixture account names shown in authenticated captures |
+| Auth fixture values | `A admin`, `A`, `B BidRoom`, `cairo-mobile`, `alex-phones`, `maadi-tech` | Fixture account names/slugs shown in authenticated captures |
 
 No UI labels, buttons, headings, badges, table chrome, pagination, dates, statuses, empty states, auth forms or validation strings remain in English in the captured Arabic pages.
 
@@ -156,6 +168,19 @@ No UI labels, buttons, headings, badges, table chrome, pagination, dates, status
 - Forgot-password link request flow is out of scope per prompt; no request flow exists.
 - Cart drawer captures (`67`/`68`) are the header cart dropdown opened by hover; user dropdown captures (`69`/`70`) open the authenticated account menu.
 - Vendor `73`/`74` intentionally show the `?reason=Unauthorized` (capital-R) login banner; the handler normalizes the value case-insensitively so the production redirect works.
-- **Hero CTA pill deviation:** no commit in repository history contains a pill-styled Hero CTA — baseline `92030aa` and all branches use the tall `h-[72px] lg:h-[144px]` boxed CTAs. Per the explicit Fix-3 requirement, the CTAs were restored to normal-height (`50px`) pills using the design system's `rounded-full` (`1000px` radius) with centered label+arrow; see `75`–`81`. This is the only visual assumption where the prompt's "original" reference could not be recovered from git.
+- **Hero CTA pill deviation:** pre-patch `origin/master` `28ac7b0` uses wide two-column boxed buttons (`h-[72px] lg:h-[144px]`, no `rounded-full`), so Fix-3's "identical to pre-patch" wording conflicts with its concrete pill description. The shipped implementation keeps the normal-height (`50px`) `rounded-full` pills with centered label+arrow, matching the prior Fix-3 captures and explicit Fix-3 measurements; see `75`–`81` and `90`–`95`.
+- **Admin `/requests` blank body (pre-existing):** desktop capture has the Arabic page title/shell only; mobile capture body length is 7 (`الطلبات` only). No console or API errors; the route renders no request data in the current fixture, independent of RTL.
+- **Admin/vendor `/messages` TalkJS notice:** both panels show the existing `TALK_JS_APP_ID` environment-identifier message when no TalkJS app ID is configured; the surrounding chrome is Arabic and the identifier is a config key.
+- Product titles, descriptions, attributes and seller/store names are English DB fixture data, not UI chrome; English product titles inside RTL grids are `dir=ltr` with right-edge alignment and truncation, matching price edges on storefront home, categories, and home live-auction cards.
 - Admin reset card polish and vendor reset email placeholder are proven in `84`/`85` and refreshed `53`/`54`.
 - English product title handling in RTL was applied to both `ProductCard` and `AuctionCard` so home live-auction rows match the categories grid.
+- Vendor auction detail bid rows localize the backend mask `Bidder #N` to `المزايد #N`, verified in `22` and `63`.
+
+## Final verification
+
+- Storefront: `node node_modules\next\dist\bin\next build` (compiled clean), served with `next start -p 3000`.
+- Admin panel: `cmd /c "node_modules\.bin\tsup.cmd && node_modules\.bin\vite.cmd build && node .\scripts\generate-types.js"` (clean).
+- Vendor panel: `cmd /c "node_modules\.bin\vite.cmd build && node_modules\.bin\tsup.cmd && node .\scripts\generate-types.js"` (clean).
+- Backend: `cmd /c "node_modules\.bin\medusa.cmd build"` (completed successfully); integration Jest run with `TEST_TYPE=integration:http`, `PORT=9099`, `NODE_OPTIONS=--experimental-vm-modules`: 2 suites, 10 tests passed (`admin-auctions.spec.ts` 9 tests + `health.spec.ts` 1 test).
+- Fixtures removed: baseline restored to `auction=0 bid=0 product=10 seller=3 customer=0 cart=0`.
+- Final DOM audit over all 74 Arabic captures: 74/74 `lang=ar`, `dir=rtl`, 0 horizontal overflow, 0 console/page errors, 0 Arabic-Indic digits, 0 English Show/Hide password strings.

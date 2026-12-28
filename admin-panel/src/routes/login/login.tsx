@@ -73,9 +73,9 @@ export const Login = () => {
     form.formState.errors.password?.message
 
   return (
-    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <AvatarBox />
         <div className="mb-6 flex flex-col items-center gap-y-1 text-center">
           <Heading className="text-center">{t("login.title")}</Heading>
@@ -161,14 +161,14 @@ export const Login = () => {
             return <Component key={i} />
           })}
         </div>
-        <span className="text-ui-fg-subtle txt-small my-6">
+        <span className="text-ui-fg-subtle txt-small my-6 block leading-6">
           <Trans
             i18nKey="login.forgotPassword"
             components={[
               <Link
                 key="reset-password-link"
                 to="/reset-password"
-                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
+                className="ms-1.5 text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
