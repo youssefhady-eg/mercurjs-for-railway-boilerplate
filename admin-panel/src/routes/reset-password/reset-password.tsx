@@ -41,9 +41,9 @@ const InvalidResetToken = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.invalidLinkTitle")}</Heading>
@@ -67,7 +67,7 @@ const InvalidResetToken = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
@@ -143,7 +143,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   return (
     <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[280px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
@@ -158,7 +158,13 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               className="flex w-full flex-col gap-y-6"
             >
               <div className="flex flex-col gap-y-4">
-                <Input type="email" disabled value={invite?.entity_id} />
+                <Input
+                  type="email"
+                  dir="ltr"
+                  disabled
+                  value={invite?.entity_id}
+                  className="text-left"
+                />
                 <Form.Field
                   control={form.control}
                   name="password"
@@ -221,7 +227,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
@@ -273,11 +279,11 @@ export const ResetPassword = () => {
   }
 
   return (
-    <div className="bg-ui-bg-base relative flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
       <LanguageSwitcher />
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
-        <div className="mb-4 flex flex-col items-center">
+        <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
           <Text size="small" className="text-ui-fg-subtle text-center">
             {t("resetPassword.hint")}
@@ -287,20 +293,23 @@ export const ResetPassword = () => {
           <Form {...form}>
             <form
               onSubmit={handleSubmit}
-              className="flex w-full flex-col gap-y-6"
+              className="flex w-full flex-col gap-y-5"
             >
-              <div className="mt-4 flex flex-col gap-y-3">
+              <div className="flex flex-col gap-y-3">
                 <Form.Field
                   control={form.control}
                   name="email"
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>{t("fields.email")}</Form.Label>
                         <Form.Control>
                           <Input
                             autoComplete="email"
                             {...field}
-                            placeholder={t("fields.email")}
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
+                            placeholder="name@example.com"
                           />
                         </Form.Control>
                         <Form.ErrorMessage />
@@ -336,7 +345,7 @@ export const ResetPassword = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />

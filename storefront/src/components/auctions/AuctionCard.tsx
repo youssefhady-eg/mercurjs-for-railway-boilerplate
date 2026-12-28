@@ -18,6 +18,10 @@ export const AuctionCard = ({
   const strings = getAuctionStrings(locale)
   const product = auction.product
   const title = product?.title || strings.card.productFallback
+  const isArabic = locale?.toLowerCase().startsWith("ar")
+  const isEnglishTitleInRtl = Boolean(
+    isArabic && !/[\u0600-\u06FF]/.test(title)
+  )
   const sellerName =
     product?.seller?.name || strings.card.sellerFallback
   const thumbnail = product?.thumbnail || null
@@ -69,7 +73,15 @@ export const AuctionCard = ({
       </div>
 
       <div className="flex flex-col gap-2 p-3">
-        <h3 className="heading-sm truncate" title={title}>
+        <h3
+          className={
+            isEnglishTitleInRtl
+              ? "heading-sm truncate [text-align:right]"
+              : "heading-sm truncate"
+          }
+          dir={isEnglishTitleInRtl ? "ltr" : undefined}
+          title={title}
+        >
           {title}
         </h3>
         <div className="flex items-end justify-between gap-2">

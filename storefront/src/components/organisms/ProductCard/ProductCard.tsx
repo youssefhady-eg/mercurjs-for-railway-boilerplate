@@ -33,10 +33,9 @@ export const ProductCard = ({
   })
 
   const productName = String(product.title || strings.productCard.productFallback)
-  const titleDirection =
+  const isEnglishTitleInRtl =
     isArabicLocale(locale) && !/[\u0600-\u06FF]/.test(productName)
-      ? "ltr"
-      : undefined
+  const titleDirection = isEnglishTitleInRtl ? "ltr" : undefined
 
   return (
     <div
@@ -103,9 +102,12 @@ export const ProductCard = ({
         })}
       >
         <div className="flex justify-between p-4">
-          <div className="w-full text-start">
+          <div className="min-w-0 w-full text-start">
             <h3
-              className="heading-sm truncate text-start"
+              className={clsx(
+                "heading-sm truncate",
+                isEnglishTitleInRtl ? "[text-align:right]" : "text-start"
+              )}
               dir={titleDirection}
             >
               {product.title}

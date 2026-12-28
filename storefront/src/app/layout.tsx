@@ -128,7 +128,7 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://api.mercurjs.com" />
       </Head>
       <body
-        className={`${funnelDisplay.className} ${arabicFont.variable} antialiased bg-primary text-secondary relative`}
+        className={`${funnelDisplay.className} ${funnelDisplay.variable} ${arabicFont.variable} antialiased bg-primary text-secondary relative`}
       >
         <LocaleDirectionSync />
         <Providers cart={cart}>{children}</Providers>

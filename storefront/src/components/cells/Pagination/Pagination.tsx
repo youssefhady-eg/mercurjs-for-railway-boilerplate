@@ -101,7 +101,7 @@ export const Pagination = ({
         className="border-none"
         aria-label={strings.previousPage}
       >
-        <CollapseIcon size={20} className="rotate-90 rtl:-scale-x-100" />
+        <CollapseIcon size={20} className="rotate-90 rtl:-rotate-90" />
       </PaginationButton>
 
       {renderPaginationButtons()}
@@ -112,7 +112,7 @@ export const Pagination = ({
         className="border-none"
         aria-label={strings.nextPage}
       >
-        <CollapseIcon size={20} className="-rotate-90 rtl:-scale-x-100" />
+        <CollapseIcon size={20} className="-rotate-90 rtl:rotate-90" />
       </PaginationButton>
     </div>
   )

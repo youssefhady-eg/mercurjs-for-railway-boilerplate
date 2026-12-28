@@ -19,7 +19,7 @@ export const Login = () => {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
-  const reason = searchParams.get("reason") || ""
+  const reason = (searchParams.get("reason") || "").trim().toLowerCase()
 
   const LoginSchema = z.object({
     email: z.string().email(t("resetPassword.emailInvalid")),
