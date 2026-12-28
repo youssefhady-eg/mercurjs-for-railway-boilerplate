@@ -101,16 +101,24 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set("x-pathname", request.nextUrl.pathname)
+
   const cacheIdCookie = request.cookies.get("_medusa_cache_id")
   const urlSegment = request.nextUrl.pathname.split("/")[1]
   const looksLikeLocale = /^[a-z]{2}$/i.test(urlSegment || "")
 
-  // Fast path: URL already has a locale segment and cache cookie exists
-  if (looksLikeLocale && cacheIdCookie) {
-    return NextResponse.next()
+  // Arabic locale mirrors the Egyptian region and must not be rewritten.
+  if (urlSegment?.toLowerCase() === "ar") {
+    return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
-  let response = NextResponse.next()
+  // Fast path: URL already has a locale segment and cache cookie exists
+  if (looksLikeLocale && cacheIdCookie) {
+    return NextResponse.next({ request: { headers: requestHeaders } })
+  }
+
+  let response = NextResponse.next({ request: { headers: requestHeaders } })
 
   // Ensure cache id cookie exists (set without redirect)
   const cacheId = cacheIdCookie?.value || crypto.randomUUID()

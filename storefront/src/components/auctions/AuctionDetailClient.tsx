@@ -205,6 +205,26 @@ export const AuctionDetailClient = ({
     }))
   }
 
+  const mergeOwnBid = (
+    previous: AuctionDetail,
+    bid: AuctionBidResponse["bid"] | undefined,
+    amount: number
+  ): AuctionDetail["bids"] => {
+    const existing = previous.bids ?? []
+    if (!bid?.id || existing.some((entry) => entry.id === bid.id)) {
+      return existing
+    }
+    return [
+      {
+        id: bid.id,
+        amount: bid.amount ?? amount,
+        created_at: bid.created_at ?? new Date().toISOString(),
+        bidder_label: strings.detail.youBidder,
+      },
+      ...existing,
+    ]
+  }
+
   const handleBidSuccess = (response: AuctionBidResponse) => {
     setAuction((previous) => {
       const updated: AuctionDetail = {
@@ -214,6 +234,11 @@ export const AuctionDetailClient = ({
         bid_count: response.bid_count,
         buy_now_price: null,
         min_next_bid: response.current_price + (previous.increment || 0),
+        bids: mergeOwnBid(
+          previous,
+          response.bid,
+          response.bid?.amount ?? response.current_price
+        ),
       }
       auctionRef.current = updated
       return updated
@@ -232,6 +257,8 @@ export const AuctionDetailClient = ({
         current_price: response.current_price,
         ends_at: response.ends_at,
         buy_now_price: null,
+        bid_count: Math.max(previous.bid_count ?? 0, 1),
+        bids: mergeOwnBid(previous, response.bid, response.current_price),
       }
       auctionRef.current = updated
       return updated

@@ -4,9 +4,8 @@ import { listProducts } from "@/lib/data/products"
 
 export const revalidate = 3600
 
-// Only Egypt is live today. When more regions launch, derive this from
-// listRegions() countries instead of hardcoding.
-const LOCALE = "eg"
+// Egypt is the live region; Arabic /ar mirrors the same catalogue.
+const LOCALES = ["eg", "ar"] as const
 
 const baseUrl = (
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
@@ -14,20 +13,27 @@ const baseUrl = (
 
 const buildTime = new Date()
 
+const forAllLocales = (
+  path: string,
+  meta: Omit<MetadataRoute.Sitemap[number], "url">
+): MetadataRoute.Sitemap =>
+  LOCALES.map((locale) => ({
+    url: `${baseUrl}/${locale}${path}`,
+    ...meta,
+  }))
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/${LOCALE}`,
+    ...forAllLocales("", {
       lastModified: buildTime,
       changeFrequency: "weekly",
       priority: 1,
-    },
-    {
-      url: `${baseUrl}/${LOCALE}/categories`,
+    }),
+    ...forAllLocales("/categories", {
       lastModified: buildTime,
       changeFrequency: "daily",
       priority: 0.9,
-    },
+    }),
   ]
 
   // A backend outage must not turn the sitemap into a 500. Categories and
@@ -41,12 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const category of [...parentCategories, ...categories]) {
       if (!category?.handle || seen.has(category.handle)) continue
       seen.add(category.handle)
-      entries.push({
-        url: `${baseUrl}/${LOCALE}/categories/${category.handle}`,
-        lastModified: buildTime,
-        changeFrequency: "daily",
-        priority: 0.8,
-      })
+      entries.push(
+        ...forAllLocales(`/categories/${category.handle}`, {
+          lastModified: buildTime,
+          changeFrequency: "daily",
+          priority: 0.8,
+        })
+      )
     }
   } catch {
     // Keep the static entries.
@@ -58,19 +65,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     while (true) {
       const { response, nextPage } = await listProducts({
         pageParam,
-        countryCode: LOCALE,
+        countryCode: "eg",
         queryParams: { limit: 100 },
         forceCache: true,
       })
 
       for (const product of response.products) {
         if (!product.handle) continue
-        entries.push({
-          url: `${baseUrl}/${LOCALE}/products/${product.handle}`,
-          lastModified: product.updated_at || buildTime,
-          changeFrequency: "daily",
-          priority: 0.7,
-        })
+        entries.push(
+          ...forAllLocales(`/products/${product.handle}`, {
+            lastModified: product.updated_at || buildTime,
+            changeFrequency: "daily",
+            priority: 0.7,
+          })
+        )
       }
 
       if (nextPage === null || nextPage <= pageParam) break

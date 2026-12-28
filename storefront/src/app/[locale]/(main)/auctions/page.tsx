@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { getAuctionStrings } from "@/lib/auction-strings"
 import { listAuctionCards } from "@/lib/data/auctions"
-import { toHreflang } from "@/lib/helpers/hreflang"
+import { buildAlternates } from "@/lib/helpers/hreflang"
 import { AuctionsGrid } from "@/components/auctions/AuctionsGrid"
 
 const getBaseUrl = async () => {
@@ -22,7 +22,8 @@ export async function generateMetadata({
   const { locale } = await params
   const strings = getAuctionStrings(locale)
   const baseUrl = await getBaseUrl()
-  const canonical = `${baseUrl}/${locale}/auctions`
+  const alternates = buildAlternates(baseUrl, "/auctions", locale)
+  const canonical = alternates.canonical
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "BidRoom"
   const title = strings.meta.auctionListTitle
   const description = strings.meta.auctionListDescription
@@ -35,13 +36,7 @@ export async function generateMetadata({
       index: true,
       follow: true,
     },
-    alternates: {
-      canonical,
-      languages: {
-        [toHreflang(locale)]: canonical,
-        "x-default": canonical,
-      },
-    },
+    alternates,
     openGraph: {
       title: `${title} | ${siteName}`,
       description,

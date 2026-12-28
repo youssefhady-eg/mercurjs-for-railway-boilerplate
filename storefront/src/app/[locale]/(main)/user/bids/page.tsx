@@ -98,7 +98,7 @@ export default async function MyBidsPage({
     <main className="container">
       <div className="grid grid-cols-1 md:grid-cols-4 mt-6 gap-5 md:gap-8">
         <UserNavigation />
-        <div className="md:col-span-3 space-y-8">
+        <div className="min-w-0 md:col-span-3 space-y-8">
           <h1 className="heading-md uppercase">{strings.myBids.title}</h1>
           <MyBidsView
             initialBids={bids}

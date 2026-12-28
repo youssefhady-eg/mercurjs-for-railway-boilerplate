@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Funnel_Display } from "next/font/google"
+import { headers } from "next/headers"
 import "./globals.css"
 import { Toaster } from "@medusajs/ui"
 import Head from "next/head"
@@ -37,19 +38,21 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode
-  params: Promise<{ locale: string }>
 }>) {
-  const { locale } = await params
   const cart = await retrieveCart()
+  const headersList = await headers()
+  const pathname = headersList.get("x-pathname") || ""
+  const locale = pathname.split("/")[1]?.toLowerCase() || ""
+  const isArabic = locale === "ar"
 
   const ALGOLIA_APP = process.env.NEXT_PUBLIC_ALGOLIA_ID
-  const htmlLang = locale || "en"
+  const htmlLang = isArabic ? "ar" : "en"
+  const htmlDir = isArabic ? "rtl" : "ltr"
 
   return (
-    <html lang={htmlLang} className="">
+    <html lang={htmlLang} dir={htmlDir} className="">
       <Head>
         <link
           rel="preconnect"

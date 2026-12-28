@@ -10,9 +10,9 @@ import { notFound } from "next/navigation"
 import isBot from "@/lib/helpers/isBot"
 import { headers } from "next/headers"
 import Script from "next/script"
-import { getRegion, listRegions } from "@/lib/data/regions"
+import { getRegion } from "@/lib/data/regions"
 import { listProducts } from "@/lib/data/products"
-import { toHreflang } from "@/lib/helpers/hreflang"
+import { buildAlternates } from "@/lib/helpers/hreflang"
 
 export const revalidate = 60
 
@@ -32,40 +32,21 @@ export async function generateMetadata({
     return {}
   }
 
-  let languages: Record<string, string> = {}
-  try {
-    const regions = await listRegions()
-    const locales = Array.from(
-      new Set(
-        (regions || []).flatMap((r) => r.countries?.map((c) => c.iso_2) || [])
-      )
-    ) as string[]
-    languages = locales.reduce<Record<string, string>>((acc, code) => {
-      acc[toHreflang(code)] = `${baseUrl}/${code}/categories/${cat.handle}`
-      return acc
-    }, {})
-  } catch {
-    languages = {
-      [toHreflang(locale)]: `${baseUrl}/${locale}/categories/${cat.handle}`,
-    }
-  }
-
   const title = /phone/i.test(cat.name)
     ? `${cat.name} in Egypt`
     : `${cat.name} Phones in Egypt`
   const description = `Browse ${cat.name} listings from verified sellers in Egypt. EGP prices, condition and battery health on every listing — only on BidRoom.`
-  const canonical = `${baseUrl}/${locale}/categories/${cat.handle}`
+  const alternates = buildAlternates(
+    baseUrl,
+    `/categories/${cat.handle}`,
+    locale
+  )
+  const canonical = alternates.canonical
 
   return {
     title,
     description,
-    alternates: {
-      canonical,
-      languages: {
-        ...languages,
-        "x-default": `${baseUrl}/${locale}/categories/${cat.handle}`,
-      },
-    },
+    alternates,
     robots: { index: true, follow: true },
     openGraph: {
       title: `${title} | ${process.env.NEXT_PUBLIC_SITE_NAME || "BidRoom"}`,

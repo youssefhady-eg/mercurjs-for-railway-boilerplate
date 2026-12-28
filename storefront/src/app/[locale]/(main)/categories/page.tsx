@@ -9,9 +9,8 @@ import isBot from "@/lib/helpers/isBot"
 import { headers } from "next/headers"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { listRegions } from "@/lib/data/regions"
 import { listProducts } from "@/lib/data/products"
-import { toHreflang } from "@/lib/helpers/hreflang"
+import { buildAlternates } from "@/lib/helpers/hreflang"
 
 export const revalidate = 60
 
@@ -26,34 +25,16 @@ export async function generateMetadata({
   const protocol = headersList.get("x-forwarded-proto") || "https"
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
 
-  let languages: Record<string, string> = {}
-  try {
-    const regions = await listRegions()
-    const locales = Array.from(
-      new Set(
-        (regions || []).flatMap((r) => r.countries?.map((c) => c.iso_2) || [])
-      )
-    ) as string[]
-    languages = locales.reduce<Record<string, string>>((acc, code) => {
-      acc[toHreflang(code)] = `${baseUrl}/${code}/categories`
-      return acc
-    }, {})
-  } catch {
-    languages = { [toHreflang(locale)]: `${baseUrl}/${locale}/categories` }
-  }
-
   const title = "Used & New Phones in Egypt"
   const description =
     "Browse new and pre-owned phones from verified sellers across Egypt — iPhone, Samsung, Xiaomi and more, priced in EGP on BidRoom."
-  const canonical = `${baseUrl}/${locale}/categories`
+  const alternates = buildAlternates(baseUrl, "/categories", locale)
+  const canonical = alternates.canonical
 
   return {
     title,
     description,
-    alternates: {
-      canonical,
-      languages: { ...languages, "x-default": `${baseUrl}/${locale}/categories` },
-    },
+    alternates,
     robots: { index: true, follow: true },
     openGraph: {
       title: `${title} | ${process.env.NEXT_PUBLIC_SITE_NAME || "BidRoom"}`,

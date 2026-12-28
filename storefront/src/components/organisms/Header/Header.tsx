@@ -15,6 +15,7 @@ import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedL
 import { MessageButton } from "@/components/molecules/MessageButton/MessageButton"
 import { SellNowButton } from "@/components/cells/SellNowButton/SellNowButton"
 import { getAuctionStrings } from "@/lib/auction-strings"
+import { LanguageSwitcher } from "@/components/molecules/LanguageSwitcher/LanguageSwitcher"
 
 export const Header = async ({ locale }: { locale?: string }) => {
   const strings = getAuctionStrings(locale)
@@ -39,7 +40,7 @@ export const Header = async ({ locale }: { locale?: string }) => {
   return (
     <header>
       <div className="flex py-2 lg:px-8 px-4">
-        <div className="flex items-center lg:w-1/3">
+        <div className="flex items-center shrink-0 lg:w-1/3">
           <MobileNavbar
             parentCategories={parentCategories}
             childrenCategories={categories}
@@ -48,15 +49,16 @@ export const Header = async ({ locale }: { locale?: string }) => {
             <SellNowButton />
           </div>
         </div>
-        <div className="flex lg:justify-center lg:w-1/3 items-center pl-4 lg:pl-0">
+        <div className="flex lg:justify-center lg:w-1/3 items-center pl-2 lg:pl-0 shrink-0">
           <LocalizedClientLink
             href="/"
-            className="text-primary text-3xl lg:text-[32px] font-extrabold tracking-tight leading-none"
+            className="text-primary text-2xl lg:text-[32px] font-extrabold tracking-tight leading-none"
           >
             BidRoom
           </LocalizedClientLink>
         </div>
-        <div className="flex items-center justify-end gap-2 lg:gap-4 w-full lg:w-1/3 py-2">
+        <div className="flex items-center justify-end gap-1 lg:gap-4 min-w-0 flex-1 lg:w-1/3 py-2">
+          <LanguageSwitcher />
           <CountrySelector regions={regions} />
           {user && (
             <LocalizedClientLink

@@ -922,6 +922,162 @@ class AuctionModuleService extends MedusaService({
     return { billing_profile: profile }
   }
 
+  @InjectTransactionManager()
+  async listAdminAuctions(
+    input: {
+      status?: string
+      limit?: any
+      offset?: any
+    },
+    @MedusaContext() sharedContext?: Context<any>
+  ): Promise<{ auctions: any[]; count: number; limit: number; offset: number }> {
+    const manager = sharedContext!.transactionManager as any
+    const { limit, offset } = parsePagination({
+      limit: input.limit,
+      offset: input.offset,
+    })
+    const now = new Date()
+    const params: any[] = [now]
+    const clauses: string[] = ["a.deleted_at IS NULL"]
+    const countParams: any[] = []
+    const countClauses: string[] = ["a.deleted_at IS NULL"]
+    if (input.status !== undefined && input.status !== "") {
+      const status = validateEnumValue(
+        input.status,
+        Object.values(AuctionStatus),
+        "invalid_status",
+        "status"
+      )
+      params.push(status)
+      clauses.push(`a.status = $${params.length}`)
+      countParams.push(status)
+      countClauses.push(`a.status = $${countParams.length}`)
+    }
+    const where = clauses.join(" AND ")
+    const countWhere = countClauses.join(" AND ")
+    const countRows = await exec(manager,
+      `SELECT COUNT(*)::int AS count FROM auction a WHERE ${countWhere}`,
+      countParams
+    )
+    const rows = await exec(manager,
+      `SELECT a.id, a.product_id, a.seller_id, a.status, a.starting_price,
+              a.reserve_price, a.entry_fee, a.starts_at, a.ends_at,
+              a.buy_now_price, a.winner_customer_id, a.winner_deadline_at,
+              a.shipped_at,
+              COALESCE(bs.max_amount, a.starting_price) AS current_price,
+              COALESCE(bs.bid_count, 0) AS bid_count,
+              p.title AS product_title,
+              s.name AS seller_name,
+              t.tier AS tier
+         FROM auction a
+         LEFT JOIN product p ON p.id = a.product_id
+         LEFT JOIN seller s ON s.id = a.seller_id
+         LEFT JOIN LATERAL (
+           SELECT MAX(b.amount) AS max_amount, COUNT(*)::int AS bid_count
+             FROM bid b
+            WHERE b.auction_id = a.id AND b.deleted_at IS NULL
+         ) bs ON true
+         LEFT JOIN LATERAL (
+           SELECT tp.tier
+             FROM tier_purchase tp
+            WHERE tp.deleted_at IS NULL
+              AND tp.status = 'active'
+              AND (tp.starts_at IS NULL OR tp.starts_at <= $1)
+              AND (tp.ends_at IS NULL OR tp.ends_at > $1)
+              AND (
+                tp.auction_id = a.id
+                OR (tp.auction_id IS NULL AND tp.product_id = a.product_id)
+              )
+            ORDER BY tp.tier ASC, tp.created_at ASC
+            LIMIT 1
+         ) t ON true
+        WHERE ${where}
+        ORDER BY a.created_at DESC, a.id DESC
+        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+      [...params, limit, offset]
+    )
+    const auctions = rows.map((row: any) => ({
+      id: row.id,
+      product_id: row.product_id,
+      product_title: row.product_title ?? null,
+      seller_id: row.seller_id,
+      seller_name: row.seller_name ?? null,
+      status: row.status,
+      starting_price: Number(row.starting_price),
+      current_price:
+        row.current_price === null || row.current_price === undefined
+          ? Number(row.starting_price)
+          : Number(row.current_price),
+      bid_count: Number(row.bid_count ?? 0),
+      entry_fee: Number(row.entry_fee),
+      starts_at: row.starts_at,
+      ends_at: row.ends_at,
+      buy_now_price:
+        row.buy_now_price === null || row.buy_now_price === undefined
+          ? null
+          : Number(row.buy_now_price),
+      winner_customer_id: row.winner_customer_id ?? null,
+      winner_deadline_at: row.winner_deadline_at ?? null,
+      shipped_at: row.shipped_at ?? null,
+      tier: row.tier === null || row.tier === undefined ? null : Number(row.tier),
+    }))
+    return {
+      auctions,
+      count: Number(countRows[0]?.count ?? 0),
+      limit,
+      offset,
+    }
+  }
+
+  @InjectTransactionManager()
+  async listVendorBilling(
+    input: { limit?: any; offset?: any },
+    @MedusaContext() sharedContext?: Context<any>
+  ): Promise<{ vendors: any[]; count: number; limit: number; offset: number }> {
+    const manager = sharedContext!.transactionManager as any
+    const { limit, offset } = parsePagination({
+      limit: input.limit,
+      offset: input.offset,
+    })
+    const countRows = await exec(manager,
+      `SELECT COUNT(*)::int AS count FROM seller WHERE deleted_at IS NULL`
+    )
+    const rows = await exec(manager,
+      `SELECT s.id AS seller_id, s.name, s.email,
+              v.id AS billing_profile_id,
+              v.base_listing_free,
+              v.created_at AS billing_created_at,
+              v.updated_at AS billing_updated_at
+         FROM seller s
+         LEFT JOIN vendor_billing_profile v
+           ON v.seller_id = s.id AND v.deleted_at IS NULL
+        WHERE s.deleted_at IS NULL
+        ORDER BY s.created_at DESC, s.id DESC
+        LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    )
+    const vendors = rows.map((row: any) => ({
+      seller_id: row.seller_id,
+      name: row.name ?? null,
+      email: row.email ?? null,
+      billing_profile: row.billing_profile_id
+        ? {
+            id: row.billing_profile_id,
+            seller_id: row.seller_id,
+            base_listing_free: Boolean(row.base_listing_free),
+            created_at: row.billing_created_at,
+            updated_at: row.billing_updated_at,
+          }
+        : null,
+    }))
+    return {
+      vendors,
+      count: Number(countRows[0]?.count ?? 0),
+      limit,
+      offset,
+    }
+  }
+
   // -------------------------------------------------------------------------
   // Vendor auctions
   // -------------------------------------------------------------------------
@@ -2396,7 +2552,7 @@ class AuctionModuleService extends MedusaService({
       offset: input.offset,
     })
     const params: any[] = []
-    const clauses: string[] = ["deleted_at IS NULL"]
+    const clauses: string[] = ["efp.deleted_at IS NULL"]
     if (input.status !== undefined && input.status !== "") {
       const status = validateEnumValue(
         input.status,
@@ -2405,21 +2561,24 @@ class AuctionModuleService extends MedusaService({
         "status"
       )
       params.push(status)
-      clauses.push(`status = $${params.length}`)
+      clauses.push(`efp.status = $${params.length}`)
     }
     if (input.auction_id !== undefined && input.auction_id !== "") {
       params.push(input.auction_id)
-      clauses.push(`auction_id = $${params.length}`)
+      clauses.push(`efp.auction_id = $${params.length}`)
     }
     const where = clauses.join(" AND ")
     const countRows = await exec(manager,
-      `SELECT COUNT(*)::int AS count FROM entry_fee_payment WHERE ${where}`,
+      `SELECT COUNT(*)::int AS count FROM entry_fee_payment efp WHERE ${where}`,
       params
     )
     const rows = await exec(manager,
-      `SELECT * FROM entry_fee_payment
+      `SELECT efp.*, p.title AS product_title, a.product_id AS product_id
+         FROM entry_fee_payment efp
+         LEFT JOIN auction a ON a.id = efp.auction_id
+         LEFT JOIN product p ON p.id = a.product_id
         WHERE ${where}
-        ORDER BY created_at DESC, id DESC
+        ORDER BY efp.created_at DESC, efp.id DESC
         LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, limit, offset]
     )

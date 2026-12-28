@@ -17,6 +17,7 @@ import type {
   TierPurchaseListResponse,
   TierPurchase,
   VendorBillingProfile,
+  VendorBillingListResponse,
   Dispute,
 } from "../../types/auction"
 
@@ -237,6 +238,17 @@ export function useUpdateAuctionSettings() {
   )
 }
 
+export function useVendorBillingList(query?: {
+  limit?: number
+  offset?: number
+}) {
+  return useAuctionList<VendorBillingListResponse>(
+    "vendor-billing",
+    "/admin/vendor-billing",
+    query
+  )
+}
+
 export function useUpdateVendorBilling() {
   return useAuctionMutation<
     { billing_profile: VendorBillingProfile },
@@ -285,6 +297,18 @@ export function useStoreAuctions(query?: { limit?: number; offset?: number }) {
     queryKey: auctionQueryKeys.detail("store-auctions", JSON.stringify(query)),
     queryFn: () => fetchStore<StoreAuctionsResponse>("/store/auctions", query),
   })
+}
+
+export function useAdminAuctions(query?: {
+  status?: string
+  limit?: number
+  offset?: number
+}) {
+  return useAuctionList<StoreAuctionsResponse>(
+    "admin-auctions",
+    "/admin/auctions",
+    query
+  )
 }
 
 export function useAuctionProductLabel(auctionId?: string | null) {

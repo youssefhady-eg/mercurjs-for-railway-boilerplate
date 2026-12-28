@@ -1,6 +1,7 @@
 import { listRegions } from "../data/regions"
 
 export const checkRegion = async (locale: string) => {
+  const regionCode = locale?.toLowerCase() === "ar" ? "eg" : locale
   const regions = await listRegions()
   const countries = regions
     ?.map((r) => {
@@ -8,5 +9,5 @@ export const checkRegion = async (locale: string) => {
     })
     .flat()
 
-  return countries.includes(locale) ? true : false
+  return countries.includes(regionCode) ? true : false
 }

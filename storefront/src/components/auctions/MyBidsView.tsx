@@ -521,7 +521,7 @@ export const MyBidsView = ({
       <p className="text-md text-secondary">{strings.myBids.subtitle}</p>
 
       <div>
-        <div className="flex gap-4 border-b mb-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 border-b mb-4">
           {tabs.map((item) => (
             <button
               key={item.key}

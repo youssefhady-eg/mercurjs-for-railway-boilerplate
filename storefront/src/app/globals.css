@@ -151,3 +151,19 @@ button:disabled svg path {
 .no-arrows-number-input {
   -moz-appearance: textfield;
 }
+
+/* Arabic / RTL */
+html[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI",
+    Tahoma, sans-serif;
+}
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+html[dir="rtl"] .product-details ul {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
