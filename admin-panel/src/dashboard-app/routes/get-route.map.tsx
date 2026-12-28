@@ -1017,6 +1017,74 @@ export function getRouteMap({
                 },
               ],
             },
+            {
+              path: "auctions",
+              errorElement: <ErrorBoundary />,
+              handle: {
+                breadcrumb: () => t("auctions.nav.title"),
+              },
+              children: [
+                {
+                  path: "",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () =>
+                    import("../../routes/auctions/auctions-list"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.list"),
+                  },
+                },
+                {
+                  path: "entry-fees",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () => import("../../routes/auctions/entry-fees"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.entryFees"),
+                  },
+                },
+                {
+                  path: "tier-purchases",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () =>
+                    import("../../routes/auctions/tier-purchases"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.tierPurchases"),
+                  },
+                },
+                {
+                  path: "disputes",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () => import("../../routes/auctions/disputes"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.disputes"),
+                  },
+                },
+                {
+                  path: "ledger",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () => import("../../routes/auctions/ledger"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.ledger"),
+                  },
+                },
+                {
+                  path: "settings",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () => import("../../routes/auctions/settings"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.settings"),
+                  },
+                },
+                {
+                  path: "vendor-billing",
+                  errorElement: <ErrorBoundary />,
+                  lazy: () =>
+                    import("../../routes/auctions/vendor-billing"),
+                  handle: {
+                    breadcrumb: () => t("auctions.nav.vendorBilling"),
+                  },
+                },
+              ],
+            },
             ...coreRoutes,
           ],
         },

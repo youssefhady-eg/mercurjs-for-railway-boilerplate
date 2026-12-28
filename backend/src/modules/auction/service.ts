@@ -2527,6 +2527,77 @@ class AuctionModuleService extends MedusaService({
     return { entry_fee_payment: updatedPayment, ledger_entry: ledger }
   }
 
+  @InjectTransactionManager()
+  async waiveEntryFee(
+    input: { payment_id: string; admin_id: string; reason?: any },
+    @MedusaContext() sharedContext?: Context<any>
+  ): Promise<{ entry_fee_payment: any; ledger_entry: any }> {
+    const manager = sharedContext!.transactionManager as any
+    if (
+      input.reason !== undefined &&
+      input.reason !== null &&
+      typeof input.reason !== "string"
+    ) {
+      throw badRequest("invalid_reason", "reason must be a string")
+    }
+    const rows = await exec(manager,
+      `SELECT * FROM entry_fee_payment
+        WHERE id = $1 AND deleted_at IS NULL FOR UPDATE`,
+      [input.payment_id]
+    )
+    if (!rows.length) {
+      throw notFound("entry_fee_payment_not_found", "Entry fee payment not found")
+    }
+    const payment = rows[0]
+    if (payment.status === EntryFeePaymentStatus.WAIVED) {
+      const existingLedger = await exec(manager,
+        `SELECT * FROM ledger_entry
+          WHERE source_type = 'entry_fee_payment'
+            AND source_id = $1
+            AND type = 'entry_fee'
+            AND status = 'waived'
+            AND deleted_at IS NULL
+          ORDER BY created_at ASC, id ASC
+          LIMIT 1`,
+        [payment.id]
+      )
+      return {
+        entry_fee_payment: payment,
+        ledger_entry: existingLedger[0] ?? null,
+      }
+    }
+    if (payment.status !== EntryFeePaymentStatus.PENDING_CONFIRMATION) {
+      throw conflict(
+        "invalid_entry_fee_status",
+        "Only pending_confirmation entry fee payments can be waived"
+      )
+    }
+    const note =
+      typeof input.reason === "string" && input.reason.trim()
+        ? input.reason.trim()
+        : "owner_waived"
+    const updated = await exec(manager,
+      `UPDATE entry_fee_payment
+          SET status = 'waived', updated_at = now()
+        WHERE id = $1 RETURNING *`,
+      [payment.id]
+    )
+    const updatedPayment = updated[0]
+    const ledger = await appendLedger(manager, {
+      type: LedgerEntryType.ENTRY_FEE,
+      amount: Number(updatedPayment.amount),
+      vat_amount: Number(updatedPayment.vat_amount),
+      status: LedgerEntryStatus.WAIVED,
+      actor_type: LedgerActorType.CUSTOMER,
+      actor_id: updatedPayment.customer_id,
+      source_type: LedgerSourceType.ENTRY_FEE_PAYMENT,
+      source_id: updatedPayment.id,
+      transfer_reference: updatedPayment.transfer_reference,
+      note,
+    })
+    return { entry_fee_payment: updatedPayment, ledger_entry: ledger }
+  }
+
   // -------------------------------------------------------------------------
   // Tier purchases
   // -------------------------------------------------------------------------
