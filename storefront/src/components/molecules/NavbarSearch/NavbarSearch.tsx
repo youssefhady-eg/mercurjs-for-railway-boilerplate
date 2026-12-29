@@ -2,29 +2,40 @@
 
 import { Input } from "@/components/atoms"
 import { SearchIcon } from "@/icons"
-import { useSearchParams } from "next/navigation"
+import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { useState } from "react"
-import { redirect } from "next/navigation"
+import { getStorefrontStrings, isArabicLocale } from "@/lib/storefront-i18n"
 
-export const NavbarSearch = () => {
+export const NavbarSearch = ({ locale }: { locale?: string }) => {
   const searchParams = useSearchParams()
+  const params = useParams()
+  const router = useRouter()
+  const activeLocale =
+    locale || (typeof params?.locale === "string" ? params.locale : undefined)
+  const pathLocale = isArabicLocale(activeLocale)
+    ? "ar"
+    : typeof activeLocale === "string" && activeLocale
+    ? activeLocale
+    : "eg"
+  const strings = getStorefrontStrings(activeLocale)
 
   const [search, setSearch] = useState(searchParams.get("query") || "")
 
   const submitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (search) {
-      redirect(`/categories?query=${search}`)
+    const trimmed = search.trim()
+    if (trimmed) {
+      router.push(`/${pathLocale}/categories?query=${encodeURIComponent(trimmed)}`)
     } else {
-      redirect(`/categories`)
+      router.push(`/${pathLocale}/categories`)
     }
   }
 
   return (
-    <form className="flex items-center" method="POST" onSubmit={submitHandler}>
+    <form className="flex items-center" method="GET" onSubmit={submitHandler}>
       <Input
         icon={<SearchIcon />}
-        placeholder="Search product"
+        placeholder={strings.header.searchProduct}
         value={search}
         changeValue={setSearch}
       />

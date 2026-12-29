@@ -6,21 +6,23 @@ import { Link, useLocation, useNavigate } from "react-router-dom"
 import * as z from "zod"
 
 import { Form } from "../../components/common/form"
+import { LanguageSwitcher } from "../../components/common/language-switcher/language-switcher"
+import { PasswordInput } from "../../components/common/password-input/password-input"
 import AvatarBox from "../../components/common/logo-box/avatar-box"
 import { useSignInWithEmailPass } from "../../hooks/api"
 import { isFetchError } from "../../lib/is-fetch-error"
 import { useExtension } from "../../providers/extension-provider"
-
-const LoginSchema = z.object({
-  email: z.string().email(),
-  password: z.string(),
-})
 
 export const Login = () => {
   const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const { getWidgets } = useExtension()
+
+  const LoginSchema = z.object({
+    email: z.string().email(t("resetPassword.emailInvalid")),
+    password: z.string().min(1, t("resetPassword.passwordRequired")),
+  })
 
   const from = location.state?.from?.pathname || "/orders"
 
@@ -46,7 +48,7 @@ export const Login = () => {
             if (error.status === 401) {
               form.setError("email", {
                 type: "manual",
-                message: error.message,
+                message: t("login.invalidCredentials"),
               })
 
               return
@@ -55,7 +57,7 @@ export const Login = () => {
 
           form.setError("root.serverError", {
             type: "manual",
-            message: error.message,
+            message: t("login.serverError"),
           })
         },
         onSuccess: () => {
@@ -71,8 +73,9 @@ export const Login = () => {
     form.formState.errors.password?.message
 
   return (
-    <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
-      <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
+      <LanguageSwitcher />
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <AvatarBox />
         <div className="mb-6 flex flex-col items-center gap-y-1 text-center">
           <Heading className="text-center">{t("login.title")}</Heading>
@@ -117,8 +120,7 @@ export const Login = () => {
                       <Form.Item>
                         <Form.Label>{t("fields.password")}</Form.Label>
                         <Form.Control>
-                          <Input
-                            type="password"
+                          <PasswordInput
                             autoComplete="current-password"
                             {...field}
                             className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
@@ -159,14 +161,14 @@ export const Login = () => {
             return <Component key={i} />
           })}
         </div>
-        <span className="text-ui-fg-subtle txt-small my-6">
+        <span className="text-ui-fg-subtle txt-small my-6 block leading-6">
           <Trans
             i18nKey="login.forgotPassword"
             components={[
               <Link
                 key="reset-password-link"
                 to="/reset-password"
-                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
+                className="ms-1.5 text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />

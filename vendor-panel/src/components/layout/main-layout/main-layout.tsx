@@ -95,7 +95,7 @@ const Header = () => {
   const fallback = seller?.photo || "B"
 
   return (
-    <div className="w-full p-3 p-0.5 pr-2 bg-ui-bg-subtle grid w-full grid-cols-[24px_1fr_15px] items-center gap-x-3">
+    <div className="w-full p-3 p-0.5 pe-2 bg-ui-bg-subtle grid w-full grid-cols-[24px_1fr_15px] items-center gap-x-3">
       {fallback ? (
         <div className="w-7 h-7">
           <ImageAvatar src={seller?.photo || "/logo.svg"} size={7} rounded />
@@ -103,7 +103,7 @@ const Header = () => {
       ) : (
         <Skeleton className="h-6 w-6 rounded-md" />
       )}
-      <div className="block overflow-hidden text-left">
+      <div className="block overflow-hidden text-start">
         {name ? (
           <Text
             size="small"
@@ -129,7 +129,7 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
   return [
     {
       icon: <Component />,
-      label: "Dashboard",
+      label: t("vendorPages.dashboard"),
       to: "/dashboard",
     },
     {
@@ -209,33 +209,33 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
     },
     {
       icon: <Star />,
-      label: "Reviews",
+      label: t("vendorPages.reviews"),
       to: "/reviews",
     },
     {
       icon: <ChatBubbleLeftRight />,
-      label: `Messages ${unreadMessages?.length && unreadMessages?.length > 0 ? `(${unreadMessages?.length})` : ""}`,
+      label: `${t("vendorPages.messages")} ${unreadMessages?.length && unreadMessages?.length > 0 ? `(${unreadMessages?.length})` : ""}`,
       to: "/messages",
     },
     {
       icon: <ListCheckbox />,
-      label: "Requests",
+      label: t("vendorPages.requests"),
       to: "/requests",
       items: [
         {
-          label: "Collections",
+          label: t("vendorPages.collectionsRequests"),
           to: "/requests/collections",
         },
         {
-          label: "Categories",
+          label: t("vendorPages.categoriesRequests"),
           to: "/requests/categories",
         },
         {
-          label: "Reviews",
+          label: t("vendorPages.reviews"),
           to: "/requests/reviews",
         },
         {
-          label: "Orders returns",
+          label: t("vendorPages.ordersReturns"),
           to: "/requests/orders",
         },
       ],
@@ -244,10 +244,11 @@ const useCoreRoutes = (): Omit<INavItem, "pathname">[] => {
 }
 
 const useExtensionRoutes = (): Omit<INavItem, "pathname">[] => {
+  const { t } = useTranslation()
   return [
     {
       icon: <StripeIcon />,
-      label: "Stripe Connect",
+      label: t("vendorPages.stripeConnect"),
       to: "/stripe-connect",
     },
   ]
@@ -268,7 +269,7 @@ const Searchbar = () => {
         )}
       >
         <MagnifyingGlass />
-        <div className="flex-1 text-left">
+        <div className="flex-1 text-start">
           <Text size="small" leading="compact" weight="plus">
             {t("app.search.label")}
           </Text>

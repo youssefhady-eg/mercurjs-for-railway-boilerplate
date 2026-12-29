@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { PencilSquare, User } from "@medusajs/icons";
 import {
@@ -38,6 +39,7 @@ const PAGE_SIZE = 10;
 type SellersProps = VendorSeller & { store_status: string };
 
 export const SellersList = () => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const { searchParams, raw } = useSellersTableQuery({
@@ -75,11 +77,11 @@ export const SellersList = () => {
       }
 
       await inviteSeller({ email });
-      toast.success("Invited!");
+      toast.success(t("sellers.invite.success"));
       setOpen(false);
       setEmail("");
     } catch {
-      toast.error("Error!");
+      toast.error(t("sellers.invite.error"));
     }
   };
 
@@ -87,7 +89,7 @@ export const SellersList = () => {
     <Container>
       <div className="flex items-center justify-between">
         <div>
-          <Heading>Sellers</Heading>
+          <Heading>{t("sellers.domain")}</Heading>
         </div>
         <Drawer
           open={open}
@@ -99,26 +101,26 @@ export const SellersList = () => {
             }}
             asChild
           >
-            <Button>Invite</Button>
+            <Button>{t("sellers.invite.action")}</Button>
           </Drawer.Trigger>
           <Drawer.Content>
             <Drawer.Header />
             <Drawer.Body>
-              <Heading>Invite Seller</Heading>
+              <Heading>{t("sellers.invite.title")}</Heading>
               <Text className="text-ui-fg-subtle" size="small">
-                Invite a new seller to your store
+                {t("sellers.invite.description")}
               </Text>
               <div className="mt-6 flex flex-col gap-2">
-                <Label>Email</Label>
+                <Label>{t("sellers.fields.email")}</Label>
                 <Input
-                  placeholder="Email"
+                  placeholder={t("sellers.fields.email")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div className="flex justify-end">
                 <Button className="mt-6" onClick={handleInvite}>
-                  Invite
+                  {t("sellers.invite.action")}
                 </Button>
               </div>
             </Drawer.Body>
@@ -137,9 +139,9 @@ export const SellersList = () => {
           pagination
           navigateTo={(row) => `/sellers/${row.id}`}
           orderBy={[
-            { key: "email", label: "Email" },
-            { key: "name", label: "Name" },
-            { key: "created_at", label: "Created" },
+            { key: "email", label: t("sellers.fields.email") },
+            { key: "name", label: t("sellers.fields.name") },
+            { key: "created_at", label: t("sellers.fields.created") },
           ]}
         />
       </div>
@@ -150,6 +152,7 @@ export const SellersList = () => {
 const columnHelper = createColumnHelper<VendorSeller>();
 
 const useColumns = () => {
+  const { t } = useTranslation();
   const dialog = usePrompt();
 
   const navigate = useNavigate();
@@ -160,12 +163,12 @@ const useColumns = () => {
     const res = await dialog({
       title:
         seller.store_status === "SUSPENDED"
-          ? "Activate account"
-          : "Suspend account",
+          ? t("requests.list.activateAccount")
+          : t("requests.list.suspendAccount"),
       description:
         seller.store_status === "SUSPENDED"
-          ? "Are you sure you want to activate this account?"
-          : "Are you sure you want to suspend this account?",
+          ? t("requests.list.confirmActivate")
+          : t("requests.list.confirmSuspend"),
       verificationText: seller.email || seller.name || "",
     });
 
@@ -195,15 +198,15 @@ const useColumns = () => {
             <ActionsButton
               actions={[
                 {
-                  label: "Edit",
+                  label: t("requests.list.edit"),
                   onClick: () => navigate(`/sellers/${row.original.id}/edit`),
                   icon: <PencilSquare />,
                 },
                 {
                   label:
                     row.original.store_status === "SUSPENDED"
-                      ? "Activate account"
-                      : "Suspend account",
+                      ? t("requests.list.activateAccount")
+                      : t("requests.list.suspendAccount"),
                   onClick: () => handleSuspend(row.original as SellersProps),
                   icon: <User />,
                 },

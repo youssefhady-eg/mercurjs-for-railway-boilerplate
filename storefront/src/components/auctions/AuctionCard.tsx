@@ -3,7 +3,7 @@
 import Image from "next/image"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { Badge } from "@/components/atoms"
-import { getAuctionStrings, formatAuctionString } from "@/lib/auction-strings"
+import { getAuctionStrings, formatAuctionString, formatBidCount } from "@/lib/auction-strings"
 import { formatEgp } from "@/lib/auction-format"
 import type { AuctionCardView } from "@/types/auction"
 import { AuctionCountdown } from "./AuctionCountdown"
@@ -18,6 +18,10 @@ export const AuctionCard = ({
   const strings = getAuctionStrings(locale)
   const product = auction.product
   const title = product?.title || strings.card.productFallback
+  const isArabic = locale?.toLowerCase().startsWith("ar")
+  const isEnglishTitleInRtl = Boolean(
+    isArabic && !/[\u0600-\u06FF]/.test(title)
+  )
   const sellerName =
     product?.seller?.name || strings.card.sellerFallback
   const thumbnail = product?.thumbnail || null
@@ -56,7 +60,7 @@ export const AuctionCard = ({
             className="object-cover object-center w-full h-full rounded-xs"
           />
         )}
-        <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
+        <div className="absolute top-2 start-2 flex flex-col gap-1 items-start">
           {isFeatured && (
             <Badge className="uppercase">{strings.card.featured}</Badge>
           )}
@@ -69,26 +73,32 @@ export const AuctionCard = ({
       </div>
 
       <div className="flex flex-col gap-2 p-3">
-        <h3 className="heading-sm truncate" title={title}>
+        <h3
+          className={
+            isEnglishTitleInRtl
+              ? "heading-sm truncate [text-align:right]"
+              : "heading-sm truncate"
+          }
+          dir={isEnglishTitleInRtl ? "ltr" : undefined}
+          title={title}
+        >
           {title}
         </h3>
         <div className="flex items-end justify-between gap-2">
           <div>
             <p className="label-sm text-secondary">{priceLabel}</p>
             <p className="label-lg text-primary">
-              {formatEgp(auction.current_price)}
+              {formatEgp(auction.current_price, locale)}
             </p>
           </div>
           <p className="label-sm text-secondary">
-            {formatAuctionString(strings.card.bidsLabel, {
-              count: auction.bid_count,
-            })}
+            {formatBidCount(auction.bid_count, strings, "card")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="chip-wrapper !cursor-default">
             {formatAuctionString(strings.card.entryFee, {
-              amount: formatEgp(auction.entry_fee),
+              amount: formatEgp(auction.entry_fee, locale),
             })}
           </span>
         </div>

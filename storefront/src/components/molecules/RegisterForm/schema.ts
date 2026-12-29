@@ -1,21 +1,26 @@
 import { z } from "zod"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
-export const registerFormSchema = z.object({
-  firstName: z.string().nonempty("Please enter first name"),
-  lastName: z.string().nonempty("Please enter last name"),
-  email: z.string().nonempty("Please enter email").email("Invalid email"),
-  password: z
-    .string()
-    .nonempty("Please enter password")
-    .min(8, "Password must be at least 8 characters long")
-    .regex(/^(?=.*[A-Z])(?=.*[!@#$%^&*])/, {
-      message:
-        "Password must contain at least one uppercase letter and one special character",
-    }),
-  phone: z
-    .string()
-    .min(6, "Please enter phone number")
-    .regex(/^\+?\d+$/, { message: "Mobile phone must contain digits only" }),
-})
+export const getRegisterFormSchema = (locale?: string | null) => {
+  const s = getStorefrontStrings(locale).auth.register
+  return z.object({
+    firstName: z.string().nonempty(s.firstNameRequired),
+    lastName: z.string().nonempty(s.lastNameRequired),
+    email: z.string().nonempty(s.emailRequired).email(s.emailInvalid),
+    password: z
+      .string()
+      .nonempty(s.passwordRequired)
+      .min(8, s.passwordMin)
+      .regex(/^(?=.*[A-Z])(?=.*[!@#$%^&*])/, {
+        message: s.passwordPattern,
+      }),
+    phone: z
+      .string()
+      .min(6, s.phoneRequired)
+      .regex(/^\+?\d+$/, { message: s.phoneInvalid }),
+  })
+}
+
+export const registerFormSchema = getRegisterFormSchema("en")
 
 export type RegisterFormData = z.infer<typeof registerFormSchema>

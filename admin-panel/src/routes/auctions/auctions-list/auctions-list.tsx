@@ -4,9 +4,9 @@ import { Alert, Button, Table, Text, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
 import {
+  useAdminAuctions,
   useCancelAuction,
   useProductLabel,
-  useStoreAuctions,
 } from "@hooks/api/auctions"
 import {
   AuctionErrorAlert,
@@ -27,9 +27,15 @@ import { AUCTION_STATUSES, type AdminAuctionSummary } from "@custom-types/auctio
 
 const PAGE_SIZE = 50
 
-const ProductCell = ({ productId }: { productId: string }) => {
-  const { data } = useProductLabel(productId)
-  const title = data?.product?.title
+const ProductCell = ({
+  productId,
+  productTitle,
+}: {
+  productId: string
+  productTitle?: string | null
+}) => {
+  const { data } = useProductLabel(productTitle ? null : productId)
+  const title = productTitle || data?.product?.title
   return (
     <div className="flex flex-col">
       <Text size="small" weight="plus">
@@ -60,17 +66,15 @@ export const AuctionsList = () => {
     error,
     refetch,
     isFetching,
-  } = useStoreAuctions({ limit: PAGE_SIZE, offset })
+  } = useAdminAuctions({
+    status: status || undefined,
+    limit: PAGE_SIZE,
+    offset,
+  })
 
   const cancelAuction = useCancelAuction()
 
-  const rows = useMemo(() => {
-    const list = data?.auctions ?? []
-    if (!status) {
-      return list
-    }
-    return list.filter((auction) => auction.status === status)
-  }, [data?.auctions, status])
+  const rows = useMemo(() => data?.auctions ?? [], [data?.auctions])
 
   const confirmCancel = async () => {
     if (!cancelTarget) {
@@ -107,23 +111,20 @@ export const AuctionsList = () => {
         </Button>
       }
     >
-      <div className="px-6 py-4">
-        <Alert variant="warning">
-          <Text size="small">{t("auctions.list.apiLimitation")}</Text>
-        </Alert>
-      </div>
-
       <Toolbar>
         <FilterField label={t("auctions.list.statusFilter")}>
           <NativeSelect
             value={status}
-            onChange={(value) => setStatus(value)}
+            onChange={(value) => {
+              setStatus(value)
+              setOffset(0)
+            }}
             ariaLabel={t("auctions.list.statusFilter")}
           >
             <option value="">{t("auctions.common.all")}</option>
             {AUCTION_STATUSES.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.statuses.${value}`)}
               </option>
             ))}
           </NativeSelect>
@@ -180,11 +181,14 @@ export const AuctionsList = () => {
                       </Text>
                     </Table.Cell>
                     <Table.Cell>
-                      <ProductCell productId={auction.product_id} />
+                      <ProductCell
+                        productId={auction.product_id}
+                        productTitle={auction.product_title}
+                      />
                     </Table.Cell>
                     <Table.Cell>
                       <Text size="small" className="break-all">
-                        {auction.seller_id}
+                        {auction.seller_name || auction.seller_id}
                       </Text>
                     </Table.Cell>
                     <Table.Cell>

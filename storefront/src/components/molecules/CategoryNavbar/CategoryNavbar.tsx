@@ -5,20 +5,24 @@ import { cn } from "@/lib/utils"
 import { useParams, usePathname } from "next/navigation"
 import { CollapseIcon } from "@/icons"
 import { getAuctionStrings } from "@/lib/auction-strings"
+import { getStorefrontStrings, localizeCategoryName } from "@/lib/storefront-i18n"
 
 export const CategoryNavbar = ({
   categories,
   onClose,
+  locale,
 }: {
   categories: HttpTypes.StoreProductCategory[]
   onClose?: (state: boolean) => void
+  locale?: string
 }) => {
   const params = useParams()
   const pathname = usePathname()
   const { category } = params
-  const strings = getAuctionStrings(
-    typeof params?.locale === "string" ? params.locale : undefined
-  )
+  const activeLocale =
+    locale || (typeof params?.locale === "string" ? params.locale : undefined)
+  const strings = getAuctionStrings(activeLocale)
+  const storefront = getStorefrontStrings(activeLocale)
 
   return (
     <nav className="flex md:items-center flex-col md:flex-row">
@@ -29,7 +33,7 @@ export const CategoryNavbar = ({
           "label-md uppercase px-4 my-3 md:my-0 flex items-center justify-between"
         )}
       >
-        All Products
+        {storefront.header.allProducts}
       </LocalizedClientLink>
       <LocalizedClientLink
         href="/auctions"
@@ -52,7 +56,7 @@ export const CategoryNavbar = ({
             handle === category && "md:border-b md:border-primary"
           )}
         >
-          {name}
+          {localizeCategoryName(name, handle, activeLocale)}
           <CollapseIcon size={18} className="-rotate-90 md:hidden" />
         </LocalizedClientLink>
       ))}

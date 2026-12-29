@@ -39,6 +39,7 @@ export const HomeProductsCarousel = async ({
             <ProductCard
               key={product.id}
               product={product}
+              locale={locale}
               api_product={
                 home
                   ? (product as HttpTypes.StoreProduct)

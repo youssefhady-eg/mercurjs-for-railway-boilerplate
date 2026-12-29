@@ -2,60 +2,99 @@ import Image from "next/image"
 
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import footerLinks from "@/data/footerLinks"
+import {
+  formatStorefrontString,
+  getStorefrontStrings,
+} from "@/lib/storefront-i18n"
 
-export function Footer() {
+const localizedLabels: Record<string, string> = {
+  FAQs: "faqs",
+  "Track Order": "trackOrder",
+  Returns: "returns",
+  Delivery: "delivery",
+  Payment: "payment",
+  "About us": "aboutUs",
+  Blog: "blog",
+  "Privacy Policy": "privacyPolicy",
+  "Terms & Conditions": "terms",
+}
+
+export function Footer({ locale }: { locale?: string }) {
+  const strings = getStorefrontStrings(locale)
+  const label = (value: string) => {
+    const key = localizedLabels[value] as keyof typeof strings.footer | undefined
+    return key ? (strings.footer[key] as string) : value
+  }
+
   return (
     <footer className="bg-primary container">
       <div className="grid grid-cols-1 lg:grid-cols-3">
         {/* Customer Services Column */}
-        <div className="p-6 border rounded-sm">
-          <h2 className="heading-sm text-primary mb-3 uppercase">
-            Customer services
+        <div className="p-6 border rounded-sm text-start">
+          <h2 className="heading-sm text-primary mb-3 uppercase text-start">
+            {strings.footer.customerServices}
           </h2>
-          <nav className="space-y-3" aria-label="Customer services navigation">
-            {footerLinks.customerServices.map(({ label, path }) => (
+          <nav
+            className="space-y-3 text-start"
+            aria-label={strings.footer.customerServicesNav}
+          >
+            {footerLinks.customerServices.map(({ label: itemLabel, path }) => (
               <LocalizedClientLink
-                key={label}
+                key={itemLabel}
                 href={path}
-                className="block label-md"
+                className="block label-md text-start"
               >
-                {label}
+                {label(itemLabel)}
               </LocalizedClientLink>
             ))}
           </nav>
         </div>
 
         {/* About Column */}
-        <div className="p-6 border rounded-sm">
-          <h2 className="heading-sm text-primary mb-3 uppercase">About</h2>
-          <nav className="space-y-3" aria-label="About navigation">
-            {footerLinks.about.map(({ label, path }) => (
+        <div className="p-6 border rounded-sm text-start">
+          <h2 className="heading-sm text-primary mb-3 uppercase text-start">
+            {strings.footer.about}
+          </h2>
+          <nav
+            className="space-y-3 text-start"
+            aria-label={strings.footer.aboutNav}
+          >
+            {footerLinks.about.map(({ label: itemLabel, path }) => (
               <LocalizedClientLink
-                key={label}
+                key={itemLabel}
                 href={path}
-                className="block label-md"
+                className="block label-md text-start"
               >
-                {label}
+                {label(itemLabel)}
               </LocalizedClientLink>
             ))}
           </nav>
         </div>
 
         {/* Connect Column */}
-        <div className="p-6 border rounded-sm">
-          <h2 className="heading-sm text-primary mb-3 uppercase">connect</h2>
-          <nav className="space-y-3" aria-label="Social media navigation">
-            {footerLinks.connect.map(({ label, path }) => (
+        <div className="p-6 border rounded-sm text-start">
+          <h2 className="heading-sm text-primary mb-3 uppercase text-start">
+            {strings.footer.connect}
+          </h2>
+          <nav
+            className="space-y-3 text-start"
+            aria-label={strings.footer.connectNav}
+          >
+            {footerLinks.connect.map(({ label: itemLabel, path }) => (
               <a
-                aria-label={`Go to ${label} page`}
-                title={`Go to ${label} page`}
-                key={label}
+                aria-label={formatStorefrontString(strings.footer.goToPage, {
+                  label: itemLabel,
+                })}
+                title={formatStorefrontString(strings.footer.goToPage, {
+                  label: itemLabel,
+                })}
+                key={itemLabel}
                 href={path}
-                className="block label-md"
+                className="block label-md text-start"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {label}
+                {itemLabel}
               </a>
             ))}
           </nav>
@@ -63,20 +102,20 @@ export function Footer() {
       </div>
 
       <div className="py-6 border rounded-sm ">
-        <p className="text-md text-secondary text-center">
+        <p className="text-md text-secondary text-center" dir="ltr">
           {`© ${new Date().getFullYear()} BidRoom`}
         </p>
         <div className="mt-3 flex justify-center">
           <Image
             src="/brand/griffin-powered-by-black.png"
-            alt="Powered by Griffin"
+            alt={strings.footer.poweredBy}
             width={148}
             height={58}
             className="block dark:hidden w-[148px] h-auto"
           />
           <Image
             src="/brand/griffin-powered-by-white.png"
-            alt="Powered by Griffin"
+            alt={strings.footer.poweredBy}
             width={148}
             height={58}
             className="hidden dark:block w-[148px] h-auto"

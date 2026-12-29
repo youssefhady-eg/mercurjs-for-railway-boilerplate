@@ -3,15 +3,20 @@
 import { Button } from "@/components/atoms"
 import { updateLineItem } from "@/lib/data/cart"
 import { toast } from "@/lib/helpers/toast"
+import { getIntlLocale, getStorefrontStrings } from "@/lib/storefront-i18n"
 import { useState, useRef, useEffect } from "react"
 
 export const UpdateCartItemButton = ({
   quantity,
   lineItemId,
+  locale,
 }: {
   quantity: number
   lineItemId: string
+  locale?: string
 }) => {
+  const strings = getStorefrontStrings(locale).cart
+  const numberFormat = new Intl.NumberFormat(getIntlLocale(locale))
   const [pendingQuantity, setPendingQuantity] = useState(quantity)
   const [isUpdating, setIsUpdating] = useState(false)
   const debounceTimerRef = useRef<NodeJS.Timeout>(null)
@@ -58,7 +63,7 @@ export const UpdateCartItemButton = ({
 
   function handleError(message: string) {
     toast.error({
-      title: "Error updating cart",
+      title: strings.errorUpdating,
       description: message,
     })
   }
@@ -70,6 +75,7 @@ export const UpdateCartItemButton = ({
         className="w-8 h-8 flex items-center justify-center"
         disabled={pendingQuantity === 1}
         onClick={() => handleQuantityChange(pendingQuantity - 1)}
+        aria-label={`- ${strings.quantity}`}
       >
         -
       </Button>
@@ -80,12 +86,13 @@ export const UpdateCartItemButton = ({
             : "text-primary opacity-100 scale-100"
         }`}
       >
-        {pendingQuantity}
+        {numberFormat.format(pendingQuantity)}
       </span>
       <Button
         variant="tonal"
         className="w-8 h-8 flex items-center justify-center"
         onClick={() => handleQuantityChange(pendingQuantity + 1)}
+        aria-label={`+ ${strings.quantity}`}
       >
         +
       </Button>

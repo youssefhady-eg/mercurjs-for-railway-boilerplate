@@ -71,7 +71,8 @@ export const listProducts = async ({
     }>(`/store/products`, {
       method: "GET",
       query: {
-        country_code: countryCode,
+        country_code:
+          countryCode?.toLowerCase() === "ar" ? "eg" : countryCode,
         category_id,
         collection_id,
         limit,

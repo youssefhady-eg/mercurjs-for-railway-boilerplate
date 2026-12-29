@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LocalizedTablePagination } from "../../components/localization/localized-table-pagination"
 
 import { History } from "@medusajs/icons";
 import { Container, Heading, Table, Text } from "@medusajs/ui";
@@ -84,7 +85,7 @@ export const CommissionLines = () => {
             })}
           </Table.Body>
         </Table>
-        <Table.Pagination
+        <LocalizedTablePagination
           className="w-full"
           canNextPage={PAGE_SIZE * (currentPage + 1) < (data?.count || 0)}
           canPreviousPage={currentPage > 0}

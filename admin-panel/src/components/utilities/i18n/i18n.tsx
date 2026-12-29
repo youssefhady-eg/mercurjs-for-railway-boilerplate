@@ -14,10 +14,23 @@ export const I18n = () => {
       new LanguageDetector(null, {
         lookupCookie: "lng",
         lookupLocalStorage: "lng",
+        caches: ["cookie", "localStorage"],
       })
     )
     .use(initReactI18next)
     .init(defaultI18nOptions)
+
+  // i18next does not invoke detector.cacheUserLanguage on changeLanguage;
+  // persist explicitly so the choice survives a reload.
+  i18n.on("languageChanged", (language) => {
+    if (!language) return
+    try {
+      window.localStorage.setItem("lng", language)
+    } catch {
+      // Storage can be unavailable in private browsing; cookie still persists.
+    }
+    document.cookie = `lng=${encodeURIComponent(language)}; path=/; max-age=31536000; SameSite=Lax`
+  })
 
   return null
 }

@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Container, Heading, Label } from "@medusajs/ui";
 
@@ -10,24 +11,25 @@ import { useTalkJS } from "@hooks/api/messages";
 // const TALK_JS_APP_ID = import.meta.env.DEV ? import.meta.env.VITE_TALK_JS_APP_ID || "" : process.env.VITE_TALK_JS_APP_ID || ""
 
 export const Messages = () => {
+  const { t } = useTranslation();
   const { app_id, isLoading } = useTalkJS();
 
   const syncUser = useCallback(
     () =>
       new Talk.User({
         id: "admin",
-        name: "Admin",
+        name: t("messages.adminName"),
       }),
     [],
   );
 
   return (
     <Container>
-      <Heading>Messages</Heading>
+      <Heading>{t("messages.domain")}</Heading>
       <div className="h-[600px] py-4">
         {isLoading ? (
           <div className="flex h-full items-center justify-center">
-            Loading...
+            {t("messages.loading")}
           </div>
         ) : app_id ? (
           <Session appId={app_id} syncUser={syncUser}>
@@ -35,9 +37,9 @@ export const Messages = () => {
           </Session>
         ) : (
           <div className="flex h-full flex-col items-center justify-center">
-            <Heading>No TalkJS App ID</Heading>
+            <Heading>{t("messages.noAppTitle")}</Heading>
             <Label className="mt-4">
-              Please set the TALK_JS_APP_ID environment variable
+              {t("messages.noAppDescription")}
             </Label>
           </div>
         )}

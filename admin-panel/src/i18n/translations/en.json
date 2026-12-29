@@ -2792,7 +2792,9 @@
   "login": {
     "forgotPassword": "Forgot password? <0>Reset</0>",
     "title": "Welcome to Griffin",
-    "hint": "Sign in to access the account area"
+    "hint": "Sign in to access the account area",
+    "invalidCredentials": "Invalid email or password",
+    "serverError": "Unable to sign in. Please try again."
   },
   "invite": {
     "title": "Welcome to Griffin",
@@ -2831,9 +2833,11 @@
     "successfulRequest": "We've sent you an email which you can use to reset your password. Check your spam folder if you haven't received it after a few minutes.",
     "successfulResetTitle": "Password reset successful",
     "successfulReset": "Please login in on the login page.",
-    "passwordMismatch": "Passwords do no match",
+    "passwordMismatch": "Passwords do not match",
     "invalidLinkTitle": "Your reset link is invalid",
-    "invalidLinkHint": "Try resetting your password again."
+    "invalidLinkHint": "Try resetting your password again.",
+    "emailInvalid": "Invalid email",
+    "passwordRequired": "Password is required"
   },
   "workflowExecutions": {
     "domain": "Workflows",
@@ -3194,7 +3198,68 @@
     "product-category": "Product Category",
     "product-tag": "Product Tag",
     "product-type": "Product Type",
-    "product-update": "Product Update"
+    "product-update": "Product Update",
+    "list": {
+      "title": "Title",
+      "loading": "Loading...",
+      "name": "Name",
+      "email": "Email",
+      "date": "Date",
+      "status": "Status",
+      "actions": "Actions",
+      "sellerCreation": "Seller creation requests",
+      "titles": {
+        "request_product_category_list": "Product category requests",
+        "request_product_collection_list": "Product collection requests",
+        "request_product_list": "Product requests",
+        "request_product_tag_list": "Product tag requests",
+        "request_product_type_list": "Product type requests",
+        "request_product_update_list": "Product update requests",
+        "request_return_list": "Order return requests",
+        "request_review_remove_list": "Remove review requests",
+        "request_seller_list": "Seller creation requests"
+      },
+      "handle": "Handle",
+      "submittedBy": "Submitted By",
+      "product": "Product",
+      "variants": "Variants",
+      "variantsCount": "{{count}} variant(s)",
+      "value": "Value",
+      "reason": "Reason",
+      "orderId": "Order ID",
+      "customer": "Customer",
+      "seller": "Seller",
+      "escalatedDate": "Escalated Date",
+      "edit": "Edit",
+      "suspend": "Suspend",
+      "unsuspend": "Unsuspend",
+      "activateAccount": "Activate account",
+      "suspendAccount": "Suspend account",
+      "confirmActivate": "Are you sure you want to activate this account?",
+      "confirmSuspend": "Are you sure you want to suspend this account?",
+      "review": "Review",
+      "detail": {
+        "productRequest": "Product request",
+        "productTitle": "Product title",
+        "submittedBy": "Submitted by",
+        "requestInformation": "Request information",
+        "submittedOn": "Submitted on {{date}}",
+        "reviewedOn": "Reviewed on {{date}}",
+        "reviewerNote": "Reviewer note: {{note}}",
+        "seeFullProduct": "See full product"
+      },
+      "reviewPrompt": {
+        "acceptTitle": "Accept request?",
+        "rejectTitle": "Reject request?",
+        "description": "You can provide a short note on your decision",
+        "cancel": "Cancel",
+        "submit": "Submit",
+        "success": "Request {{status}}",
+        "accepted": "accepted",
+        "rejected": "rejected",
+        "error": "Error: {{message}}"
+      }
+    }
   },
   "sellers": {
     "domain": "Sellers",
@@ -3208,15 +3273,37 @@
       "postal_code": "Postal Code",
       "city": "City",
       "country_code": "Country Code",
-      "tax_id": "Tax ID"
+      "tax_id": "Tax ID",
+      "created": "Created",
+      "accountStatus": "Account Status",
+      "actions": "Actions",
+      "unknown": "Unknown"
     },
     "edit": {
       "header": "Edit Seller",
       "successToast": "Seller {{name}} was successfully updated."
+    },
+    "invite": {
+      "title": "Invite Seller",
+      "description": "Invite a new seller to your store",
+      "action": "Invite",
+      "success": "Invited!",
+      "error": "Error!"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended",
+      "pending": "Pending",
+      "unknown": "Unknown"
     }
   },
   "messages": {
-    "domain": "Messages"
+    "domain": "Messages",
+    "loading": "Loading...",
+    "noAppTitle": "No TalkJS App ID",
+    "noAppDescription": "Please set the TALK_JS_APP_ID environment variable",
+    "adminName": "Admin"
   },
   "configuration": {
     "domain": "Product Catalog Settings"
@@ -3379,6 +3466,12 @@
       "tier": "Tier",
       "tierLabel": "Tier {{tier}}",
       "duration": "Duration",
+      "durations": {
+        "per_auction": "Per auction",
+        "24h": "24 hours",
+        "72h": "72 hours",
+        "7d": "7 days"
+      },
       "transferReferencePlaceholder": "Optional transfer reference or assignment note",
       "seller": "Vendor",
       "productAuction": "Product / Auction",
@@ -3433,6 +3526,18 @@
       "description": "Read-only view of all entry fee, tier, listing, and refund ledger entries.",
       "readOnlyNotice": "The ledger is append-only and read-only. Entries cannot be edited or deleted.",
       "type": "Type",
+      "types": {
+        "entry_fee": "Entry fee",
+        "tier_fee": "Tier fee",
+        "listing_fee": "Listing fee",
+        "refund": "Refund"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "refunded": "Refunded",
+        "waived": "Waived"
+      },
       "fromDate": "From date",
       "toDate": "To date",
       "clearFilters": "Clear filters",
@@ -3539,5 +3644,10 @@
       "cancelSuccess": "Auction cancelled. Refunded entry fees: {{count}}.",
       "empty": "No auctions found."
     }
+  },
+  "auth": {
+    "language": "Language",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   }
 }

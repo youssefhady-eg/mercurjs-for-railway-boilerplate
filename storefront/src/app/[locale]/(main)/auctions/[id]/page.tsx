@@ -13,7 +13,7 @@ import {
   getWinnerContact,
 } from "@/lib/data/auctions"
 import { retrieveCustomer } from "@/lib/data/customer"
-import { toHreflang } from "@/lib/helpers/hreflang"
+import { buildAlternates } from "@/lib/helpers/hreflang"
 import type { WinnerContact } from "@/types/auction"
 
 const getBaseUrl = async () => {
@@ -39,7 +39,12 @@ export async function generateMetadata({
   const product = products[auction.product_id] ?? null
   const strings = getAuctionStrings(locale)
   const baseUrl = await getBaseUrl()
-  const canonical = `${baseUrl}/${locale}/auctions/${auction.id}`
+  const alternates = buildAlternates(
+    baseUrl,
+    `/auctions/${auction.id}`,
+    locale
+  )
+  const canonical = alternates.canonical
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "BidRoom"
   const title = product?.title
     ? formatAuctionString(strings.meta.auctionDetailTitle, {
@@ -70,13 +75,7 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
-    alternates: {
-      canonical,
-      languages: {
-        [toHreflang(locale)]: canonical,
-        "x-default": canonical,
-      },
-    },
+    alternates,
     openGraph: {
       title: `${title} | ${siteName}`,
       description,

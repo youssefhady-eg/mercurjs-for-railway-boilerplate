@@ -247,7 +247,7 @@ export const TierPurchases = () => {
             <option value="">{t("auctions.common.all")}</option>
             {TIER_PURCHASE_STATUSES.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.statuses.${value}`)}
               </option>
             ))}
           </NativeSelect>
@@ -338,7 +338,9 @@ export const TierPurchases = () => {
                             })}
                           </Text>
                           <Text size="xsmall" className="text-ui-fg-subtle">
-                            {purchase.duration_kind}
+                            {t(
+                              `auctions.tierPurchases.durations.${purchase.duration_kind}`
+                            )}
                           </Text>
                         </div>
                       </Table.Cell>
@@ -558,7 +560,7 @@ export const TierPurchases = () => {
               >
                 {DURATION_KINDS.map((value) => (
                   <option key={value} value={value}>
-                    {value}
+                    {t(`auctions.tierPurchases.durations.${value}`)}
                   </option>
                 ))}
               </NativeSelect>

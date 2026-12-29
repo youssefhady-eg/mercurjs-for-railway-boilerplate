@@ -8,31 +8,15 @@ import * as z from "zod"
 import { useState } from "react"
 import { decodeToken } from "react-jwt"
 import { Form } from "../../components/common/form"
+import { LanguageSwitcher } from "../../components/common/language-switcher/language-switcher"
+import { PasswordInput } from "../../components/common/password-input/password-input"
 import { LogoBox } from "../../components/common/logo-box"
+import { PoweredByGriffin } from "../../components/common/logo-box/powered-by-griffin"
 import { i18n } from "../../components/utilities/i18n"
 import {
   useResetPasswordForEmailPass,
   useUpdateProviderForEmailPass,
 } from "../../hooks/api/auth"
-
-const ResetPasswordInstructionsSchema = z.object({
-  email: z.string().email(),
-})
-
-const ResetPasswordSchema = z
-  .object({
-    password: z.string().min(1),
-    repeat_password: z.string().min(1),
-  })
-  .superRefine(({ password, repeat_password }, ctx) => {
-    if (password !== repeat_password) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: i18n.t("resetPassword.passwordMismatch"),
-        path: ["repeat_password"],
-      })
-    }
-  })
 
 const ResetPasswordTokenSchema = z.object({
   entity_id: z.string(),
@@ -59,8 +43,9 @@ const InvalidResetToken = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
+      <LanguageSwitcher />
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.invalidLinkTitle")}</Heading>
@@ -84,11 +69,12 @@ const InvalidResetToken = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )
@@ -96,6 +82,21 @@ const InvalidResetToken = () => {
 
 const ChooseNewPassword = ({ token }: { token: string }) => {
   const { t } = useTranslation()
+
+  const ResetPasswordSchema = z
+    .object({
+      password: z.string().min(1, t("resetPassword.passwordRequired")),
+      repeat_password: z.string().min(1, t("resetPassword.passwordRequired")),
+    })
+    .superRefine(({ password, repeat_password }, ctx) => {
+      if (password !== repeat_password) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: t("resetPassword.passwordMismatch"),
+          path: ["repeat_password"],
+        })
+      }
+    })
 
   const [showAlert, setShowAlert] = useState(false)
 
@@ -143,8 +144,9 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   }
 
   return (
-    <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
-      <div className="m-4 flex w-full max-w-[280px] flex-col items-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
+      <LanguageSwitcher />
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
@@ -159,18 +161,31 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               className="flex w-full flex-col gap-y-6"
             >
               <div className="flex flex-col gap-y-4">
-                <Input type="email" disabled value={invite?.entity_id} />
+                <div className="flex flex-col gap-y-2">
+                  <Text size="small" weight="plus" leading="compact">
+                    {t("fields.email")}
+                  </Text>
+                  <Input
+                    type="email"
+                    dir="ltr"
+                    disabled
+                    value={invite?.entity_id}
+                    className="text-left"
+                  />
+                </div>
                 <Form.Field
                   control={form.control}
                   name="password"
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>{t("fields.password")}</Form.Label>
                         <Form.Control>
-                          <Input
+                          <PasswordInput
                             autoComplete="new-password"
-                            type="password"
                             {...field}
+                            dir="ltr"
+                            className="text-left"
                             placeholder={t("resetPassword.newPassword")}
                           />
                         </Form.Control>
@@ -185,11 +200,15 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>
+                          {t("fields.repeatNewPassword")}
+                        </Form.Label>
                         <Form.Control>
-                          <Input
+                          <PasswordInput
                             autoComplete="off"
-                            type="password"
                             {...field}
+                            dir="ltr"
+                            className="text-left"
                             placeholder={t("resetPassword.repeatNewPassword")}
                           />
                         </Form.Control>
@@ -224,11 +243,12 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )
@@ -240,6 +260,10 @@ export const ResetPassword = () => {
   const [showAlert, setShowAlert] = useState(false)
 
   const token = searchParams.get("token")
+
+  const ResetPasswordInstructionsSchema = z.object({
+    email: z.string().email(t("resetPassword.emailInvalid")),
+  })
 
   const form = useForm<z.infer<typeof ResetPasswordInstructionsSchema>>({
     resolver: zodResolver(ResetPasswordInstructionsSchema),
@@ -272,10 +296,11 @@ export const ResetPassword = () => {
   }
 
   return (
-    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
-      <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-full justify-center px-4 py-6">
+      <LanguageSwitcher />
+      <div className="m-auto flex w-full max-w-[340px] flex-col items-center">
         <LogoBox className="mb-4" />
-        <div className="mb-4 flex flex-col items-center">
+        <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
           <Text size="small" className="text-ui-fg-subtle text-center">
             {t("resetPassword.hint")}
@@ -285,20 +310,23 @@ export const ResetPassword = () => {
           <Form {...form}>
             <form
               onSubmit={handleSubmit}
-              className="flex w-full flex-col gap-y-6"
+              className="flex w-full flex-col gap-y-5"
             >
-              <div className="mt-4 flex flex-col gap-y-3">
+              <div className="flex flex-col gap-y-3">
                 <Form.Field
                   control={form.control}
                   name="email"
                   render={({ field }) => {
                     return (
                       <Form.Item>
+                        <Form.Label>{t("fields.email")}</Form.Label>
                         <Form.Control>
                           <Input
                             autoComplete="email"
                             {...field}
-                            placeholder={t("fields.email")}
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
+                            placeholder="name@example.com"
                           />
                         </Form.Control>
                         <Form.ErrorMessage />
@@ -334,11 +362,12 @@ export const ResetPassword = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover font-medium outline-none"
               />,
             ]}
           />
         </span>
+        <PoweredByGriffin width={104} className="mb-6" />
       </div>
     </div>
   )

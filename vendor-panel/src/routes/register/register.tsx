@@ -6,24 +6,26 @@ import { Link } from "react-router-dom"
 import * as z from "zod"
 
 import { Form } from "../../components/common/form"
+import { LanguageSwitcher } from "../../components/common/language-switcher/language-switcher"
+import { PasswordInput } from "../../components/common/password-input/password-input"
 import AvatarBox from "../../components/common/logo-box/avatar-box"
 import { PoweredByGriffin } from "../../components/common/logo-box/powered-by-griffin"
 import { useSignUpWithEmailPass } from "../../hooks/api"
 import { isFetchError } from "../../lib/is-fetch-error"
 import { useState } from "react"
 
-const RegisterSchema = z.object({
-  name: z.string().min(2, { message: "Name should be a string" }),
-  email: z.string().email({ message: "Invalid email" }),
-  password: z.string().min(2, { message: "Password should be a string" }),
-  confirmPassword: z.string().min(2, {
-    message: "Confirm Password should be a string",
-  }),
-})
-
 export const Register = () => {
   const [success, setSuccess] = useState(false)
   const { t } = useTranslation()
+
+  const RegisterSchema = z.object({
+    name: z.string().min(2, { message: t("register.nameInvalid") }),
+    email: z.string().email({ message: t("register.emailInvalid") }),
+    password: z.string().min(2, { message: t("register.passwordMin") }),
+    confirmPassword: z
+      .string()
+      .min(2, { message: t("register.confirmPasswordMin") }),
+  })
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
@@ -42,11 +44,11 @@ export const Register = () => {
       if (password !== confirmPassword) {
         form.setError("password", {
           type: "manual",
-          message: "Password and Confirm Password not matched",
+          message: t("register.passwordMismatch"),
         })
         form.setError("confirmPassword", {
           type: "manual",
-          message: "Password and Confirm Password not matched",
+          message: t("register.passwordMismatch"),
         })
 
         return null
@@ -65,7 +67,7 @@ export const Register = () => {
               if (error.status === 401) {
                 form.setError("email", {
                   type: "manual",
-                  message: error.message,
+                  message: t("register.emailTaken"),
                 })
 
                 return
@@ -74,7 +76,7 @@ export const Register = () => {
 
             form.setError("root.serverError", {
               type: "manual",
-              message: error.message,
+              message: t("login.serverError"),
             })
           },
           onSuccess: () => {
@@ -94,21 +96,23 @@ export const Register = () => {
 
   if (success)
     return (
-      <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
+      <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+        <LanguageSwitcher />
         <div className="m-4 flex w-full max-w-[340px] flex-col items-center text-center">
           <AvatarBox />
-          <Heading className="text-center">Thank you for registering!</Heading>
+          <Heading className="text-center">
+            {t("register.thankYouTitle")}
+          </Heading>
           <Text
             size="small"
             className="text-ui-fg-subtle text-center mt-2 max-w-[320px]"
           >
-            You may need to wait for admin authorization before logging in. A
-            confirmation email will be sent to you shortly.
+            {t("register.thankYouBody")}
           </Text>
 
           <Link to="/login" className="w-full">
             <Button className="mt-8 w-full !bg-zinc-950 !text-white hover:!bg-zinc-800 active:!bg-zinc-900 dark:!bg-zinc-100 dark:!text-zinc-950 dark:hover:!bg-white after:!hidden">
-              Back to login page
+              {t("register.backToLogin")}
             </Button>
           </Link>
           <PoweredByGriffin width={104} className="mt-8" />
@@ -117,7 +121,8 @@ export const Register = () => {
     )
 
   return (
-    <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center">
+      <LanguageSwitcher />
       <div className="m-4 flex w-full max-w-[340px] flex-col items-center">
         <AvatarBox />
         <div className="mb-6 flex flex-col items-center gap-y-1 text-center">
@@ -139,12 +144,12 @@ export const Register = () => {
                   render={({ field }) => {
                     return (
                       <Form.Item>
-                        <Form.Label>Company name</Form.Label>
+                        <Form.Label>{t("register.companyName")}</Form.Label>
                         <Form.Control>
                           <Input
                             {...field}
                             className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
-                            placeholder="Company or store name"
+                            placeholder={t("register.companyPlaceholder")}
                           />
                         </Form.Control>
                       </Form.Item>
@@ -162,7 +167,8 @@ export const Register = () => {
                           <Input
                             autoComplete="email"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="name@example.com"
                           />
                         </Form.Control>
@@ -178,11 +184,11 @@ export const Register = () => {
                       <Form.Item>
                         <Form.Label>{t("fields.password")}</Form.Label>
                         <Form.Control>
-                          <Input
-                            type="password"
+                          <PasswordInput
                             autoComplete="new-password"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="••••••••"
                           />
                         </Form.Control>
@@ -196,13 +202,15 @@ export const Register = () => {
                   render={({ field }) => {
                     return (
                       <Form.Item>
-                        <Form.Label>Confirm password</Form.Label>
+                        <Form.Label>
+                          {t("fields.confirmPassword")}
+                        </Form.Label>
                         <Form.Control>
-                          <Input
-                            type="password"
+                          <PasswordInput
                             autoComplete="new-password"
                             {...field}
-                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle"
+                            dir="ltr"
+                            className="bg-ui-bg-field placeholder:text-ui-fg-subtle text-left"
                             placeholder="••••••••"
                           />
                         </Form.Control>
@@ -232,7 +240,7 @@ export const Register = () => {
                 type="submit"
                 isLoading={isPending}
               >
-                Create account
+                {t("register.createAccount")}
               </Button>
             </form>
           </Form>

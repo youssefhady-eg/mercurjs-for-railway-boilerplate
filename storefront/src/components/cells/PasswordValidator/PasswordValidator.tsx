@@ -4,6 +4,7 @@ import { Card } from "@/components/atoms"
 import { cn } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import { CheckCircle } from "@medusajs/icons"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 function validatePassword(password: string) {
   const errors = {
@@ -22,10 +23,13 @@ function validatePassword(password: string) {
 export const PasswordValidator = ({
   password,
   setError,
+  locale,
 }: {
   password: string
   setError: (error: any) => void
+  locale?: string
 }) => {
+  const strings = getStorefrontStrings(locale).auth.password
   const [newPasswordError, setNewPasswordError] = useState({
     isValid: false,
     lower: false,
@@ -60,7 +64,7 @@ export const PasswordValidator = ({
           newPasswordError["8chars"] ? "text-red-700" : "text-green-700"
         )}
       >
-        <CheckCircle /> At least 8 characters
+        <CheckCircle /> {strings.atLeast8}
       </p>
       <p
         className={cn(
@@ -68,7 +72,7 @@ export const PasswordValidator = ({
           newPasswordError["lower"] ? "text-red-700" : "text-green-700"
         )}
       >
-        <CheckCircle /> One lowercase letter
+        <CheckCircle /> {strings.lowercase}
       </p>
       <p
         className={cn(
@@ -76,7 +80,7 @@ export const PasswordValidator = ({
           newPasswordError["upper"] ? "text-red-700" : "text-green-700"
         )}
       >
-        <CheckCircle /> One uppercase letter
+        <CheckCircle /> {strings.uppercase}
       </p>
       <p
         className={cn(
@@ -84,7 +88,7 @@ export const PasswordValidator = ({
           newPasswordError["symbolOrDigit"] ? "text-red-700" : "text-green-700"
         )}
       >
-        <CheckCircle /> One number or symbol
+        <CheckCircle /> {strings.symbolOrDigit}
       </p>
     </Card>
   )

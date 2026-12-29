@@ -462,7 +462,16 @@ export const AuctionDetail = () => {
                   <Table.Row key={bid.id}>
                     <Table.Cell>
                       <Text size="small" leading="compact">
-                        {bid.bidder_label}
+                        {(() => {
+                          const masked = /^Bidder #(\d+)$/.exec(
+                            bid.bidder_label
+                          )
+                          return masked
+                            ? t("auctions.detail.bidderNumber", {
+                                number: masked[1],
+                              })
+                            : bid.bidder_label
+                        })()}
                       </Text>
                     </Table.Cell>
                     <Table.Cell>

@@ -1,4 +1,5 @@
 import { clx } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 
 /**
  * "Powered by Griffin" attribution using the stacked lockup from the Griffin
@@ -21,8 +22,10 @@ export const PoweredByGriffin = ({
   width: widthProp,
   height: heightProp,
   className,
-  alt = "Powered by Griffin",
+  alt,
 }: PoweredByGriffinProps) => {
+  const { t } = useTranslation()
+  const resolvedAlt = alt ?? t("auth.poweredBy")
   const resolvedWidth =
     widthProp ?? (heightProp ? Math.round(heightProp * STACKED_ASPECT) : 104)
   const resolvedHeight = Math.round(resolvedWidth / STACKED_ASPECT)
@@ -30,11 +33,11 @@ export const PoweredByGriffin = ({
   return (
     <span
       className={clx("inline-flex items-center justify-center", className)}
-      title={alt}
+      title={resolvedAlt}
     >
       <img
         src="/brand/griffin-powered-by-stacked-black.png"
-        alt={alt}
+        alt={resolvedAlt}
         width={resolvedWidth}
         height={resolvedHeight}
         className="block h-auto max-w-[110px] dark:hidden"
@@ -42,7 +45,7 @@ export const PoweredByGriffin = ({
       />
       <img
         src="/brand/griffin-powered-by-stacked-white.png"
-        alt={alt}
+        alt={resolvedAlt}
         width={resolvedWidth}
         height={resolvedHeight}
         className="hidden h-auto max-w-[110px] dark:block"

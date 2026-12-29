@@ -2,6 +2,7 @@ import { ProductDetails, ProductGallery } from "@/components/organisms"
 import { listProducts } from "@/lib/data/products"
 import { HomeProductSection } from "../HomeProductSection/HomeProductSection"
 import NotFound from "@/app/not-found"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export const ProductDetailsPage = async ({
   handle,
@@ -34,7 +35,9 @@ export const ProductDetailsPage = async ({
       </div>
       <div className="my-8">
         <HomeProductSection
-          heading="More from this seller"
+          heading={
+            getStorefrontStrings(locale).product.moreFromSeller
+          }
           products={prod.seller?.products}
           // seller_handle={prod.seller?.handle}
           locale={locale}

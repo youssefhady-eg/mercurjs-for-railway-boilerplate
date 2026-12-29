@@ -55,7 +55,9 @@
     "unsavedChangesDescription": "لديك تغييرات غير محفوظة ستفقد إذا خرجت من هذا النموذج.",
     "includesTaxTooltip": "الأسعار في هذا العمود تشمل الضرائب.",
     "excludesTaxTooltip": "الأسعار في هذا العمود لا تشمل الضرائب.",
-    "noMoreData": "لا توجد بيانات أخرى"
+    "noMoreData": "لا توجد بيانات أخرى",
+    "areYouSureDescription": "أنت على وشك حذف {{entity}} {{title}}. لا يمكن التراجع عن هذا الإجراء.",
+    "noRecordsMessageFiltered": "لا توجد سجلات لعرضها مطابقة للفلاتر"
   },
   "json": {
     "header": "JSON",
@@ -363,7 +365,8 @@
       "sameAsShipping": "نفس عنوان الشحن"
     },
     "contactHeading": "الاتصال",
-    "locationHeading": "الموقع"
+    "locationHeading": "الموقع",
+    "title": "العناوين"
   },
   "email": {
     "editHeader": "تحرير البريد الإلكتروني",
@@ -713,6 +716,18 @@
           "header": "فشل في حذف المنتج"
         }
       }
+    },
+    "columns": {
+      "product_display": "المنتج",
+      "variants_count": "المتغيرات",
+      "sales_channels_display": "قنوات البيع",
+      "collection": "المجموعة",
+      "status": "الحالة",
+      "thumbnail": "الصورة المصغرة",
+      "title": "العنوان",
+      "handle": "المعرّف",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "تاريخ التحديث"
     }
   },
   "collections": {
@@ -867,7 +882,10 @@
       "updateLocations": "تم تحديث المواقع بنجاح.",
       "updateLevel": "تم تحديث مستوى المخزون بنجاح.",
       "updateItem": "تم تحديث عنصر المخزون بنجاح."
-    }
+    },
+    "manageLocationQuantity": "إدارة كمية الموقع",
+    "quantityAcrossLocations": "{{quantity}} عبر {{locations}} مواقع",
+    "levelDeleted": "تم حذف مستوى المخزون بنجاح."
   },
   "giftCards": {
     "domain": "بطاقات الهدايا",
@@ -935,7 +953,28 @@
     },
     "registered": "مسجل",
     "guest": "ضيف",
-    "hasAccount": "لديه حساب"
+    "hasAccount": "لديه حساب",
+    "addresses": {
+      "title": "العناوين",
+      "fields": {
+        "addressName": "اسم العنوان",
+        "address1": "العنوان 1",
+        "address2": "العنوان 2",
+        "city": "المدينة",
+        "province": "المحافظة",
+        "postalCode": "الرمز البريدي",
+        "country": "الدولة",
+        "phone": "الهاتف",
+        "company": "الشركة",
+        "countryCode": "رمز الدولة",
+        "provinceCode": "رمز المحافظة"
+      },
+      "create": {
+        "header": "إنشاء عنوان",
+        "hint": "إنشاء عنوان جديد للعميل.",
+        "successToast": "تم إنشاء العنوان بنجاح."
+      }
+    }
   },
   "customerGroups": {
     "list": {
@@ -1017,7 +1056,8 @@
       "itemSubtotal": "المجموع الفرعي للعناصر",
       "shippingSubtotal": "المجموع الفرعي للشحن",
       "discountSubtotal": "المجموع الفرعي للخصم",
-      "taxTotal": "إجمالي الضرائب"
+      "taxTotal": "إجمالي الضرائب",
+      "totalAfterDiscount": "الإجمالي بعد الخصم"
     },
     "transfer": {
       "title": "نقل الملكية",
@@ -1058,7 +1098,8 @@
       "createRefundWrongQuantity": "يجب أن تكون الكمية رقمًا بين 1 و {{number}}",
       "refundAmount": "استرداد {{ amount }}",
       "paymentLink": "نسخ رابط الدفع لـ {{ amount }}",
-      "selectPaymentToRefund": "اختر الدفع للاسترداد"
+      "selectPaymentToRefund": "اختر الدفع للاسترداد",
+      "totalStoreCreditRefunds": "إجمالي استردادات رصيد المتجر"
     },
     "edits": {
       "title": "تحرير الطلب",
@@ -1114,7 +1155,6 @@
       "sendNotificationHint": "إخطار العميل بالإرجاع.",
       "returnTotal": "إجمالي الإرجاع",
       "inboundTotal": "إجمالي الوارد",
-      "refundAmount": "مبلغ الاسترداد",
       "outstandingAmount": "المبلغ المستحق",
       "reason": "السبب",
       "reasonHint": "اختر سبب رغبة العميل في إرجاع العناصر.",
@@ -1151,7 +1191,7 @@
       },
       "receive": {
         "action": "استلام العناصر",
-        "receiveItems": "{{ returnType }} {{ id }}",
+        "receiveItems": "{{returnType}} {{id}}",
         "restockAll": "إعادة تخزين جميع العناصر",
         "itemsLabel": "العناصر المستلمة",
         "title": "استلام العناصر لـ #{{returnId}}",
@@ -1172,7 +1212,8 @@
       "panel": {
         "title": "تم بدء الإرجاع",
         "description": "هناك طلب إرجاع مفتوح ليتم إكماله"
-      }
+      },
+      "estDifference": "الفرق التقديري"
     },
     "claims": {
       "create": "إنشاء مطالبة",
@@ -1254,7 +1295,8 @@
       "consistsOf": "يتكون من {{num}}x عناصر المخزون",
       "requires": "يتطلب {{num}} لكل بديل",
       "toast": {
-        "created": "تم تخصيص العناصر بنجاح"
+        "created": "تم تخصيص العناصر بنجاح",
+        "error": "فشل تخصيص العناصر التالية: {{items}}"
       },
       "error": {
         "quantityNotAllocated": "هناك عناصر غير مخصصة."
@@ -1298,27 +1340,29 @@
         "noItems": "لا توجد عناصر لتنفيذها."
       },
       "status": {
-        "notFulfilled": "Not fulfilled",
-        "partiallyFulfilled": "Partially fulfilled",
-        "fulfilled": "Fulfilled",
-        "partiallyShipped": "Partially shipped",
-        "shipped": "Shipped",
-        "delivered": "Delivered",
-        "partiallyDelivered": "Partially delivered",
-        "partiallyReturned": "Partially returned",
-        "returned": "Returned",
-        "canceled": "Canceled",
-        "requiresAction": "Requires action"
+        "notFulfilled": "لم يتم التنفيذ",
+        "partiallyFulfilled": "تم التنفيذ جزئيًا",
+        "fulfilled": "تم التنفيذ",
+        "partiallyShipped": "تم الشحن جزئيًا",
+        "shipped": "تم الشحن",
+        "delivered": "تم التوصيل",
+        "partiallyDelivered": "تم التوصيل جزئيًا",
+        "partiallyReturned": "تم الإرجاع جزئيًا",
+        "returned": "تم الإرجاع",
+        "canceled": "ملغي",
+        "requiresAction": "يتطلب إجراءً"
       },
       "toast": {
-        "created": "Fulfillment created successfully",
-        "canceled": "Fulfillment successfully canceled",
-        "fulfillmentShipped": "Cannot cancel an already shipped fulfillment",
-        "fulfillmentDelivered": "Fulfillment marked as delivered successfully"
+        "created": "تم إنشاء التنفيذ بنجاح",
+        "canceled": "تم إلغاء التنفيذ بنجاح",
+        "fulfillmentShipped": "لا يمكن إلغاء تنفيذ تم شحنه بالفعل",
+        "fulfillmentDelivered": "تم وضع علامة تم التوصيل على التنفيذ بنجاح",
+        "fulfillmentPickedUp": "تم وضع علامة تم الاستلام على التنفيذ بنجاح"
       },
-      "trackingLabel": "Tracking",
-      "shippingFromLabel": "Shipping from",
-      "itemsLabel": "Items"
+      "trackingLabel": "التتبع",
+      "shippingFromLabel": "الشحن من",
+      "itemsLabel": "العناصر",
+      "markAsPickedUp": "وضع علامة تم الاستلام"
     },
     "refund": {
       "title": "إنشاء استرداد",
@@ -1419,6 +1463,31 @@
       "displayId": "معرف العرض",
       "refundableAmount": "المبلغ القابل للاسترداد",
       "returnableQuantity": "الكمية القابلة للإرجاع"
+    },
+    "giftCardsStoreCreditLines": "بطاقات الهدايا وخطوط الرصيد",
+    "creditLines": {
+      "title": "خطوط الرصيد",
+      "total": "إجمالي جميع خطوط الرصيد",
+      "creditOrDebit": "دائن / مدين",
+      "createCreditLine": "إنشاء خط رصيد",
+      "createCreditLineSuccess": "تم إنشاء خط الرصيد بنجاح",
+      "createCreditLineError": "خطأ في إنشاء خط الرصيد",
+      "createCreditLineDescription": "إنشاء خط رصيد بمبلغ {{amount}}",
+      "operation": "العملية",
+      "credit": "دائن",
+      "creditDescription": "يضيف مبلغًا موجبًا إلى الطلب",
+      "debit": "مدين",
+      "debitDescription": "يطرح مبلغًا سالبًا من الطلب"
+    },
+    "balanceSettlement": {
+      "title": "تسوية الرصيد",
+      "settlementType": "نوع التسوية",
+      "settlementTypes": {
+        "paymentMethod": "طريقة الدفع",
+        "paymentMethodDescription": "استرداد المبلغ إلى طريقة الدفع",
+        "creditLine": "رصيد المتجر",
+        "creditLineDescription": "استرداد المبلغ كرصيد متجر"
+      }
     }
   },
   "draftOrders": {
@@ -1467,7 +1536,10 @@
   "stockLocations": {
     "domain": "المواقع والشحن",
     "list": {
-      "description": "إدارة مواقع المخزون وخيارات الشحن لمتجرك."
+      "description": "إدارة مواقع المخزون وخيارات الشحن لمتجرك.",
+      "noRecordsMessage": "لا توجد سجلات",
+      "noRecordsMessageEmpty": "لم يتم العثور على مواقع",
+      "noRecordsMessageFiltered": "لم يتم العثور على مواقع مطابقة للفلاتر"
     },
     "create": {
       "header": "إنشاء موقع مخزون",
@@ -1480,7 +1552,8 @@
       "successToast": "تم تحديث الموقع {{name}} بنجاح."
     },
     "delete": {
-      "confirmation": "أنت على وشك حذف موقع المخزون {{name}}. لا يمكن التراجع عن هذا الإجراء."
+      "confirmation": "أنت على وشك حذف موقع المخزون {{name}}. لا يمكن التراجع عن هذا الإجراء.",
+      "successToast": "تم حذف الموقع \"{{name}}\" بنجاح."
     },
     "fulfillmentProviders": {
       "header": "مزودي التنفيذ",
@@ -1513,6 +1586,10 @@
       "shippingProfiles": {
         "label": "ملفات تعريف الشحن",
         "description": "تجميع المنتجات حسب متطلبات الشحن"
+      },
+      "shippingOptionTypes": {
+        "label": "أنواع خيارات الشحن",
+        "description": "تجميع خيارات الشحن حسب النوع"
       }
     },
     "salesChannels": {
@@ -1521,7 +1598,8 @@
       "connectedTo": "متصل بـ {{count}} من {{total}} قنوات البيع",
       "noChannels": "الموقع غير متصل بأي قنوات بيع.",
       "action": "توصيل قنوات البيع",
-      "successToast": "تم تحديث قنوات البيع بنجاح."
+      "successToast": "تم تحديث قنوات البيع بنجاح.",
+      "hint": "إدارة قنوات البيع المرتبطة بهذا الموقع."
     },
     "shippingOptions": {
       "conditionalPrices": {
@@ -1576,7 +1654,13 @@
           "details": "التفاصيل",
           "prices": "الأسعار"
         },
-        "action": "إنشاء الخيار"
+        "action": "إنشاء الخيار",
+        "pickup": {
+          "header": "إنشاء خيار استلام لـ {{zone}}",
+          "hint": "أنشئ خيار استلام جديدًا لتحديد كيفية استلام المنتجات من هذا الموقع.",
+          "label": "خيارات الاستلام",
+          "successToast": "تم إنشاء خيار الاستلام {{name}} بنجاح."
+        }
       },
       "delete": {
         "confirmation": "أنت على وشك حذف خيار الشحن {{name}}. لا يمكن التراجع عن هذا الإجراء.",
@@ -1596,7 +1680,9 @@
           "shipping_one": "{{count}} خيار شحن",
           "shipping_other": "{{count}} خيارات شحن",
           "returns_one": "{{count}} خيار إرجاع",
-          "returns_other": "{{count}} خيارات إرجاع"
+          "returns_other": "{{count}} خيارات إرجاع",
+          "pickup_one": "{{count}} خيار استلام",
+          "pickup_other": "{{count}} خيارات استلام"
         },
         "priceType": {
           "label": "نوع السعر",
@@ -1616,7 +1702,8 @@
           "hint": "ما إذا كان يمكن للعملاء استخدام هذا الخيار أثناء الدفع."
         },
         "provider": "مزود التنفيذ",
-        "profile": "ملف تعريف الشحن"
+        "profile": "ملف تعريف الشحن",
+        "type": "نوع خيار الشحن"
       }
     },
     "serviceZones": {
@@ -1644,6 +1731,11 @@
       "fields": {
         "noRecords": "لا توجد مناطق خدمة لإضافة خيارات الشحن إليها.",
         "tip": "منطقة الخدمة هي مجموعة من المناطق الجغرافية. تُستخدم لتقييد خيارات الشحن المتاحة لمجموعة محددة من المواقع."
+      }
+    },
+    "pickupOptions": {
+      "edit": {
+        "header": "تعديل خيار الاستلام"
       }
     }
   },
@@ -1677,8 +1769,8 @@
       "header": "إنشاء منطقة ضريبية",
       "hint": "إنشاء منطقة ضريبية جديدة لتحديد معدلات الضرائب لدولة معينة.",
       "errors": {
-        "rateIsRequired": "معدل الضريبة مطلوب عند إنشاء معدل ضريبة افتراضي.",
-        "nameIsRequired": "الاسم مطلوب عند إنشاء معدل ضريبة افتراضي."
+        "missingProvider": "المزوّد مطلوب عند إنشاء منطقة ضريبية.",
+        "missingCountry": "الدولة مطلوبة عند إنشاء منطقة ضريبية."
       },
       "successToast": "تم إنشاء المنطقة الضريبية بنجاح."
     },
@@ -1822,7 +1914,8 @@
           "productCollection": "مجموعات المنتجات",
           "productTag": "علامات المنتجات",
           "productType": "أنواع المنتجات",
-          "customerGroup": "مجموعات العملاء"
+          "customerGroup": "مجموعات العملاء",
+          "shippingOption": "خيارات الشحن"
         },
         "operators": {
           "in": "في",
@@ -1834,14 +1927,16 @@
           "productCollection": "البحث عن مجموعات المنتجات",
           "productTag": "البحث عن علامات المنتجات",
           "productType": "البحث عن أنواع المنتجات",
-          "customerGroup": "البحث عن مجموعات العملاء"
+          "customerGroup": "البحث عن مجموعات العملاء",
+          "shippingOption": "ابحث عن خيارات الشحن"
         },
         "tags": {
           "product": "المنتج",
           "productCollection": "مجموعة المنتجات",
           "productTag": "علامة المنتج",
           "productType": "نوع المنتج",
-          "customerGroup": "مجموعة العملاء"
+          "customerGroup": "مجموعة العملاء",
+          "shippingOption": "خيار الشحن"
         },
         "modal": {
           "header": "إضافة الأهداف"
@@ -1897,7 +1992,16 @@
       "noDefaultRate": {
         "label": "لا يوجد معدل افتراضي",
         "tooltip": "هذه المنطقة الضريبية لا تحتوي على معدل ضريبة افتراضي. إذا كان هناك معدل قياسي، مثل ضريبة القيمة المضافة لدولة، يرجى إضافته إلى هذه المنطقة."
-      }
+      },
+      "taxProvider": "مزوّد الضرائب"
+    },
+    "edit": {
+      "header": "تعديل المنطقة الضريبية",
+      "hint": "تعديل تفاصيل المنطقة الضريبية.",
+      "successToast": "تم تحديث المنطقة الضريبية بنجاح."
+    },
+    "provider": {
+      "header": "مزوّد الضرائب"
     }
   },
   "promotions": {
@@ -1928,14 +2032,25 @@
           "description": "أي عميل مسموح له باستخدام رمز العرض الترويجي؟ يمكن استخدام رمز العرض الترويجي من قبل جميع العملاء إذا ترك دون تغيير."
         },
         "target-rules": {
-          "title": "ما هي العناصر التي سيتم تطبيق العرض الترويجي عليها؟",
-          "description": "سيتم تطبيق العرض الترويجي على العناصر التي تطابق الشروط التالية."
+          "order": {
+            "title": "ما العناصر التي سيُطبق عليها العرض؟",
+            "description": "سيُطبق العرض على العناصر المطابقة للشروط التالية."
+          },
+          "shipping_methods": {
+            "title": "ما طرق الشحن التي سيُطبق عليها العرض؟",
+            "description": "سيُطبق العرض على طرق الشحن المطابقة للشروط التالية."
+          },
+          "items": {
+            "title": "ما العناصر التي سيُطبق عليها العرض؟",
+            "description": "سيُطبق العرض على العناصر المطابقة للشروط التالية."
+          }
         },
         "buy-rules": {
           "title": "ما الذي يجب أن يكون في السلة لتفعيل العرض الترويجي؟",
           "description": "إذا تطابقت هذه الشروط، سنقوم بتفعيل العرض الترويجي على العناصر المستهدفة."
         }
-      }
+      },
+      "taxInclusive": "شامل الضريبة"
     },
     "tooltips": {
       "campaignType": "يجب اختيار رمز العملة في العرض الترويجي لتحديد ميزانية الإنفاق."
@@ -2050,7 +2165,8 @@
         "description": "الرمز الذي سيدخله عملاؤك أثناء الدفع."
       },
       "value": {
-        "title": "قيمة العرض الترويجي"
+        "title": "قيمة العرض الترويجي",
+        "invalid": "قيمة عرض غير صالحة"
       },
       "value_type": {
         "fixed": {
@@ -2061,6 +2177,10 @@
           "title": "قيمة العرض الترويجي",
           "description": "النسبة المئوية للخصم من المبلغ. على سبيل المثال: 8%"
         }
+      },
+      "taxInclusive": {
+        "title": "هل يشمل العرض الضرائب؟",
+        "description": "فعّل هذا الحقل لتطبيق العرض بعد الضرائب"
       }
     },
     "deleteWarning": "أنت على وشك حذف العرض الترويجي {{code}}. لا يمكن التراجع عن هذا الإجراء.",
@@ -2116,7 +2236,8 @@
       "budget_limit": "حد الميزانية",
       "campaign_id": {
         "hint": "تظهر فقط الحملات التي تحتوي على نفس رمز العملة مثل العرض الترويجي في هذه القائمة."
-      }
+      },
+      "totalUsedByAttribute": "إجمالي الاستخدام"
     },
     "budget": {
       "create": {
@@ -2128,7 +2249,10 @@
         "type": "النوع",
         "currency": "العملة",
         "limit": "الحد",
-        "used": "المستخدم"
+        "used": "المستخدم",
+        "budgetAttribute": "تحديد الاستخدام لكل",
+        "budgetAttributeTooltip": "حدد عدد المرات التي يمكن فيها استخدام العرض لعميل أو بريد إلكتروني معين.",
+        "totalUsedByAttribute": "حد الاستخدام لكل: {{attribute}}"
       },
       "type": {
         "spend": {
@@ -2138,6 +2262,10 @@
         "usage": {
           "title": "الاستخدام",
           "description": "تحديد حد لعدد مرات استخدام العرض الترويجي."
+        },
+        "useByAttribute": {
+          "title": "الاستخدام حسب السمة (معرّف العميل، البريد الإلكتروني، إلخ)",
+          "description": "حدد حدًا لعدد المرات التي يمكن فيها استخدام العرض لقيمة سمة معينة."
         }
       },
       "edit": {
@@ -2343,7 +2471,9 @@
       "currenciesUpdated": "تم تحديث العملات بنجاح",
       "currenciesRemoved": "تمت إزالة العملات من المتجر بنجاح",
       "updatedTaxInclusivitySuccessfully": "تم تحديث التسعير الشامل للضرائب بنجاح"
-    }
+    },
+    "defaultSalesChannel": "قناة البيع الافتراضية",
+    "defaultLocation": "الموقع الافتراضي"
   },
   "regions": {
     "domain": "المناطق",
@@ -2428,7 +2558,6 @@
       "createTaxRate": "إنشاء معدل ضريبة",
       "createTaxRateHint": "إنشاء معدل ضريبة جديد للمنطقة.",
       "deleteRateDescription": "أنت على وشك حذف معدل الضريبة {{name}}. لا يمكن التراجع عن هذا الإجراء.",
-      "editTaxRate": "تحرير معدل الضريبة",
       "editRateAction": "تحرير المعدل",
       "editOverridesAction": "تحرير التجاوزات",
       "editOverridesTitle": "تحرير تجاوزات معدل الضريبة",
@@ -2496,6 +2625,16 @@
         "list": {
           "noRecordsMessage": "أنشئ منتجًا أولاً."
         }
+      }
+    },
+    "list": {
+      "empty": {
+        "heading": "لم يتم العثور على قنوات بيع",
+        "description": "بمجرد إنشاء قناة بيع، ستظهر هنا."
+      },
+      "filtered": {
+        "heading": "لا توجد نتائج",
+        "description": "لا توجد قنوات بيع مطابقة لمعايير التصفية الحالية."
       }
     }
   },
@@ -2618,7 +2757,9 @@
   "login": {
     "forgotPassword": "نسيت كلمة المرور؟ <0>إعادة تعيين</0>",
     "title": "مرحباً بك في Griffin",
-    "hint": "سجل الدخول للوصول إلى منطقة الحساب"
+    "hint": "سجل الدخول للوصول إلى منطقة الحساب",
+    "invalidCredentials": "بريد إلكتروني أو كلمة مرور غير صحيحة",
+    "serverError": "تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى."
   },
   "invite": {
     "title": "مرحباً بك في Griffin",
@@ -2659,7 +2800,9 @@
     "successfulReset": "يرجى تسجيل الدخول في صفحة تسجيل الدخول.",
     "passwordMismatch": "كلمات المرور غير متطابقة",
     "invalidLinkTitle": "رابط إعادة التعيين غير صالح",
-    "invalidLinkHint": "حاول إعادة تعيين كلمة المرور مرة أخرى."
+    "invalidLinkHint": "حاول إعادة تعيين كلمة المرور مرة أخرى.",
+    "emailInvalid": "بريد إلكتروني غير صالح",
+    "passwordRequired": "كلمة المرور مطلوبة"
   },
   "workflowExecutions": {
     "domain": "تنفيذات سير العمل",
@@ -2780,7 +2923,9 @@
     "added": "مضاف",
     "removed": "محذوف",
     "from": "من",
-    "to": "إلى"
+    "to": "إلى",
+    "selectValue": "اختر قيمة",
+    "selectValues": "اختر قيمًا"
   },
   "fields": {
     "amount": "المبلغ",
@@ -2938,7 +3083,14 @@
     "startDate": "تاريخ البدء",
     "endDate": "تاريخ الانتهاء",
     "draft": "مسودة",
-    "values": "القيم"
+    "values": "القيم",
+    "reference": "المرجع",
+    "reference_id": "معرّف المرجع",
+    "enabledInStore": "مفعّل في المتجر",
+    "isReturn": "مرتجع",
+    "promotionCode": "رمز العرض",
+    "serviceZone": "منطقة الخدمة",
+    "creditTotal": "إجمالي خطوط الرصيد"
   },
   "dateTime": {
     "years_one": "سنة",
@@ -3105,6 +3257,12 @@
       "tier": "الفئة",
       "tierLabel": "الفئة {{tier}}",
       "duration": "المدة",
+      "durations": {
+        "per_auction": "لكل مزاد",
+        "24h": "24 ساعة",
+        "72h": "72 ساعة",
+        "7d": "7 أيام"
+      },
       "transferReferencePlaceholder": "مرجع تحويل أو ملاحظة إسناد اختيارية",
       "seller": "البائع",
       "productAuction": "المنتج / المزاد",
@@ -3159,6 +3317,18 @@
       "description": "عرض للقراءة فقط لجميع قيود رسوم الدخول والفئات والإدراج والاسترداد.",
       "readOnlyNotice": "السجل للإضافة فقط وللقراءة فقط. لا يمكن تعديل القيود أو حذفها.",
       "type": "النوع",
+      "types": {
+        "entry_fee": "رسوم الدخول",
+        "tier_fee": "رسوم الفئة",
+        "listing_fee": "رسوم الإدراج",
+        "refund": "استرداد"
+      },
+      "statuses": {
+        "pending": "قيد الانتظار",
+        "confirmed": "مؤكد",
+        "refunded": "مسترد",
+        "waived": "معفى"
+      },
       "fromDate": "من تاريخ",
       "toDate": "إلى تاريخ",
       "clearFilters": "مسح الفلاتر",
@@ -3265,5 +3435,219 @@
       "cancelSuccess": "تم إلغاء المزاد. رسوم الدخول المستردة: {{count}}.",
       "empty": "لا توجد مزادات."
     }
+  },
+  "refundReasons": {
+    "domain": "أسباب الاسترداد",
+    "subtitle": "إدارة أسباب إصدار المبالغ المستردة.",
+    "calloutHint": "إدارة أسباب تصنيف المبالغ المستردة.",
+    "editReason": "تعديل سبب الاسترداد",
+    "create": {
+      "header": "إضافة سبب استرداد",
+      "subtitle": "حدد الأسباب الأكثر شيوعًا للمبالغ المستردة.",
+      "hint": "أنشئ سبب استرداد جديدًا لتصنيف المبالغ المستردة.",
+      "successToast": "تم إنشاء سبب الاسترداد {{label}} بنجاح."
+    },
+    "edit": {
+      "header": "تعديل سبب الاسترداد",
+      "subtitle": "تعديل قيمة سبب الاسترداد.",
+      "successToast": "تم تحديث سبب الاسترداد {{label}} بنجاح."
+    },
+    "delete": {
+      "confirmation": "أنت على وشك حذف سبب الاسترداد \"{{label}}\". لا يمكن التراجع عن هذا الإجراء.",
+      "successToast": "تم حذف سبب الاسترداد بنجاح."
+    },
+    "fields": {
+      "label": {
+        "label": "التسمية",
+        "placeholder": "لفتة حسن نية"
+      },
+      "code": {
+        "label": "الرمز",
+        "placeholder": "gesture_of_goodwill"
+      },
+      "description": {
+        "label": "الوصف",
+        "placeholder": "العميل مر بتجربة تسوق سيئة"
+      }
+    }
+  },
+  "shippingOptionTypes": {
+    "domain": "أنواع خيارات الشحن",
+    "subtitle": "نظّم خيارات الشحن الخاصة بك في أنواع.",
+    "create": {
+      "header": "إنشاء نوع خيار شحن",
+      "hint": "أنشئ نوع خيار شحن جديدًا لتصنيف خيارات الشحن.",
+      "successToast": "تم إنشاء نوع خيار الشحن {{label}} بنجاح."
+    },
+    "edit": {
+      "header": "تعديل نوع خيار الشحن",
+      "successToast": "تم تحديث نوع خيار الشحن {{label}} بنجاح."
+    },
+    "delete": {
+      "confirmation": "أنت على وشك حذف نوع خيار الشحن \"{{label}}\". لا يمكن التراجع عن هذا الإجراء.",
+      "successToast": "تم حذف نوع خيار الشحن \"{{label}}\" بنجاح."
+    },
+    "fields": {
+      "label": "التسمية",
+      "code": "الرمز",
+      "description": "الوصف"
+    }
+  },
+  "views": {
+    "save": "حفظ",
+    "saveAsNew": "حفظ كعرض جديد",
+    "updateDefaultForEveryone": "تحديث الافتراضي للجميع",
+    "updateViewName": "تحديث العرض",
+    "prompts": {
+      "updateDefault": {
+        "title": "تحديث العرض الافتراضي",
+        "description": "سيؤدي هذا إلى تحديث العرض الافتراضي لجميع المستخدمين. هل أنت متأكد؟",
+        "confirmText": "تحديث للجميع",
+        "cancelText": "إلغاء"
+      },
+      "updateView": {
+        "title": "تحديث العرض",
+        "description": "هل أنت متأكد أنك تريد تحديث \"{{name}}\"؟",
+        "confirmText": "تحديث",
+        "cancelText": "إلغاء"
+      }
+    }
+  },
+  "attributes": {
+    "domain": "سمات المنتجات"
+  },
+  "requests": {
+    "domain": "الطلبات",
+    "seller": "البائع",
+    "product": "المنتج",
+    "review-remove": "إزالة التقييم",
+    "return": "إرجاع الطلب",
+    "product-collection": "مجموعة المنتجات",
+    "product-category": "فئة المنتجات",
+    "product-tag": "وسم المنتج",
+    "product-type": "نوع المنتج",
+    "product-update": "تحديث المنتج",
+    "list": {
+      "title": "العنوان",
+      "loading": "جارٍ التحميل...",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "date": "التاريخ",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "sellerCreation": "طلبات إنشاء البائع",
+      "titles": {
+        "request_product_category_list": "طلبات فئات المنتجات",
+        "request_product_collection_list": "طلبات مجموعات المنتجات",
+        "request_product_list": "طلبات المنتجات",
+        "request_product_tag_list": "طلبات وسوم المنتجات",
+        "request_product_type_list": "طلبات أنواع المنتجات",
+        "request_product_update_list": "طلبات تحديث المنتجات",
+        "request_return_list": "طلبات إرجاع الطلبات",
+        "request_review_remove_list": "طلبات إزالة التقييمات",
+        "request_seller_list": "طلبات إنشاء البائع"
+      },
+      "handle": "المعرّف",
+      "submittedBy": "مقدّم الطلب",
+      "product": "المنتج",
+      "variants": "المتغيرات",
+      "variantsCount": "{{count}} بديل",
+      "value": "القيمة",
+      "reason": "السبب",
+      "orderId": "رقم الطلب",
+      "customer": "العميل",
+      "seller": "البائع",
+      "escalatedDate": "تاريخ التصعيد",
+      "edit": "تعديل",
+      "suspend": "إيقاف",
+      "unsuspend": "إلغاء الإيقاف",
+      "activateAccount": "تفعيل الحساب",
+      "suspendAccount": "إيقاف الحساب",
+      "confirmActivate": "هل أنت متأكد من تفعيل هذا الحساب؟",
+      "confirmSuspend": "هل أنت متأكد من إيقاف هذا الحساب؟",
+      "review": "مراجعة",
+      "detail": {
+        "productRequest": "طلب منتج",
+        "productTitle": "عنوان المنتج",
+        "submittedBy": "مقدّم الطلب",
+        "requestInformation": "معلومات الطلب",
+        "submittedOn": "أُرسل في {{date}}",
+        "reviewedOn": "تمت المراجعة في {{date}}",
+        "reviewerNote": "ملاحظة المراجع: {{note}}",
+        "seeFullProduct": "عرض المنتج كاملاً"
+      },
+      "reviewPrompt": {
+        "acceptTitle": "قبول الطلب؟",
+        "rejectTitle": "رفض الطلب؟",
+        "description": "يمكنك إضافة ملاحظة قصيرة حول قرارك",
+        "cancel": "إلغاء",
+        "submit": "إرسال",
+        "success": "تم {{status}} الطلب",
+        "accepted": "قبول",
+        "rejected": "رفض",
+        "error": "خطأ: {{message}}"
+      }
+    }
+  },
+  "sellers": {
+    "domain": "البائعون",
+    "fields": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "description": "الوصف",
+      "address": "العنوان",
+      "address_line": "سطر العنوان",
+      "postal_code": "الرمز البريدي",
+      "city": "المدينة",
+      "country_code": "رمز الدولة",
+      "tax_id": "الرقم الضريبي",
+      "created": "تاريخ الإنشاء",
+      "accountStatus": "حالة الحساب",
+      "actions": "الإجراءات",
+      "unknown": "غير معروف"
+    },
+    "edit": {
+      "header": "تعديل البائع",
+      "successToast": "تم تحديث البائع {{name}} بنجاح."
+    },
+    "invite": {
+      "title": "دعوة بائع",
+      "description": "ادعُ بائعًا جديدًا إلى متجرك",
+      "action": "دعوة",
+      "success": "تمت الدعوة!",
+      "error": "خطأ!"
+    },
+    "statuses": {
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "suspended": "موقوف",
+      "pending": "قيد الانتظار",
+      "unknown": "غير معروف"
+    }
+  },
+  "messages": {
+    "domain": "الرسائل",
+    "loading": "جارٍ التحميل...",
+    "noAppTitle": "لم يتم تعيين معرّف تطبيق TalkJS",
+    "noAppDescription": "يرجى تعيين متغير البيئة TALK_JS_APP_ID",
+    "adminName": "المشرف"
+  },
+  "configuration": {
+    "domain": "إعدادات كتالوج المنتجات"
+  },
+  "algolia": {
+    "domain": "محرك بحث Algolia"
+  },
+  "commission": {
+    "domain": "إعدادات العمولة"
+  },
+  "commissionLines": {
+    "domain": "خطوط العمولة"
+  },
+  "auth": {
+    "language": "اللغة",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور"
   }
 }

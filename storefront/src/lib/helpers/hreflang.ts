@@ -28,6 +28,27 @@ export const toHreflang = (code: string): string => {
     sg: "en-SG",
     my: "ms-MY",
     eg: "en-EG",
+    ar: "ar-EG",
   }
   return map[code] || code
+}
+
+export const buildAlternates = (
+  baseUrl: string,
+  path: string,
+  locale: string
+) => {
+  const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`
+  const en = `${baseUrl}/eg${cleanPath}`
+  const ar = `${baseUrl}/ar${cleanPath}`
+  const isArabic = locale?.toLowerCase().startsWith("ar")
+  const canonical = isArabic ? ar : en
+  return {
+    canonical,
+    languages: {
+      "en-EG": en,
+      "ar-EG": ar,
+      "x-default": en,
+    } as Record<string, string>,
+  }
 }

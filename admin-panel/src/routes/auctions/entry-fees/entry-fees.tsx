@@ -78,17 +78,29 @@ const CustomerCell = ({ customerId }: { customerId: string }) => {
   )
 }
 
-const AuctionProductCell = ({ auctionId }: { auctionId: string }) => {
+const AuctionProductCell = ({
+  auctionId,
+  productId,
+  productTitle,
+}: {
+  auctionId: string
+  productId?: string | null
+  productTitle?: string | null
+}) => {
   const { t } = useTranslation()
-  const { data } = useAuctionProductLabel(auctionId)
+  const { data } = useAuctionProductLabel(productTitle ? null : auctionId)
+  const resolvedProductId = productId || data?.productId
   return (
     <div className="flex flex-col">
       <Text size="small" weight="plus">
-        {data?.productTitle || data?.productId || t("auctions.common.notProvided")}
+        {productTitle ||
+          data?.productTitle ||
+          resolvedProductId ||
+          t("auctions.common.notProvided")}
       </Text>
-      {data?.productId ? (
+      {resolvedProductId ? (
         <Text size="xsmall" className="text-ui-fg-muted">
-          {t("auctions.common.productId")}: {data.productId}
+          {t("auctions.common.productId")}: {resolvedProductId}
         </Text>
       ) : null}
       <Text size="xsmall" className="text-ui-fg-subtle">
@@ -291,7 +303,11 @@ export const EntryFees = () => {
                       <CustomerCell customerId={payment.customer_id} />
                     </Table.Cell>
                     <Table.Cell>
-                      <AuctionProductCell auctionId={payment.auction_id} />
+                      <AuctionProductCell
+                        auctionId={payment.auction_id}
+                        productId={payment.product_id}
+                        productTitle={payment.product_title}
+                      />
                     </Table.Cell>
                     <Table.Cell>
                       <div className="flex flex-col">

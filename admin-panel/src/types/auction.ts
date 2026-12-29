@@ -17,6 +17,8 @@ export interface EntryFeePayment {
   refund_reason: string | null
   created_at: string
   updated_at?: string
+  product_id?: string | null
+  product_title?: string | null
 }
 
 export interface EntryFeeQueueResponse {
@@ -139,7 +141,9 @@ export interface VendorBillingProfile {
 export interface AdminAuctionSummary {
   id: string
   product_id: string
+  product_title?: string | null
   seller_id: string
+  seller_name?: string | null
   status: string
   starting_price: number
   current_price?: number
@@ -150,7 +154,22 @@ export interface AdminAuctionSummary {
   buy_now_price: number | null
   winner_customer_id?: string | null
   winner_deadline_at?: string | null
+  shipped_at?: string | null
   tier?: number | null
+}
+
+export interface VendorBillingListEntry {
+  seller_id: string
+  name: string | null
+  email: string | null
+  billing_profile: VendorBillingProfile | null
+}
+
+export interface VendorBillingListResponse {
+  vendors: VendorBillingListEntry[]
+  count: number
+  limit: number
+  offset: number
 }
 
 export interface StoreAuctionsResponse {

@@ -18,8 +18,7 @@ export const DashboardOnboarding = ({
   // stripe_connect,
 }: DashboardProps) => {
   const { mutateAsync } = useUpdateOnboarding()
-  const { i18n } = useTranslation()
-  const isArabic = i18n.language?.toLowerCase().startsWith("ar")
+  const { t } = useTranslation()
 
   useEffect(() => {
     mutateAsync()
@@ -29,23 +28,18 @@ export const DashboardOnboarding = ({
     <Container className="divide-y p-0">
       <div className="flex items-center justify-between px-6 py-4">
         <div>
-          <Heading>
-            {isArabic
-              ? "مرحبًا بك في سوق BidRoom"
-              : "Welcome to BidRoom marketplace"}
-          </Heading>
+          <Heading>{t("vendorPages.dashboardOnboarding.title")}</Heading>
           <Text className="text-ui-fg-subtle" size="small">
-            Please complete these steps so you can start selling on the
-            marketplace
+            {t("vendorPages.dashboardOnboarding.subtitle")}
           </Text>
         </div>
       </div>
       <div className="px-6 py-4">
         <OnboardingRow
-          label="Complete the store information"
+          label={t("vendorPages.dashboardOnboarding.storeInfo")}
           state={store_information}
           link="/settings/store"
-          buttonLabel="Manage"
+          buttonLabel={t("vendorPages.dashboardOnboarding.manage")}
         />
         {/* <OnboardingRow
           label='Setup Stripe Connect account'
@@ -54,16 +48,16 @@ export const DashboardOnboarding = ({
           buttonLabel='Setup'
         /> */}
         <OnboardingRow
-          label="Setup Locations & Shipping"
+          label={t("vendorPages.dashboardOnboarding.locations")}
           state={locations_shipping}
           link="/settings/locations"
-          buttonLabel="Setup"
+          buttonLabel={t("vendorPages.dashboardOnboarding.setup")}
         />
         <OnboardingRow
-          label="Add products and start selling"
+          label={t("vendorPages.dashboardOnboarding.addProducts")}
           state={products}
           link="/products/create"
-          buttonLabel="Add"
+          buttonLabel={t("vendorPages.dashboardOnboarding.add")}
         />
       </div>
     </Container>

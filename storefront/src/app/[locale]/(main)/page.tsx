@@ -7,9 +7,9 @@ import {
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import Script from "next/script"
-import { listRegions } from "@/lib/data/regions"
-import { toHreflang } from "@/lib/helpers/hreflang"
+import { buildAlternates, toHreflang } from "@/lib/helpers/hreflang"
 import { HomeLiveAuctions } from "@/components/auctions/HomeLiveAuctions"
+import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export async function generateMetadata({
   params,
@@ -23,36 +23,14 @@ export async function generateMetadata({
   const protocol = headersList.get("x-forwarded-proto") || "https"
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
 
-  // Build alternates based on available regions (locales)
-  let languages: Record<string, string> = {}
-  try {
-    const regions = await listRegions()
-    const locales = Array.from(
-      new Set(
-        (regions || [])
-          .map((r) => r.countries?.map((c) => c.iso_2) || [])
-          .flat()
-          .filter(Boolean)
-      )
-    ) as string[]
-
-    languages = locales.reduce<Record<string, string>>((acc, code) => {
-      const hrefLang = toHreflang(code)
-      acc[hrefLang] = `${baseUrl}/${code}`
-      return acc
-    }, {})
-  } catch {
-    // Fallback: only current locale
-    languages = { [toHreflang(locale)]: `${baseUrl}/${locale}` }
-  }
-
-  const title = "New & Used Phone Auctions in Egypt"
-  const description =
-    "New and used phone auctions in Egypt. Buy and sell verified smartphones from trusted sellers on BidRoom."
+  const strings = getStorefrontStrings(locale)
+  const title = strings.meta.homeTitle
+  const description = strings.meta.homeDescription
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "BidRoom"
   const fullTitle = `${title} | ${siteName}`
   const ogImage = "/images/hero/phones-hero.jpg"
-  const canonical = `${baseUrl}/${locale}`
+  const alternates = buildAlternates(baseUrl, "/", locale)
+  const canonical = alternates.canonical
 
   return {
     title,
@@ -68,13 +46,7 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
-    alternates: {
-      canonical,
-      languages: {
-        ...languages,
-        "x-default": `${baseUrl}/${locale}`,
-      },
-    },
+    alternates,
     openGraph: {
       title: fullTitle,
       description,
@@ -148,6 +120,7 @@ export default async function Home({
       />
 
       <Hero
+        locale={locale}
         image="/images/hero/phones-hero.jpg"
         heading={
           isArabic
@@ -183,6 +156,7 @@ export default async function Home({
       <div className="px-4 lg:px-8 w-full">
         <HomeCategories
           heading={isArabic ? "تسوق حسب الفئة" : "SHOP BY CATEGORY"}
+          locale={locale}
         />
       </div>
     </main>

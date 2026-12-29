@@ -30,7 +30,7 @@ export const RouteMap: RouteObject[] = [
           {
             path: "stripe-connect",
             handle: {
-              breadcrumb: () => "Stripe Connects",
+              breadcrumb: () => t("vendorPages.stripeConnect"),
             },
             errorElement: <ErrorBoundary />,
             lazy: () => import("../../routes/stripe-connect"),
@@ -44,7 +44,7 @@ export const RouteMap: RouteObject[] = [
             path: "/requests",
             errorElement: <ErrorBoundary />,
             handle: {
-              breadcrumb: () => "Requests",
+              breadcrumb: () => t("vendorPages.requests"),
             },
             children: [
               {
@@ -62,7 +62,7 @@ export const RouteMap: RouteObject[] = [
               {
                 path: "categories",
                 handle: {
-                  breadcrumb: () => "Categories requests",
+                  breadcrumb: () => t("vendorPages.categoriesRequestsTitle"),
                 },
                 lazy: async () => {
                   const { RequestsCategoriesList } = await import(
@@ -88,7 +88,7 @@ export const RouteMap: RouteObject[] = [
               {
                 path: "collections",
                 handle: {
-                  breadcrumb: () => "Collection requests",
+                  breadcrumb: () => t("vendorPages.collectionsRequestsTitle"),
                 },
                 lazy: async () => {
                   const { RequestsCollectionsList } = await import(
@@ -115,7 +115,7 @@ export const RouteMap: RouteObject[] = [
               {
                 path: "reviews",
                 handle: {
-                  breadcrumb: () => "Reviews requests",
+                  breadcrumb: () => t("vendorPages.reviewsRequestsTitle"),
                 },
                 lazy: async () => {
                   const { RequestReviewsList } = await import(
@@ -136,7 +136,7 @@ export const RouteMap: RouteObject[] = [
               {
                 path: "orders",
                 handle: {
-                  breadcrumb: () => "Orders requests",
+                  breadcrumb: () => t("vendorPages.orderReturnRequestsTitle"),
                 },
                 lazy: async () => {
                   const { RequestOrdersList } = await import(
@@ -181,7 +181,7 @@ export const RouteMap: RouteObject[] = [
             path: "/messages",
             errorElement: <ErrorBoundary />,
             handle: {
-              breadcrumb: () => "Messages",
+              breadcrumb: () => t("vendorPages.messagesTitle"),
             },
             lazy: () => import("../../routes/messages"),
           },
@@ -189,7 +189,7 @@ export const RouteMap: RouteObject[] = [
             path: "/reviews",
             errorElement: <ErrorBoundary />,
             handle: {
-              breadcrumb: () => "Reviews",
+              breadcrumb: () => t("vendorPages.reviewsTitle"),
             },
             children: [
               {

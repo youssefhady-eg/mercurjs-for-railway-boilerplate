@@ -1,6 +1,7 @@
 "use client"
 
 import { convertToLocale } from "@/lib/helpers/money"
+import { getIntlLocale, getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export const CartSummary = ({
   item_total,
@@ -9,6 +10,7 @@ export const CartSummary = ({
   currency_code,
   tax,
   discount_total,
+  locale,
 }: {
   item_total: number
   shipping_total: number
@@ -16,54 +18,35 @@ export const CartSummary = ({
   currency_code: string
   tax: number
   discount_total: number
+  locale?: string
 }) => {
+  const strings = getStorefrontStrings(locale).cart
+  const intlLocale = getIntlLocale(locale)
+  const format = (amount: number) =>
+    convertToLocale({ amount, currency_code, locale: intlLocale })
+
   return (
     <div>
       <div className="space-y-4 label-md text-secondary mb-4">
         <div className="flex justify-between">
-          <span>Items:</span>
-          <span className="text-primary">
-            {convertToLocale({
-              amount: item_total,
-              currency_code,
-            })}
-          </span>
+          <span>{strings.items}:</span>
+          <span className="text-primary">{format(item_total)}</span>
         </div>
         <div className="flex justify-between">
-          <span>Delivery:</span>
-          <span className="text-primary">
-            {convertToLocale({
-              amount: shipping_total,
-              currency_code,
-            })}
-          </span>
+          <span>{strings.delivery}:</span>
+          <span className="text-primary">{format(shipping_total)}</span>
         </div>
         <div className="flex justify-between">
-          <span>Tax:</span>
-          <span className="text-primary">
-            {convertToLocale({
-              amount: tax,
-              currency_code,
-            })}
-          </span>
+          <span>{strings.tax}:</span>
+          <span className="text-primary">{format(tax)}</span>
         </div>
         <div className="flex justify-between">
-          <span>Discount:</span>
-          <span className="text-primary">
-            {convertToLocale({
-              amount: discount_total,
-              currency_code,
-            })}
-          </span>
+          <span>{strings.discount}:</span>
+          <span className="text-primary">{format(discount_total)}</span>
         </div>
         <div className="flex justify-between border-t pt-4 items-center">
-          <span>Total:</span>
-          <span className="label-xl text-primary">
-            {convertToLocale({
-              amount: total,
-              currency_code,
-            })}
-          </span>
+          <span>{strings.total}:</span>
+          <span className="label-xl text-primary">{format(total)}</span>
         </div>
       </div>
     </div>

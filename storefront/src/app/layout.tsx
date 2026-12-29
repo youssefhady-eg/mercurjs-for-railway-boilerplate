@@ -1,15 +1,23 @@
 import type { Metadata } from "next"
-import { Funnel_Display } from "next/font/google"
+import { Funnel_Display, IBM_Plex_Sans_Arabic } from "next/font/google"
+import { headers } from "next/headers"
 import "./globals.css"
 import { Toaster } from "@medusajs/ui"
 import Head from "next/head"
 import { retrieveCart } from "@/lib/data/cart"
 import { Providers } from "./providers"
+import { LocaleDirectionSync } from "@/components/molecules/LocaleDirectionSync/LocaleDirectionSync"
 
 const funnelDisplay = Funnel_Display({
   variable: "--font-funnel-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+})
+
+const arabicFont = IBM_Plex_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
@@ -37,19 +45,21 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode
-  params: Promise<{ locale: string }>
 }>) {
-  const { locale } = await params
   const cart = await retrieveCart()
+  const headersList = await headers()
+  const pathname = headersList.get("x-pathname") || ""
+  const locale = pathname.split("/")[1]?.toLowerCase() || ""
+  const isArabic = locale === "ar"
 
   const ALGOLIA_APP = process.env.NEXT_PUBLIC_ALGOLIA_ID
-  const htmlLang = locale || "en"
+  const htmlLang = isArabic ? "ar" : "en"
+  const htmlDir = isArabic ? "rtl" : "ltr"
 
   return (
-    <html lang={htmlLang} className="">
+    <html lang={htmlLang} dir={htmlDir} className="">
       <Head>
         <link
           rel="preconnect"
@@ -118,8 +128,9 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://api.mercurjs.com" />
       </Head>
       <body
-        className={`${funnelDisplay.className} antialiased bg-primary text-secondary relative`}
+        className={`${funnelDisplay.className} ${funnelDisplay.variable} ${arabicFont.variable} antialiased bg-primary text-secondary relative`}
       >
+        <LocaleDirectionSync />
         <Providers cart={cart}>{children}</Providers>
         <Toaster position="top-right" />
       </body>

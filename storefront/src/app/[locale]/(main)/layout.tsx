@@ -26,7 +26,7 @@ export default async function RootLayout({
       <>
         <Header locale={locale} />
         {children}
-        <Footer />
+        <Footer locale={locale} />
       </>
     )
 
@@ -35,7 +35,7 @@ export default async function RootLayout({
       <Session appId={APP_ID} userId={user.id}>
         <Header locale={locale} />
         {children}
-        <Footer />
+        <Footer locale={locale} />
       </Session>
     </>
   )

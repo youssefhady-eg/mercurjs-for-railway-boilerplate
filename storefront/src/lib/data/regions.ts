@@ -41,8 +41,9 @@ const regionMap = new Map<string, HttpTypes.StoreRegion>()
 
 export const getRegion = async (countryCode: string) => {
   try {
-    if (regionMap.has(countryCode)) {
-      return regionMap.get(countryCode)
+    const regionCode = countryCode?.toLowerCase() === "ar" ? "eg" : countryCode
+    if (regionMap.has(regionCode)) {
+      return regionMap.get(regionCode)
     }
 
     const regions = await listRegions()
@@ -57,8 +58,8 @@ export const getRegion = async (countryCode: string) => {
       })
     })
 
-    const region = countryCode
-      ? regionMap.get(countryCode)
+    const region = regionCode
+      ? regionMap.get(regionCode)
       : regionMap.get("us")
 
     return region

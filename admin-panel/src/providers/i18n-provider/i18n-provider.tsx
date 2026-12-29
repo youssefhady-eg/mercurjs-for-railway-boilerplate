@@ -19,7 +19,9 @@ export const I18nProvider = ({ children }: I18nProviderProps) => {
 
   useEffect(() => {
     document.documentElement.setAttribute("dir", direction)
-  }, [direction])
+    document.documentElement.setAttribute("lang", locale)
+    document.title = locale === "ar" ? "لوحة تحكم Griffin" : "Griffin Admin"
+  }, [direction, locale])
 
   return <Provider locale={formatLocaleCode(locale)}>{children}</Provider>
 }

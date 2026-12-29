@@ -6,10 +6,11 @@ import { usePrevious } from "@/hooks/usePrevious"
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
 import { CartIcon } from "@/icons"
 import { convertToLocale } from "@/lib/helpers/money"
+import { getIntlLocale, getStorefrontStrings } from "@/lib/storefront-i18n"
 import { filterValidCartItems } from "@/lib/helpers/filter-valid-cart-items"
 import { HttpTypes } from "@medusajs/types"
 import { useEffect, useState } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useParams } from "next/navigation"
 import { useCartContext } from "@/components/providers"
 
 const getItemCount = (cart: HttpTypes.StoreCart | null) => {
@@ -23,29 +24,29 @@ export const CartDropdown = () => {
   const previousItemCount = usePrevious(getItemCount(cart))
   const cartItemsCount = (cart && getItemCount(cart)) || 0
   const pathname = usePathname()
+  const params = useParams()
+  const locale =
+    typeof params?.locale === "string" ? params.locale : pathname.split("/")[1]
+  const strings = getStorefrontStrings(locale)
+  const intlLocale = getIntlLocale(locale)
+  const itemCountLabel = new Intl.NumberFormat(intlLocale).format(
+    cartItemsCount
+  )
 
   // Filter out items with invalid data (missing prices/variants)
   const validItems = filterValidCartItems(cart?.items)
 
-  const total = convertToLocale({
-    amount: cart?.total || 0,
-    currency_code: cart?.currency_code || "eur",
-  })
+  const formatAmount = (amount: number) =>
+    convertToLocale({
+      amount,
+      currency_code: cart?.currency_code || "egp",
+      locale: intlLocale,
+    })
 
-  const delivery = convertToLocale({
-    amount: cart?.shipping_subtotal || 0,
-    currency_code: cart?.currency_code || "eur",
-  })
-
-  const tax = convertToLocale({
-    amount: cart?.tax_total || 0,
-    currency_code: cart?.currency_code || "eur",
-  })
-
-  const items = convertToLocale({
-    amount: cart?.item_subtotal || 0,
-    currency_code: cart?.currency_code || "eur",
-  })
+  const total = formatAmount(cart?.total || 0)
+  const delivery = formatAmount(cart?.shipping_subtotal || 0)
+  const tax = formatAmount(cart?.tax_total || 0)
+  const items = formatAmount(cart?.item_subtotal || 0)
 
   useEffect(() => {
     if (open) {
@@ -76,18 +77,20 @@ export const CartDropdown = () => {
       <LocalizedClientLink
         href="/cart"
         className="relative"
-        aria-label="Go to cart"
+        aria-label={strings.navigation.goToCart}
       >
         <CartIcon size={20} />
         {Boolean(cartItemsCount) && (
-          <Badge className="absolute -top-2 -right-2 w-4 h-4 p-0">
-            {cartItemsCount}
+          <Badge className="absolute -top-2 -end-2 w-4 h-4 p-0">
+            {itemCountLabel}
           </Badge>
         )}
       </LocalizedClientLink>
       <Dropdown show={open}>
         <div className="lg:w-[460px] shadow-lg">
-          <h3 className="uppercase heading-md border-b p-4">Shopping cart</h3>
+          <h3 className="uppercase heading-md border-b p-4">
+            {strings.cart.title}
+          </h3>
           <div className="p-4">
             {Boolean(cartItemsCount) ? (
               <div>
@@ -96,38 +99,47 @@ export const CartDropdown = () => {
                     <CartDropdownItem
                       key={`${item.product_id}-${item.variant_id}`}
                       item={item}
-                      currency_code={cart?.currency_code || "eur"}
+                      currency_code={cart?.currency_code || "egp"}
+                      locale={locale}
                     />
                   ))}
                 </div>
                 <div className="pt-4">
                   <div className="text-secondary flex justify-between items-center">
-                    Items <p className="label-md text-primary">{items}</p>
+                    <span>{strings.cart.items}</span>
+                    <p className="label-md text-primary">{items}</p>
                   </div>
                   <div className="text-secondary flex justify-between items-center">
-                    Delivery <p className="label-md text-primary">{delivery}</p>
+                    <span>{strings.cart.delivery}</span>
+                    <p className="label-md text-primary">{delivery}</p>
                   </div>
                   <div className="text-secondary flex justify-between items-center">
-                    Tax <p className="label-md text-primary">{tax}</p>
+                    <span>{strings.cart.tax}</span>
+                    <p className="label-md text-primary">{tax}</p>
                   </div>
                   <div className="text-secondary flex justify-between items-center">
-                    Total <p className="label-xl text-primary">{total}</p>
+                    <span>{strings.cart.total}</span>
+                    <p className="label-xl text-primary">{total}</p>
                   </div>
                   <LocalizedClientLink href="/cart">
-                    <Button className="w-full mt-4 py-3">Go to cart</Button>
+                    <Button className="w-full mt-4 py-3">
+                      {strings.cart.goToCart}
+                    </Button>
                   </LocalizedClientLink>
                 </div>
               </div>
             ) : (
               <div className="px-8">
                 <h4 className="heading-md uppercase text-center">
-                  Your shopping cart is empty
+                  {strings.cart.emptyDropdownTitle}
                 </h4>
                 <p className="text-lg text-center py-4">
-                  Looking for phones?
+                  {strings.cart.lookingForPhones}
                 </p>
                 <LocalizedClientLink href="/categories">
-                  <Button className="w-full py-3">Explore Home Page</Button>
+                  <Button className="w-full py-3">
+                    {strings.cart.exploreHome}
+                  </Button>
                 </LocalizedClientLink>
               </div>
             )}

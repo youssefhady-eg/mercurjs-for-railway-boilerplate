@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Button, Input, Prompt, toast } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 
 import { useReviewRequest } from "@hooks/api/requests";
 
@@ -19,6 +20,7 @@ export function ResolveRequestPrompt({
   close,
   onSuccess,
 }: Props) {
+  const { t } = useTranslation();
   const [note, setNote] = useState("");
   const { mutateAsync: reviewRequest } = useReviewRequest({});
 
@@ -36,10 +38,16 @@ export function ResolveRequestPrompt({
           status,
         },
       });
-      toast.success(`Successfuly ${status}!`);
+      toast.success(
+        t("requests.list.reviewPrompt.success", {
+          status: t(`requests.list.reviewPrompt.${status}`),
+        })
+      );
       onSuccess?.();
     } catch (e: unknown) {
-      toast.error(`Error: ${(e as Error).message}`);
+      toast.error(
+        t("requests.list.reviewPrompt.error", { message: (e as Error).message })
+      );
     } finally {
       close();
     }
@@ -50,10 +58,12 @@ export function ResolveRequestPrompt({
       <Prompt.Content>
         <Prompt.Header>
           <Prompt.Title>
-            {accept ? "Accept request?" : "Reject request?"}
+            {accept
+              ? t("requests.list.reviewPrompt.acceptTitle")
+              : t("requests.list.reviewPrompt.rejectTitle")}
           </Prompt.Title>
           <Prompt.Description>
-            You can provide short note on your decision
+            {t("requests.list.reviewPrompt.description")}
           </Prompt.Description>
           <Input
             name="note"
@@ -64,9 +74,11 @@ export function ResolveRequestPrompt({
         </Prompt.Header>
         <Prompt.Footer>
           <Button variant="secondary" onClick={close}>
-            Cancel
+            {t("requests.list.reviewPrompt.cancel")}
           </Button>
-          <Button onClick={handleReview}>Submit</Button>
+          <Button onClick={handleReview}>
+            {t("requests.list.reviewPrompt.submit")}
+          </Button>
         </Prompt.Footer>
       </Prompt.Content>
     </Prompt>

@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/brand/bidroom-favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BidRoom Seller Panel</title>
+    <script>
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)lng=([^;]+)/);
+        var lng = m ? decodeURIComponent(m[1]) : localStorage.getItem("lng");
+        if (lng && lng.indexOf("ar") === 0) {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

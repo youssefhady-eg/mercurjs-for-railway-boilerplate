@@ -3,10 +3,9 @@ import { useMemo, useState } from "react"
 import { Alert, Button, Switch, Table, Text, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { useSellers } from "@hooks/api/sellers"
 import {
-  useAuctionSettings,
   useUpdateVendorBilling,
+  useVendorBillingList,
 } from "@hooks/api/auctions"
 import {
   AuctionErrorAlert,
@@ -25,26 +24,20 @@ export const VendorBilling = () => {
   const [actionError, setActionError] = useState<string | null>(null)
 
   const {
-    sellers,
-    count,
+    data,
     isLoading,
     isError,
     error,
     refetch,
     isFetching,
-  } = useSellers({ limit: 100 })
+  } = useVendorBillingList({ limit: 100 })
 
-  const settingsQuery = useAuctionSettings()
   const updateBilling = useUpdateVendorBilling()
 
-  const defaultBaseListingFree = Boolean(
-    settingsQuery.data?.settings?.["vendor.base_listing_free.default"]
-  )
+  const rows = useMemo(() => data?.vendors ?? [], [data?.vendors])
 
-  const rows = useMemo(() => sellers ?? [], [sellers])
-
-  const effectiveValue = (sellerId: string) =>
-    overrides[sellerId] ?? defaultBaseListingFree
+  const effectiveValue = (sellerId: string, profileValue: boolean) =>
+    overrides[sellerId] ?? profileValue
 
   const toggle = async (sellerId: string, nextValue: boolean) => {
     setActionError(null)
@@ -64,6 +57,7 @@ export const VendorBilling = () => {
           new Date().toISOString(),
       }))
       toast.success(t("auctions.vendorBilling.updateSuccess"))
+      void refetch()
     } catch (toggleError) {
       setActionError(getAuctionErrorMessage(t, toggleError))
     } finally {
@@ -88,12 +82,6 @@ export const VendorBilling = () => {
         </Button>
       }
     >
-      <div className="px-6 py-4">
-        <Alert variant="info">
-          <Text size="small">{t("auctions.vendorBilling.noReadEndpoint")}</Text>
-        </Alert>
-      </div>
-
       {actionError ? (
         <div className="px-6 py-2">
           <Alert variant="error">
@@ -132,23 +120,31 @@ export const VendorBilling = () => {
                   message={t("auctions.vendorBilling.empty")}
                 />
               ) : (
-                rows.map((seller) => {
-                  const checked = effectiveValue(seller.id)
-                  const isPending = pendingSeller === seller.id
+                rows.map((vendor) => {
+                  const sellerId = vendor.seller_id
+                  const profileValue = Boolean(
+                    vendor.billing_profile?.base_listing_free
+                  )
+                  const checked = effectiveValue(sellerId, profileValue)
+                  const isPending = pendingSeller === sellerId
+                  const lastUpdated =
+                    updatedAt[sellerId] ||
+                    vendor.billing_profile?.updated_at ||
+                    vendor.billing_profile?.created_at
                   return (
-                    <Table.Row key={seller.id}>
+                    <Table.Row key={sellerId}>
                       <Table.Cell>
                         <div className="flex flex-col">
                           <Text size="small" weight="plus">
-                            {seller.name || seller.id}
+                            {vendor.name || sellerId}
                           </Text>
                           <Text size="xsmall" className="text-ui-fg-muted">
-                            {seller.id}
+                            {sellerId}
                           </Text>
                         </div>
                       </Table.Cell>
                       <Table.Cell>
-                        <Text size="small">{seller.email || "—"}</Text>
+                        <Text size="small">{vendor.email || "—"}</Text>
                       </Table.Cell>
                       <Table.Cell>
                         <div className="flex items-center gap-2">
@@ -157,11 +153,11 @@ export const VendorBilling = () => {
                             checked={checked}
                             disabled={isPending || updateBilling.isPending}
                             onCheckedChange={(next) => {
-                              void toggle(seller.id, next)
+                              void toggle(sellerId, next)
                             }}
                             aria-label={t(
                               "auctions.vendorBilling.toggleAria",
-                              { vendor: seller.name || seller.id }
+                              { vendor: vendor.name || sellerId }
                             )}
                           />
                           <Text size="small" className="text-ui-fg-subtle">
@@ -173,9 +169,7 @@ export const VendorBilling = () => {
                       </Table.Cell>
                       <Table.Cell>
                         <Text size="small" className="text-ui-fg-subtle">
-                          {updatedAt[seller.id]
-                            ? formatDateTime(updatedAt[seller.id])
-                            : "—"}
+                          {lastUpdated ? formatDateTime(lastUpdated) : "—"}
                         </Text>
                       </Table.Cell>
                     </Table.Row>
@@ -184,12 +178,12 @@ export const VendorBilling = () => {
               )}
             </Table.Body>
           </Table>
-          {typeof count === "number" && count > rows.length ? (
+          {typeof data?.count === "number" && data.count > rows.length ? (
             <div className="px-6 py-3">
               <Text size="xsmall" className="text-ui-fg-subtle">
                 {t("auctions.vendorBilling.showingPartial", {
                   shown: rows.length,
-                  total: count,
+                  total: data.count,
                 })}
               </Text>
             </div>

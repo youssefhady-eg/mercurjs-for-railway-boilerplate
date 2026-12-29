@@ -129,7 +129,7 @@ export const Disputes = () => {
             <option value="">{t("auctions.common.all")}</option>
             {DISPUTE_STATUS_FILTERS.map((value) => (
               <option key={value} value={value}>
-                {value}
+                {t(`auctions.statuses.${value}`)}
               </option>
             ))}
           </NativeSelect>

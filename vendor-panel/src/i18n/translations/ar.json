@@ -419,7 +419,8 @@
     },
     "domain": "المنتجات",
     "list": {
-      "noRecordsMessage": "أنشئ منتجك الأول لبدء البيع."
+      "noRecordsMessage": "أنشئ منتجك الأول لبدء البيع.",
+      "noRecordsTitle": "لا توجد منتجات بعد"
     },
     "edit": {
       "header": "تحرير المنتج",
@@ -517,7 +518,12 @@
         "description": "هذا المنتج لديه {{count}} بديلات معروفة.",
         "heading": "بدائل معروفة"
       },
-      "header": "البدائل"
+      "header": "البدائل",
+      "editStocksAndPrices": {
+        "header": "تعديل مستويات المخزون والأسعار",
+        "description": "تعديل مستويات المخزون والأسعار لمتغيرات المنتج.",
+        "successToast": "تم تحديث مستويات المخزون والأسعار بنجاح."
+      }
     },
     "attributes": "السمات",
     "editAttributes": "تحرير السمات",
@@ -709,6 +715,12 @@
           "header": "فشل في حذف المنتج"
         }
       }
+    },
+    "bulkDelete": {
+      "title": "حذف المنتجات",
+      "description": "أنت على وشك حذف {{count}} منتجات من الكتالوج. لا يمكن التراجع عن هذا الإجراء.",
+      "success": "تم حذف {{count}} منتج بنجاح.",
+      "error": "فشل حذف المنتجات"
     }
   },
   "collections": {
@@ -1294,27 +1306,29 @@
         "noItems": "لا توجد عناصر لتنفيذها."
       },
       "status": {
-        "notFulfilled": "Not fulfilled",
-        "partiallyFulfilled": "Partially fulfilled",
-        "fulfilled": "Fulfilled",
-        "partiallyShipped": "Partially shipped",
-        "shipped": "Shipped",
-        "delivered": "Delivered",
-        "partiallyDelivered": "Partially delivered",
-        "partiallyReturned": "Partially returned",
-        "returned": "Returned",
-        "canceled": "Canceled",
-        "requiresAction": "Requires action"
+        "notFulfilled": "لم يتم التنفيذ",
+        "partiallyFulfilled": "تم التنفيذ جزئيًا",
+        "fulfilled": "تم التنفيذ",
+        "partiallyShipped": "تم الشحن جزئيًا",
+        "shipped": "تم الشحن",
+        "delivered": "تم التوصيل",
+        "partiallyDelivered": "تم التوصيل جزئيًا",
+        "partiallyReturned": "تم الإرجاع جزئيًا",
+        "returned": "تم الإرجاع",
+        "canceled": "ملغي",
+        "requiresAction": "يتطلب إجراءً"
       },
       "toast": {
-        "created": "Fulfillment created successfully",
-        "canceled": "Fulfillment successfully canceled",
-        "fulfillmentShipped": "Cannot cancel an already shipped fulfillment",
-        "fulfillmentDelivered": "Fulfillment marked as delivered successfully"
+        "created": "تم إنشاء التنفيذ بنجاح",
+        "canceled": "تم إلغاء التنفيذ بنجاح",
+        "fulfillmentShipped": "لا يمكن إلغاء تنفيذ تم شحنه بالفعل",
+        "fulfillmentDelivered": "تم وضع علامة تم التوصيل على التنفيذ بنجاح",
+        "fulfillmentPickedUp": "تم وضع علامة تم الاستلام على التنفيذ بنجاح"
       },
-      "trackingLabel": "Tracking",
-      "shippingFromLabel": "Shipping from",
-      "itemsLabel": "Items"
+      "trackingLabel": "التتبع",
+      "shippingFromLabel": "الشحن من",
+      "itemsLabel": "العناصر",
+      "markAsPickedUp": "وضع علامة تم الاستلام"
     },
     "refund": {
       "title": "إنشاء استرداد",
@@ -1517,7 +1531,8 @@
       "connectedTo": "متصل بـ {{count}} من {{total}} قنوات البيع",
       "noChannels": "الموقع غير متصل بأي قنوات بيع.",
       "action": "توصيل قنوات البيع",
-      "successToast": "تم تحديث قنوات البيع بنجاح."
+      "successToast": "تم تحديث قنوات البيع بنجاح.",
+      "hint": "إدارة قنوات البيع المرتبطة بهذا الموقع."
     },
     "shippingOptions": {
       "conditionalPrices": {
@@ -1572,7 +1587,13 @@
           "details": "التفاصيل",
           "prices": "الأسعار"
         },
-        "action": "إنشاء الخيار"
+        "action": "إنشاء الخيار",
+        "pickup": {
+          "header": "إنشاء خيار استلام لـ {{zone}}",
+          "hint": "أنشئ خيار استلام جديدًا لتحديد كيفية استلام المنتجات من هذا الموقع.",
+          "label": "خيارات الاستلام",
+          "successToast": "تم إنشاء خيار الاستلام {{name}} بنجاح."
+        }
       },
       "delete": {
         "confirmation": "أنت على وشك حذف خيار الشحن {{name}}. لا يمكن التراجع عن هذا الإجراء.",
@@ -1592,7 +1613,9 @@
           "shipping_one": "{{count}} خيار شحن",
           "shipping_other": "{{count}} خيارات شحن",
           "returns_one": "{{count}} خيار إرجاع",
-          "returns_other": "{{count}} خيارات إرجاع"
+          "returns_other": "{{count}} خيارات إرجاع",
+          "pickup_one": "{{count}} خيار استلام",
+          "pickup_other": "{{count}} خيارات استلام"
         },
         "priceType": {
           "label": "نوع السعر",
@@ -1640,6 +1663,11 @@
       "fields": {
         "noRecords": "لا توجد مناطق خدمة لإضافة خيارات الشحن إليها.",
         "tip": "منطقة الخدمة هي مجموعة من المناطق الجغرافية. تُستخدم لتقييد خيارات الشحن المتاحة لمجموعة محددة من المواقع."
+      }
+    },
+    "pickupOptions": {
+      "edit": {
+        "header": "تعديل خيار الاستلام"
       }
     }
   },
@@ -2339,7 +2367,9 @@
       "currenciesUpdated": "تم تحديث العملات بنجاح",
       "currenciesRemoved": "تمت إزالة العملات من المتجر بنجاح",
       "updatedTaxInclusivitySuccessfully": "تم تحديث التسعير الشامل للضرائب بنجاح"
-    }
+    },
+    "defaultSalesChannel": "قناة البيع الافتراضية",
+    "defaultLocation": "الموقع الافتراضي"
   },
   "regions": {
     "domain": "المناطق",
@@ -2493,6 +2523,16 @@
           "noRecordsMessage": "أنشئ منتجًا أولاً."
         }
       }
+    },
+    "list": {
+      "empty": {
+        "heading": "لم يتم العثور على قنوات بيع",
+        "description": "بمجرد إنشاء قناة بيع، ستظهر هنا."
+      },
+      "filtered": {
+        "heading": "لا توجد نتائج",
+        "description": "لا توجد قنوات بيع مطابقة لمعايير التصفية الحالية."
+      }
     }
   },
   "apiKeyManagement": {
@@ -2613,17 +2653,33 @@
   },
   "login": {
     "forgotPassword": "نسيت كلمة المرور؟ <0>إعادة تعيين</0>",
-    "title": "مرحبًا بك في BidRoom Seller Panel",
+    "title": "مرحبًا بك في لوحة بائعي BidRoom",
     "hint": "سجل الدخول للوصول إلى منطقة الحساب",
-    "notSellerYet": "لست بائعًا بعد؟ <0>أنشئ حسابًا</0>"
+    "notSellerYet": "لست بائعًا بعد؟ <0>أنشئ حسابًا</0>",
+    "invalidCredentials": "بريد إلكتروني أو كلمة مرور غير صحيحة",
+    "serverError": "تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "unauthorizedTitle": "وصول غير مصرح به",
+    "unauthorizedDescription": "انتهت جلستك أو حساب البائع الخاص بك غير مصرح له بعد. سجّل الدخول بحساب بائع معتمد، أو انتظر موافقة المسؤول إذا كنت قد سجلت مؤخرًا."
   },
   "register": {
-    "title": "انضم إلى BidRoom Seller Panel",
+    "title": "انضم إلى لوحة بائعي BidRoom",
     "hint": "سجّل للبدء في البيع",
-    "alreadySeller": "هل لديك حساب بالفعل؟ <0>تسجيل الدخول</0>"
+    "alreadySeller": "هل لديك حساب بالفعل؟ <0>تسجيل الدخول</0>",
+    "companyName": "اسم الشركة",
+    "companyPlaceholder": "اسم الشركة أو المتجر",
+    "createAccount": "إنشاء حساب",
+    "thankYouTitle": "شكرًا لتسجيلك!",
+    "thankYouBody": "قد تحتاج إلى انتظار موافقة المسؤول قبل تسجيل الدخول. سيُرسل إليك بريد تأكيد قريبًا.",
+    "backToLogin": "العودة إلى صفحة تسجيل الدخول",
+    "nameInvalid": "يجب أن يكون الاسم حرفين على الأقل",
+    "emailInvalid": "بريد إلكتروني غير صالح",
+    "passwordMin": "يجب أن تكون كلمة المرور حرفين على الأقل",
+    "confirmPasswordMin": "يجب أن يكون تأكيد كلمة المرور حرفين على الأقل",
+    "passwordMismatch": "كلمة المرور وتأكيدها غير متطابقين",
+    "emailTaken": "هذا البريد الإلكتروني مسجل بالفعل"
   },
   "invite": {
-    "title": "مرحبًا بك في BidRoom Seller Panel",
+    "title": "مرحبًا بك في لوحة بائعي BidRoom",
     "hint": "أنشئ حسابك أدناه",
     "backToLogin": "العودة إلى تسجيل الدخول",
     "createAccount": "إنشاء حساب",
@@ -2631,8 +2687,8 @@
     "emailTooltip": "لا يمكن تغيير بريدك الإلكتروني. إذا كنت ترغب في استخدام بريد إلكتروني آخر، يجب إرسال دعوة جديدة.",
     "invalidInvite": "الدعوة غير صالحة أو انتهت صلاحيتها.",
     "successTitle": "تم تسجيل حسابك بنجاح",
-    "successHint": "ابدأ باستخدام BidRoom Seller Panel الآن.",
-    "successAction": "ابدأ BidRoom Seller Panel",
+    "successHint": "ابدأ باستخدام لوحة بائعي BidRoom الآن.",
+    "successAction": "ابدأ لوحة بائعي BidRoom",
     "invalidTokenTitle": "رمز الدعوة غير صالح",
     "invalidTokenHint": "حاول طلب رابط دعوة جديد.",
     "passwordMismatch": "كلمات المرور غير متطابقة",
@@ -2661,7 +2717,9 @@
     "successfulReset": "يرجى تسجيل الدخول في صفحة تسجيل الدخول.",
     "passwordMismatch": "كلمات المرور غير متطابقة",
     "invalidLinkTitle": "رابط إعادة التعيين غير صالح",
-    "invalidLinkHint": "حاول إعادة تعيين كلمة المرور مرة أخرى."
+    "invalidLinkHint": "حاول إعادة تعيين كلمة المرور مرة أخرى.",
+    "emailInvalid": "بريد إلكتروني غير صالح",
+    "passwordRequired": "كلمة المرور مطلوبة"
   },
   "workflowExecutions": {
     "domain": "تنفيذات سير العمل",
@@ -2940,7 +2998,9 @@
     "startDate": "تاريخ البدء",
     "endDate": "تاريخ الانتهاء",
     "draft": "مسودة",
-    "values": "القيم"
+    "values": "القيم",
+    "currentPriceTemplate": "السعر الحالي {{regionOrCurrency}}",
+    "stockTemplate": "موقع المخزون {{stockLocation}}"
   },
   "dateTime": {
     "years_one": "سنة",
@@ -3126,7 +3186,8 @@
         "bidder": "المزايد",
         "amount": "المبلغ",
         "time": "الوقت"
-      }
+      },
+      "bidderNumber": "المزايد #{{number}}"
     },
     "tiers": {
       "title": "عمليات شراء الباقات",
@@ -3221,6 +3282,46 @@
       "product_auction_mismatch": "المنتج المختار لا يطابق هذا المزاد.",
       "product_or_auction_required": "اختر مزادًا أو منتجًا.",
       "invalid_status": "حالة غير صالحة."
+    }
+  },
+  "auth": {
+    "language": "اللغة",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "poweredBy": "مدعوم من Griffin"
+  },
+  "vendorPages": {
+    "dashboard": "لوحة التحكم",
+    "reviews": "التقييمات",
+    "messages": "الرسائل",
+    "requests": "الطلبات",
+    "collectionsRequests": "المجموعات",
+    "categoriesRequests": "الفئات",
+    "reviewsRequests": "التقييمات",
+    "ordersReturns": "مرتجعات الطلبات",
+    "stripeConnect": "Stripe Connect",
+    "requestsTitle": "الطلبات",
+    "requestsSubtitle": "تحقق من حالة طلباتك وأضف طلبات جديدة",
+    "collectionsRequestsTitle": "طلبات المجموعات",
+    "categoriesRequestsTitle": "طلبات الفئات",
+    "reviewsRequestsTitle": "طلبات التقييمات",
+    "orderReturnRequestsTitle": "طلبات إرجاع الطلبات",
+    "messagesTitle": "الرسائل",
+    "noTalkjsTitle": "لم يتم تعيين معرّف تطبيق TalkJS",
+    "noTalkjsBody": "اربط TalkJS لإدارة رسائلك",
+    "reviewsTitle": "التقييمات",
+    "reviewsSubtitle": "أدر تقييماتك",
+    "reviewsCount": "{{count}} تقييمات",
+    "noReviewsMessage": "ستظهر تقييماتك هنا.",
+    "dashboardOnboarding": {
+      "title": "مرحبًا بك في سوق BidRoom",
+      "subtitle": "يرجى إكمال هذه الخطوات حتى تتمكن من بدء البيع في السوق",
+      "storeInfo": "أكمل معلومات المتجر",
+      "manage": "إدارة",
+      "setup": "إعداد",
+      "locations": "إعداد المواقع والشحن",
+      "addProducts": "أضف المنتجات وابدأ البيع",
+      "add": "إضافة"
     }
   }
 }
