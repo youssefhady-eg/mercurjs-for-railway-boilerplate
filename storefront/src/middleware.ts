@@ -95,6 +95,19 @@ async function getCountryCode(
   }
 }
 
+// Public ISR routes are cached at the CDN edge; a Set-Cookie header on their
+// HTML forces Cloudflare to BYPASS the cache for every visitor.
+function isPublicIsrPath(pathname: string) {
+  if (pathname === "/") {
+    return true
+  }
+
+  const segments = pathname.split("/").filter(Boolean)
+  const route = segments[1]
+
+  return !route || route === "categories" || route === "products"
+}
+
 export async function middleware(request: NextRequest) {
   // Short-circuit static assets
   if (request.nextUrl.pathname.includes(".")) {
@@ -120,9 +133,12 @@ export async function middleware(request: NextRequest) {
 
   let response = NextResponse.next({ request: { headers: requestHeaders } })
 
-  // Ensure cache id cookie exists (set without redirect)
-  const cacheId = cacheIdCookie?.value || crypto.randomUUID()
-  if (!cacheIdCookie) {
+  // Only persist the cache id on dynamic routes. Public ISR responses must stay
+  // set-cookie free so the CDN can cache them.
+  const shouldSetCacheId = !isPublicIsrPath(request.nextUrl.pathname)
+  const cacheId =
+    cacheIdCookie?.value || (shouldSetCacheId ? crypto.randomUUID() : "public")
+  if (!cacheIdCookie && shouldSetCacheId) {
     response.cookies.set("_medusa_cache_id", cacheId, {
       maxAge: 60 * 60 * 24,
     })
