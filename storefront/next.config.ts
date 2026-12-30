@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: false,
   reactStrictMode: true,
+  poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async headers() {
     return [

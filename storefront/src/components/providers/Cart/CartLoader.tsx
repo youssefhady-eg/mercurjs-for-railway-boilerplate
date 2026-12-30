@@ -1,17 +1,19 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { retrieveCart } from "@/lib/data/cart"
 import { useCartContext } from "./context"
 
 export function CartLoader() {
-  const { setCart } = useCartContext()
+  const { cart, setCart } = useCartContext()
+  const cartRef = useRef(cart)
+  cartRef.current = cart
 
   useEffect(() => {
     let active = true
     retrieveCart()
-      .then((cart) => {
-        if (active) setCart(cart)
+      .then((loadedCart) => {
+        if (active && cartRef.current === null) setCart(loadedCart)
       })
       .catch(() => {})
 
