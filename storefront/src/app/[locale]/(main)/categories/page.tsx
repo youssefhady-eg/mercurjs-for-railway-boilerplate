@@ -1,12 +1,9 @@
-import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
 import { Suspense } from "react"
 
 import { Breadcrumbs } from "@/components/atoms"
 import { AlgoliaProductsListing, ProductListing } from "@/components/sections"
 import { isAlgoliaConfigured } from "@/lib/client"
 import { getRegion } from "@/lib/data/regions"
-import isBot from "@/lib/helpers/isBot"
-import { headers } from "next/headers"
 import type { Metadata } from "next"
 import Script from "next/script"
 import { listProducts } from "@/lib/data/products"
@@ -21,10 +18,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+  ).replace(/\/$/, "")
   const strings = getStorefrontStrings(locale)
 
   const title = strings.meta.categoriesTitle
@@ -49,18 +45,11 @@ export async function generateMetadata({
 
 async function AllCategories({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ query?: string }>
 }) {
   const { locale } = await params
-  const { query } = await searchParams
   const strings = getStorefrontStrings(locale)
-
-  const ua = (await headers()).get("user-agent") || ""
-  const bot = isBot(ua)
-
   const breadcrumbsItems = [
     {
       path: "/",
@@ -68,19 +57,19 @@ async function AllCategories({
     },
   ]
 
-  const currency_code = (await getRegion(locale))?.currency_code || "usd"
-
-  // Fetch a small cached list for ItemList JSON-LD
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+  ).replace(/\/$/, "")
   const {
     response: { products: jsonLdProducts },
   } = await listProducts({
     countryCode: locale,
     queryParams: { limit: 8, order: "created_at", fields: "id,title,handle" },
   })
+
+  const currency_code = isAlgoliaConfigured
+    ? (await getRegion(locale))?.currency_code || "usd"
+    : "usd"
 
   const itemList = jsonLdProducts.slice(0, 8).map((p, idx) => ({
     "@type": "ListItem",
@@ -128,14 +117,14 @@ async function AllCategories({
         {strings.listing.allProducts}
       </h1>
 
-      <Suspense fallback={<ProductListingSkeleton />}>
-        {bot || !isAlgoliaConfigured ? (
-          <ProductListing locale={locale} query={query} />
-        ) : (
+      <Suspense fallback={null}>
+        {isAlgoliaConfigured ? (
           <AlgoliaProductsListing
             locale={locale}
             currency_code={currency_code}
           />
+        ) : (
+          <ProductListing locale={locale} />
         )}
       </Suspense>
     </main>

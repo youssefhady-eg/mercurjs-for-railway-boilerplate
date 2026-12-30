@@ -63,6 +63,7 @@ export const ProductCard = ({
                 width={100}
                 height={100}
                 sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                loading="lazy"
                 className="object-cover aspect-square w-full object-center h-full lg:group-hover:-mt-14 transition-all duration-300 rounded-xs"
               />
             ) : (
@@ -74,6 +75,7 @@ export const ProductCard = ({
                 width={100}
                 height={100}
                 sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+                loading="lazy"
               />
             )}
           </div>

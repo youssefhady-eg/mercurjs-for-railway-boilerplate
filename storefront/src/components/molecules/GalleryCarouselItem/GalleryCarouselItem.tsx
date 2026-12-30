@@ -13,6 +13,7 @@ export const GalleryCarouselItem = ({
       alt={image.alt}
       width={700}
       height={700}
+      sizes="(min-width: 1024px) 640px, 100vw"
     />
   )
 }

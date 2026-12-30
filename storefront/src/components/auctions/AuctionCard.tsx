@@ -49,6 +49,7 @@ export const AuctionCard = ({
             width={400}
             height={400}
             sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
             className="object-cover object-center w-full h-full rounded-xs"
           />
         ) : (
@@ -57,6 +58,8 @@ export const AuctionCard = ({
             alt={`${title} placeholder`}
             width={400}
             height={400}
+            sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+            loading="lazy"
             className="object-cover object-center w-full h-full rounded-xs"
           />
         )}

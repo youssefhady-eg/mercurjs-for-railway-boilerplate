@@ -71,6 +71,7 @@ export const ProductCarouselIndicator = ({
                   alt="Product carousel Indicator"
                   width={64}
                   height={64}
+                  sizes="64px"
                   className={cn(
                     "rounded-sm border-2 transition-color duration-300 hidden lg:block w-16 h-16 object-cover",
                     selectedIndex === index

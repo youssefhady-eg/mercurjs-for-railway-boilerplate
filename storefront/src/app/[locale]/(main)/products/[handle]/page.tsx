@@ -5,6 +5,24 @@ import { HttpTypes } from "@medusajs/types"
 import type { Metadata } from "next"
 import { cache } from "react"
 
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  const { response } = await listProducts({
+    countryCode: "eg",
+    queryParams: { limit: 1000, fields: "handle,*seller" },
+    forceCache: true,
+  })
+  const handles = Array.from(
+    new Set(response.products.map((product) => product.handle).filter(Boolean))
+  )
+
+  return handles.flatMap((handle) => [
+    { locale: "eg", handle },
+    { locale: "ar", handle },
+  ])
+}
+
 // Shared by generateMetadata and the page so the product is fetched once.
 const getProduct = cache(async (handle: string, locale: string) =>
   listProducts({

@@ -45,6 +45,7 @@ async function auctionFetch<T>(
     method?: "GET" | "POST"
     body?: Record<string, any>
     query?: Record<string, QueryValue>
+    public?: boolean
   } = {}
 ): Promise<AuctionApiResult<T>> {
   const method = options.method || "GET"
@@ -52,7 +53,7 @@ async function auctionFetch<T>(
     "Content-Type": "application/json",
     "x-publishable-api-key":
       process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY as string,
-    ...(await getAuthHeaders()),
+    ...(options.public ? {} : await getAuthHeaders()),
   }
 
   try {
@@ -62,7 +63,9 @@ async function auctionFetch<T>(
         method,
         headers,
         body: options.body ? JSON.stringify(options.body) : undefined,
-        cache: "no-store",
+        ...(options.public
+          ? { cache: "force-cache" as const, next: { revalidate: 60 } }
+          : { cache: "no-store" as const }),
       }
     )
 
@@ -135,7 +138,8 @@ async function fetchProductsByIds(
       {
         method: "GET",
         headers,
-        cache: "no-store",
+        cache: "force-cache",
+        next: { revalidate: 60 },
       }
     )
     if (!response.ok) return {}
@@ -181,6 +185,7 @@ async function fetchProductsByIds(
 export async function listAuctionCards(input?: {
   limit?: number
   offset?: number
+  public?: boolean
 }): Promise<
   AuctionApiResult<{ cards: AuctionCardView[]; count: number }>
 > {
@@ -189,6 +194,7 @@ export async function listAuctionCards(input?: {
       limit: input?.limit ?? 100,
       offset: input?.offset ?? 0,
     },
+    public: input?.public,
   })
   if (!result.ok) return result
 

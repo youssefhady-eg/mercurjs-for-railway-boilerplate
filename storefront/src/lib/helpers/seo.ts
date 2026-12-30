@@ -1,17 +1,12 @@
 import { HttpTypes } from "@medusajs/types"
 import { Metadata } from "next"
-import { headers } from "next/headers"
 import { isArabicLocale } from "@/lib/storefront-i18n"
 
 const stripTrailingSlash = (url: string) => url.replace(/\/$/, "")
 
 const getSiteBaseUrl = async () => {
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-
   return stripTrailingSlash(
-    process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
   )
 }
 
@@ -89,28 +84,24 @@ export const generateProductMetadata = async (
 export const generateCategoryMetadata = async (
   category: HttpTypes.StoreProductCategory
 ) => {
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
+  const baseUrl = await getSiteBaseUrl()
+  const categoryUrl = `${baseUrl}/categories/${category.handle}`
+  const imageUrl = `${baseUrl}/images/categories/${category.handle}.png`
 
   return {
     robots: "index, follow",
-    metadataBase: new URL(
-      `${protocol}://${host}/categories/${category.handle}`
-    ),
+    metadataBase: new URL(categoryUrl),
     title: `${category.name} Category`,
     description: `${category.name} Category - ${process.env.NEXT_PUBLIC_SITE_NAME}`,
 
     openGraph: {
       title: category.name,
       description: `${category.name} Category - ${process.env.NEXT_PUBLIC_SITE_NAME}`,
-      url: `${protocol}://${host}/categories/${category.handle}`,
+      url: categoryUrl,
       siteName: process.env.NEXT_PUBLIC_SITE_NAME,
       images: [
         {
-          url:
-            `${protocol}://${host}/images/categories/${category.handle}.png` ||
-            `${protocol}://${host}/images/placeholder.svg`,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: category.name,
@@ -122,10 +113,7 @@ export const generateCategoryMetadata = async (
       card: "summary_large_image",
       title: category.name,
       description: `${category.name} Category - ${process.env.NEXT_PUBLIC_SITE_NAME}`,
-      images: [
-        `${protocol}://${host}/images/categories/${category.handle}.png` ||
-          `${protocol}://${host}/images/placeholder.svg`,
-      ],
+      images: [imageUrl],
     },
   }
 }

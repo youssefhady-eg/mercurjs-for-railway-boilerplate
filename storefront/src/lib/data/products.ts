@@ -4,7 +4,6 @@ import { sdk } from "../config"
 import { sortProducts } from "@/lib/helpers/sort-products"
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@/types/product"
-import { getAuthHeaders } from "./cookies"
 import { getRegion, retrieveRegion } from "./regions"
 import { SellerProps } from "@/types/seller"
 
@@ -58,12 +57,8 @@ export const listProducts = async ({
     }
   }
 
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
-
-  const useCached = forceCache || (limit <= 8 && !category_id && !collection_id)
-
+  // Public catalogue reads are shared across visitors: keep them out of
+  // per-request cookies so pages can be statically generated and revalidated.
   return sdk.client
     .fetch<{
       products: (HttpTypes.StoreProduct & { seller?: SellerProps })[]
@@ -83,9 +78,8 @@ export const listProducts = async ({
           "*seller.reviews,*seller.reviews.customer,*seller.reviews.seller,*seller.products.variants,*attribute_values,*attribute_values.attribute",
         ...queryParams,
       },
-      headers,
-      next: useCached ? { revalidate: 60 } : undefined,
-      cache: useCached ? "force-cache" : "no-cache",
+      next: { revalidate: 60 },
+      cache: "force-cache",
     })
     .then(({ products: productsRaw, count }) => {
       const products = productsRaw.filter(
@@ -96,7 +90,7 @@ export const listProducts = async ({
 
       const response = products.filter((prod) => {
         // @ts-ignore Property 'seller' exists but TypeScript doesn't recognize it
-        const reviews = prod.seller?.reviews.filter((item) => !!item) ?? []
+        const reviews = (prod.seller?.reviews ?? []).filter((item) => !!item)
         return (
           // @ts-ignore Property 'seller' exists but TypeScript doesn't recognize it
           prod?.seller && {

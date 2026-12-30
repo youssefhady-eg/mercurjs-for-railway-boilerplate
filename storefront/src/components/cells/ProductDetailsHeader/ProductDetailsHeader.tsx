@@ -1,16 +1,12 @@
-"use client"
+﻿"use client"
 
 import { Button } from "@/components/atoms"
 import { HttpTypes } from "@medusajs/types"
 import { ProductVariants } from "@/components/molecules"
-import useGetAllSearchParams from "@/hooks/useGetAllSearchParams"
 import { getProductPrice } from "@/lib/helpers/get-product-price"
-import { useState } from "react"
+import { ReactNode, useEffect, useState } from "react"
 import { addToCart } from "@/lib/data/cart"
-import { Chat } from "@/components/organisms/Chat/Chat"
 import { SellerProps } from "@/types/seller"
-import { WishlistButton } from "../WishlistButton/WishlistButton"
-import { Wishlist } from "@/types/wishlist"
 import { toast } from "@/lib/helpers/toast"
 import { useCartContext } from "@/components/providers"
 import { getStorefrontStrings } from "@/lib/storefront-i18n"
@@ -34,18 +30,29 @@ const optionsAsKeymap = (
 export const ProductDetailsHeader = ({
   product,
   locale,
-  user,
-  wishlist,
+  wishlistSlot,
+  chatSlot,
 }: {
   product: HttpTypes.StoreProduct & { seller?: SellerProps }
   locale: string
-  user: HttpTypes.StoreCustomer | null
-  wishlist?: Wishlist[]
+  wishlistSlot?: ReactNode
+  chatSlot?: ReactNode
 }) => {
   const { onAddToCart, cart } = useCartContext()
   const [isAdding, setIsAdding] = useState(false)
-  const { allSearchParams } = useGetAllSearchParams()
+  const [allSearchParams, setAllSearchParams] = useState<
+    Record<string, string>
+  >({})
   const strings = getStorefrontStrings(locale)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const query: Record<string, string> = {}
+    params.forEach((value, key) => {
+      if (key !== "sortBy" && key !== "page") query[key] = value
+    })
+    setAllSearchParams(query)
+  }, [])
 
   const { cheapestVariant, cheapestPrice } = getProductPrice({
     product,
@@ -164,14 +171,7 @@ export const ProductDetailsHeader = ({
             )}
           </div>
         </div>
-        <div>
-          {/* Add to Wishlist */}
-          <WishlistButton
-            productId={product.id}
-            wishlist={wishlist}
-            user={user}
-          />
-        </div>
+        <div>{wishlistSlot}</div>
       </div>
       {/* Product Variants */}
       {hasAnyPrice && (
@@ -192,15 +192,7 @@ export const ProductDetailsHeader = ({
           : strings.product.outOfStock}
       </Button>
       {/* Seller message */}
-
-      {user && product.seller && (
-        <Chat
-          user={user}
-          seller={product.seller}
-          buttonClassNames="w-full uppercase"
-          product={product}
-        />
-      )}
+      {chatSlot}
     </div>
   )
 }

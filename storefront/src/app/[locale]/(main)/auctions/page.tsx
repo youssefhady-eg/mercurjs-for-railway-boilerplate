@@ -5,6 +5,8 @@ import { listAuctionCards } from "@/lib/data/auctions"
 import { buildAlternates } from "@/lib/helpers/hreflang"
 import { AuctionsGrid } from "@/components/auctions/AuctionsGrid"
 
+export const dynamic = "force-dynamic"
+
 const getBaseUrl = async () => {
   const headersList = await headers()
   const host = headersList.get("host")

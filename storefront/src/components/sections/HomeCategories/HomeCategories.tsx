@@ -45,7 +45,8 @@ async function getHomeCategories(): Promise<CategoryTile[]> {
         fields: "id,handle,name,rank,parent_category_id,*category_children",
         limit: 50,
       },
-      cache: "no-cache",
+      cache: "force-cache",
+      next: { revalidate: 3600 },
     })
 
     const valid = (product_categories || []).filter(
