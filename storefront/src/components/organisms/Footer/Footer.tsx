@@ -111,6 +111,7 @@ export function Footer({ locale }: { locale?: string }) {
             alt={strings.footer.poweredBy}
             width={148}
             height={58}
+            sizes="148px"
             className="block dark:hidden w-[148px] h-auto"
           />
           <Image
@@ -118,6 +119,7 @@ export function Footer({ locale }: { locale?: string }) {
             alt={strings.footer.poweredBy}
             width={148}
             height={58}
+            sizes="148px"
             className="hidden dark:block w-[148px] h-auto"
           />
         </div>

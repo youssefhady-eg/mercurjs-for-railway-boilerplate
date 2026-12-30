@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import {
   ProductDetailsFooter,
   ProductDetailsHeader,
@@ -6,12 +7,12 @@ import {
   ProductPageDetails,
   ProductAdditionalAttributes,
 } from "@/components/cells"
-
-import { retrieveCustomer } from "@/lib/data/customer"
-import { getUserWishlists } from "@/lib/data/wishlist"
+import {
+  ProductChatAction,
+  ProductWishlistAction,
+} from "@/components/cells/ProductDetailsHeader/ProductUserActions"
 import { AdditionalAttributeProps } from "@/types/product"
 import { SellerProps } from "@/types/seller"
-import { Wishlist } from "@/types/wishlist"
 import { HttpTypes } from "@medusajs/types"
 
 export const ProductDetails = async ({
@@ -24,21 +25,23 @@ export const ProductDetails = async ({
   }
   locale: string
 }) => {
-  const user = await retrieveCustomer()
-
-  let wishlist: Wishlist[] = []
-  if (user) {
-    const response = await getUserWishlists()
-    wishlist = response.wishlists
-  }
-
   return (
     <div>
       <ProductDetailsHeader
         product={product}
         locale={locale}
-        user={user}
-        wishlist={wishlist}
+        wishlistSlot={
+          <Suspense fallback={null}>
+            <ProductWishlistAction productId={product.id} />
+          </Suspense>
+        }
+        chatSlot={
+          product.seller ? (
+            <Suspense fallback={null}>
+              <ProductChatAction product={product} seller={product.seller} />
+            </Suspense>
+          ) : null
+        }
       />
       <ProductPageDetails details={product?.description || ""} locale={locale} />
       <ProductAdditionalAttributes

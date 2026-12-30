@@ -8,7 +8,7 @@ export const SellNowButton = ({ locale }: { locale?: string }) => {
 
   return (
     <Link
-      href={process.env.NEXT_PUBLIC_VENDOR_URL || "https://vendor.mercurjs.com"}
+      href={process.env.NEXT_PUBLIC_VENDOR_URL || "https://vendor.bidroom-eg.com"}
     >
       <Button className="group uppercase !font-bold pl-12 rtl:pr-12 rtl:pl-4 gap-1 flex items-center">
         {strings.header.sellNow}

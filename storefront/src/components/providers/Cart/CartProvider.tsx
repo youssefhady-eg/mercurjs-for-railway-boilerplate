@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect, useState } from "react"
+import { PropsWithChildren, useState } from "react"
 
 import { CartContext } from "./context"
 import { Cart, StoreCartLineItemOptimisticUpdate } from "@/types/cart"
@@ -9,10 +9,6 @@ interface CartProviderProps extends PropsWithChildren {
 
 export function CartProvider({ cart, children }: CartProviderProps) {
   const [cartState, setCartState] = useState(cart)
-
-  useEffect(() => {
-    setCartState(cart)
-  }, [cart])
 
   function handleAddToCart(
     newItem: StoreCartLineItemOptimisticUpdate,
@@ -87,6 +83,7 @@ export function CartProvider({ cart, children }: CartProviderProps) {
     <CartContext.Provider
       value={{
         cart: cartState,
+        setCart: setCartState,
         onAddToCart: handleAddToCart,
       }}
     >

@@ -86,9 +86,22 @@ function requireCustomerOrSellerAuth(
   next()
 }
 
+function removePoweredBy(
+  _req: MedusaRequest,
+  res: MedusaResponse,
+  next: MedusaNextFunction
+) {
+  res.removeHeader("x-powered-by")
+  next()
+}
+
 export default defineMiddlewares({
   errorHandler: auctionErrorHandler,
   routes: [
+    {
+      matcher: "*",
+      middlewares: [removePoweredBy],
+    },
     // Store — customer-only actions
     {
       matcher: "/store/auctions/:id/entry-fee",

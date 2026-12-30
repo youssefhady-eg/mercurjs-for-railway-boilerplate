@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
+import { Suspense } from "react"
 import { CategoryNavbar, NavbarSearch } from "@/components/molecules"
 
 export const Navbar = ({
@@ -14,7 +15,9 @@ export const Navbar = ({
         <CategoryNavbar categories={categories} locale={locale} />
       </div>
 
-      <NavbarSearch locale={locale} />
+      <Suspense fallback={null}>
+        <NavbarSearch locale={locale} />
+      </Suspense>
     </div>
   )
 }

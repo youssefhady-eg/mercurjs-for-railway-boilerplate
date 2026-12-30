@@ -5,11 +5,12 @@ import {
 } from "@/components/sections"
 
 import type { Metadata } from "next"
-import { headers } from "next/headers"
 import Script from "next/script"
 import { buildAlternates, toHreflang } from "@/lib/helpers/hreflang"
 import { HomeLiveAuctions } from "@/components/auctions/HomeLiveAuctions"
 import { getStorefrontStrings } from "@/lib/storefront-i18n"
+
+export const revalidate = 60
 
 export async function generateMetadata({
   params,
@@ -18,10 +19,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
 
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+  ).replace(/\/$/, "")
 
   const strings = getStorefrontStrings(locale)
   const title = strings.meta.homeTitle
@@ -78,10 +78,9 @@ export default async function Home({
 }) {
   const { locale } = await params
 
-  const headersList = await headers()
-  const host = headersList.get("host")
-  const protocol = headersList.get("x-forwarded-proto") || "https"
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+  ).replace(/\/$/, "")
 
   const siteName =
     process.env.NEXT_PUBLIC_SITE_NAME ||
@@ -141,7 +140,7 @@ export default async function Home({
             label: isArabic ? "ابدأ البيع" : "Sell now",
             path:
               process.env.NEXT_PUBLIC_VENDOR_URL ||
-              "https://vendor.mercurjs.com",
+              "https://vendor.bidroom-eg.com",
           },
         ]}
       />

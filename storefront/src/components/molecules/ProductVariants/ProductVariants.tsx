@@ -3,7 +3,7 @@
 import { HttpTypes } from "@medusajs/types"
 
 import { Chip } from "@/components/atoms"
-import useUpdateSearchParams from "@/hooks/useUpdateSearchParams"
+import { usePathname, useRouter } from "next/navigation"
 import { Hit } from "instantsearch.js"
 
 const isDefaultOptionPlaceholder = (opt: HttpTypes.StoreProductOption) => {
@@ -27,7 +27,21 @@ export const ProductVariants = ({
   product: HttpTypes.StoreProduct
   selectedVariant: Record<string, string>
 }) => {
-  const updateSearchParams = useUpdateSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+
+  const updateSearchParams = (field: string, value: string | null) => {
+    const updatedSearchParams = new URLSearchParams(window.location.search)
+    if (!value) {
+      updatedSearchParams.delete(field)
+    } else {
+      updatedSearchParams.set(field, value)
+    }
+
+    router.push(`${pathname}?${updatedSearchParams}`, {
+      scroll: false,
+    })
+  }
 
   const setOptionValue = (optionId: string, value: string) => {
     if (value) updateSearchParams(optionId, value)
