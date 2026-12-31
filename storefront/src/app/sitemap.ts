@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { getPublishedPosts } from "@/lib/blog"
 import { INDEXABLE_CONTENT_PAGE_SLUGS } from "@/lib/content-pages"
 import { listCategories } from "@/lib/data/categories"
 import { listProducts } from "@/lib/data/products"
@@ -38,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...INDEXABLE_CONTENT_PAGE_SLUGS.flatMap((slug) =>
       forAllLocales(`/${slug}`, {
         lastModified: buildTime,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      })
+    ),
+    ...getPublishedPosts("en").flatMap((post) =>
+      forAllLocales(`/blog/${post.slug}`, {
+        lastModified: post.updatedAt || post.publishedAt,
         changeFrequency: "monthly",
         priority: 0.6,
       })

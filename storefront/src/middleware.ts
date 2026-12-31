@@ -109,6 +109,8 @@ const PUBLIC_CONTENT_PAGE_ROUTES = new Set([
   "privacy",
 ])
 
+const BLOG_POST_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
 // Public ISR routes are cached at the CDN edge; a Set-Cookie header on their
 // HTML forces Cloudflare to BYPASS the cache for every visitor.
 function isPublicIsrPath(pathname: string) {
@@ -118,6 +120,13 @@ function isPublicIsrPath(pathname: string) {
 
   const segments = pathname.split("/").filter(Boolean)
   const route = segments[1]
+
+  if (route === "blog") {
+    return (
+      segments.length === 2 ||
+      (segments.length === 3 && BLOG_POST_SLUG_PATTERN.test(segments[2]))
+    )
+  }
 
   return (
     !route ||
