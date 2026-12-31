@@ -1,34 +1,55 @@
 import Image from "next/image"
 
 import LocalizedClientLink from "@/components/molecules/LocalizedLink/LocalizedLink"
-import footerLinks from "@/data/footerLinks"
+import footerLinks, { type FooterLinkLabel } from "@/data/footerLinks"
 import {
-  formatStorefrontString,
   getStorefrontStrings,
+  type StorefrontStrings,
 } from "@/lib/storefront-i18n"
 
-const localizedLabels: Record<string, string> = {
+const latinLockup = "Powered by Griffin."
+
+function CopyrightText({
+  text,
+  isolateLockup,
+}: {
+  text: string
+  isolateLockup?: boolean
+}) {
+  const lockupIndex = isolateLockup ? text.indexOf(latinLockup) : -1
+  if (lockupIndex === -1) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, lockupIndex)}
+      <bdi className="inline-block whitespace-nowrap">
+        {text.slice(lockupIndex)}
+      </bdi>
+    </>
+  )
+}
+
+const localizedLabels: Record<FooterLinkLabel, keyof StorefrontStrings["footer"]> = {
+  "How It Works": "howItWorks",
+  Fees: "fees",
+  Payment: "payment",
+  Delivery: "delivery",
+  "Returns & Disputes": "returnsDisputes",
   FAQs: "faqs",
   "Track Order": "trackOrder",
-  Returns: "returns",
-  Delivery: "delivery",
-  Payment: "payment",
-  "About us": "aboutUs",
-  Blog: "blog",
-  "Privacy Policy": "privacyPolicy",
-  "Terms & Conditions": "terms",
+  "Sell on BidRoom": "sellOnBidRoom",
+  About: "about",
+  Contact: "contact",
+  Terms: "terms",
+  Privacy: "privacy",
 }
 
 export function Footer({ locale }: { locale?: string }) {
   const strings = getStorefrontStrings(locale)
-  const label = (value: string) => {
-    const key = localizedLabels[value] as keyof typeof strings.footer | undefined
-    return key ? (strings.footer[key] as string) : value
-  }
+  const label = (value: FooterLinkLabel) => strings.footer[localizedLabels[value]]
 
   return (
     <footer className="bg-primary container">
-      <div className="grid grid-cols-1 lg:grid-cols-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Customer Services Column */}
         <div className="p-6 border rounded-sm text-start">
           <h2 className="heading-sm text-primary mb-3 uppercase text-start">
@@ -70,40 +91,14 @@ export function Footer({ locale }: { locale?: string }) {
             ))}
           </nav>
         </div>
-
-        {/* Connect Column */}
-        <div className="p-6 border rounded-sm text-start">
-          <h2 className="heading-sm text-primary mb-3 uppercase text-start">
-            {strings.footer.connect}
-          </h2>
-          <nav
-            className="space-y-3 text-start"
-            aria-label={strings.footer.connectNav}
-          >
-            {footerLinks.connect.map(({ label: itemLabel, path }) => (
-              <a
-                aria-label={formatStorefrontString(strings.footer.goToPage, {
-                  label: itemLabel,
-                })}
-                title={formatStorefrontString(strings.footer.goToPage, {
-                  label: itemLabel,
-                })}
-                key={itemLabel}
-                href={path}
-                className="block label-md text-start"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {itemLabel}
-              </a>
-            ))}
-          </nav>
-        </div>
       </div>
 
-      <div className="py-6 border rounded-sm ">
-        <p className="text-md text-secondary text-center" dir="ltr">
-          {`© ${new Date().getFullYear()} BidRoom`}
+      <div className="py-6 border rounded-sm">
+        <p className="text-md text-secondary text-center">
+          <CopyrightText
+            text={strings.footer.copyright}
+            isolateLockup={locale === "ar"}
+          />
         </p>
         <div className="mt-3 flex justify-center">
           <Image
