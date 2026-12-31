@@ -1,4 +1,4 @@
-import NotFound from "@/app/not-found"
+import NotFound from "@/app/[locale]/not-found"
 import { Breadcrumbs } from "@/components/atoms"
 import { Suspense } from "react"
 import { AlgoliaProductsListing, ProductListing } from "@/components/sections"
