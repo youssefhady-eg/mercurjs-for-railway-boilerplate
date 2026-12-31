@@ -1,7 +1,7 @@
 import { ProductDetails, ProductGallery } from "@/components/organisms"
 import { listProducts } from "@/lib/data/products"
 import { HomeProductSection } from "../HomeProductSection/HomeProductSection"
-import NotFound from "@/app/not-found"
+import NotFound from "@/app/[locale]/not-found"
 import { getStorefrontStrings } from "@/lib/storefront-i18n"
 
 export const ProductDetailsPage = async ({
