@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { INDEXABLE_CONTENT_PAGE_SLUGS } from "@/lib/content-pages"
 import { listCategories } from "@/lib/data/categories"
 import { listProducts } from "@/lib/data/products"
 
@@ -34,6 +35,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     }),
+    ...INDEXABLE_CONTENT_PAGE_SLUGS.flatMap((slug) =>
+      forAllLocales(`/${slug}`, {
+        lastModified: buildTime,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      })
+    ),
   ]
 
   // A backend outage must not turn the sitemap into a 500. Categories and

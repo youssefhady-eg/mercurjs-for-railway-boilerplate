@@ -95,6 +95,20 @@ async function getCountryCode(
   }
 }
 
+const PUBLIC_CONTENT_PAGE_ROUTES = new Set([
+  "how-it-works",
+  "fees",
+  "payment",
+  "delivery",
+  "returns-disputes",
+  "faq",
+  "sell",
+  "about",
+  "contact",
+  "terms",
+  "privacy",
+])
+
 // Public ISR routes are cached at the CDN edge; a Set-Cookie header on their
 // HTML forces Cloudflare to BYPASS the cache for every visitor.
 function isPublicIsrPath(pathname: string) {
@@ -105,7 +119,12 @@ function isPublicIsrPath(pathname: string) {
   const segments = pathname.split("/").filter(Boolean)
   const route = segments[1]
 
-  return !route || route === "categories" || route === "products"
+  return (
+    !route ||
+    route === "categories" ||
+    route === "products" ||
+    PUBLIC_CONTENT_PAGE_ROUTES.has(route)
+  )
 }
 
 export async function middleware(request: NextRequest) {

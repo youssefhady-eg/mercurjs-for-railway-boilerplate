@@ -1,22 +1,24 @@
 const links = {
   customerServices: [
-    { label: 'FAQs', path: '#' },
-    { label: 'Track Order', path: '#' },
-    { label: 'Returns', path: '#' },
-    { label: 'Delivery', path: '#' },
-    { label: 'Payment', path: '#' },
+    { label: "How It Works", path: "/how-it-works" },
+    { label: "Fees", path: "/fees" },
+    { label: "Payment", path: "/payment" },
+    { label: "Delivery", path: "/delivery" },
+    { label: "Returns & Disputes", path: "/returns-disputes" },
+    { label: "FAQs", path: "/faq" },
+    { label: "Track Order", path: "/user/orders" },
   ],
   about: [
-    { label: 'About us', path: '#' },
-    { label: 'Blog', path: '#' },
-    { label: 'Privacy Policy', path: '#' },
-    { label: 'Terms & Conditions', path: '#' },
+    { label: "Sell on BidRoom", path: "/sell" },
+    { label: "About", path: "/about" },
+    { label: "Contact", path: "/contact" },
+    { label: "Terms", path: "/terms" },
+    { label: "Privacy", path: "/privacy" },
   ],
-  connect: [
-    { label: 'Facebook', path: 'https://facebook.com' },
-    { label: 'Instagram', path: 'https://instagram.com' },
-    { label: 'LinkedIn', path: 'https://linkedin.com' },
-  ],
-};
+} as const
 
-export default links;
+export type FooterLinkLabel =
+  | (typeof links.customerServices)[number]["label"]
+  | (typeof links.about)[number]["label"]
+
+export default links
