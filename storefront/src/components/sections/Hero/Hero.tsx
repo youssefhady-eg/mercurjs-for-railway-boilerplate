@@ -58,11 +58,11 @@ export const Hero = ({ image, heading, paragraph, buttons, locale }: HeroProps) 
               <Link
                 key={path}
                 href={path}
-                className="group flex border rounded-sm h-full w-1/2 bg-content hover:bg-action hover:text-tertiary transition-all duration-300 p-6 justify-between items-end"
+                className="group flex border rounded-sm h-full w-1/2 bg-content hover:bg-action hover:text-tertiary transition-all duration-300 p-2.5 sm:p-6 gap-1 justify-between items-end text-[clamp(0.625rem,3vw,1rem)]"
                 aria-label={label}
                 title={label}
               >
-                <span>
+                <span className="whitespace-nowrap">
                   <span className="group-hover:inline-flex hidden">#</span>
                   {label}
                 </span>
