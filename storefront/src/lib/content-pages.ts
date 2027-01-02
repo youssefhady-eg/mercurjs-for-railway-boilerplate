@@ -1,4 +1,5 @@
 import { formatEgp } from "@/lib/auction-format"
+import { COOKIE_NAMES } from "./cookie-names"
 
 export type ContentLanguage = "en" | "ar"
 
@@ -620,9 +621,9 @@ const createPages = (
           {
             heading: "ملفات تعريف الارتباط التي نستخدمها",
             bullets: [
-              "_medusa_jwt: ملف تعريف ارتباط للمصادقة يبقيك مسجلًا للدخول. وهو خاص بخادم الموقع (HttpOnly)، وبنية SameSite=Lax، ومدته 7 أيام ما لم تسجل الخروج.",
-              "_medusa_cart_id: معرّف السلة الذي يربط سلتك بجلستك. وهو خاص بخادم الموقع (HttpOnly)، وبنية SameSite=Strict، ومدته 7 أيام.",
-              "_medusa_cache_id: معرّف سياق التخزين المؤقت يستخدمه المتجر لفصل بيانات الكتالوج والمنطقة المخزنة مؤقتًا. يُضبط في المسارات الديناميكية ولا يُضبط في صفحات المحتوى العامة.",
+              `${COOKIE_NAMES.auth}: ملف تعريف ارتباط للمصادقة يبقيك مسجلًا للدخول. وهو خاص بخادم الموقع (HttpOnly)، وبنية SameSite=Lax، ومدته 7 أيام ما لم تسجل الخروج.`,
+              `${COOKIE_NAMES.cart}: معرّف السلة الذي يربط سلتك بجلستك. وهو خاص بخادم الموقع (HttpOnly)، وبنية SameSite=Strict، ومدته 7 أيام.`,
+              `${COOKIE_NAMES.cache}: معرّف سياق التخزين المؤقت يستخدمه المتجر لفصل بيانات الكتالوج والمنطقة المخزنة مؤقتًا. يُضبط في المسارات الديناميكية ولا يُضبط في صفحات المحتوى العامة.`,
             ],
           },
           {
@@ -1055,9 +1056,9 @@ const createPages = (
         {
           heading: "Cookies we use",
           bullets: [
-            "_medusa_jwt: authentication cookie that keeps you signed in. It is HTTP-only, has SameSite=Lax, and lasts 7 days unless you sign out.",
-            "_medusa_cart_id: cart identifier that keeps your cart linked to your session. It is HTTP-only, has SameSite=Strict, and lasts 7 days.",
-            "_medusa_cache_id: cache-context identifier used by the storefront to separate cached catalogue and region data. It is set on dynamic routes and is not set on public content pages.",
+            `${COOKIE_NAMES.auth}: authentication cookie that keeps you signed in. It is HTTP-only, has SameSite=Lax, and lasts 7 days unless you sign out.`,
+            `${COOKIE_NAMES.cart}: cart identifier that keeps your cart linked to your session. It is HTTP-only, has SameSite=Strict, and lasts 7 days.`,
+            `${COOKIE_NAMES.cache}: cache-context identifier used by the storefront to separate cached catalogue and region data. It is set on dynamic routes and is not set on public content pages.`,
           ],
         },
         {

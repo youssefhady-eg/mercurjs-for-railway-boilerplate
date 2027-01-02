@@ -1,5 +1,12 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
+import {
+  COOKIE_MAX_AGE,
+  COOKIE_NAMES,
+  LEGACY_COOKIE_NAMES,
+  isValidCookieValue,
+  type CookieKind,
+} from "./lib/cookie-names"
 
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
@@ -10,12 +17,124 @@ const regionMapCache = {
   regionMapUpdated: Date.now(),
 }
 
+type CookiePlan = {
+  value?: string
+  writeNew: boolean
+  deleteLegacy: boolean
+}
+
+type CookiePlans = Record<CookieKind, CookiePlan>
+
+const COOKIE_KINDS: CookieKind[] = ["auth", "cart", "cache"]
+
+function cookieWriteOptions(kind: CookieKind) {
+  if (kind === "auth") {
+    return {
+      maxAge: COOKIE_MAX_AGE.auth,
+      httpOnly: true,
+      sameSite: "lax" as const,
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+    }
+  }
+
+  if (kind === "cart") {
+    return {
+      maxAge: COOKIE_MAX_AGE.cart,
+      httpOnly: true,
+      sameSite: "strict" as const,
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+    }
+  }
+
+  return {
+    maxAge: COOKIE_MAX_AGE.cache,
+    path: "/",
+  }
+}
+
+function cookieDeleteOptions(kind: CookieKind) {
+  return {
+    ...cookieWriteOptions(kind),
+    maxAge: -1,
+  }
+}
+
+function planCookieMigrations(request: NextRequest): CookiePlans {
+  const plans = {} as CookiePlans
+
+  for (const kind of COOKIE_KINDS) {
+    const currentValue = request.cookies.get(COOKIE_NAMES[kind])?.value
+    const legacyValue = request.cookies.get(LEGACY_COOKIE_NAMES[kind])?.value
+    const hasCurrent = isValidCookieValue(kind, currentValue)
+    const hasLegacy = isValidCookieValue(kind, legacyValue)
+
+    plans[kind] = {
+      value: hasCurrent
+        ? currentValue
+        : hasLegacy
+          ? legacyValue
+          : undefined,
+      writeNew: !hasCurrent && hasLegacy,
+      deleteLegacy: request.cookies.has(LEGACY_COOKIE_NAMES[kind]),
+    }
+  }
+
+  return plans
+}
+
+function withDynamicCacheId(
+  plans: CookiePlans,
+  shouldSetCacheId: boolean
+): CookiePlans {
+  if (!shouldSetCacheId || plans.cache.value) {
+    return plans
+  }
+
+  return {
+    ...plans,
+    cache: {
+      ...plans.cache,
+      value: crypto.randomUUID(),
+      writeNew: true,
+    },
+  }
+}
+
+function applyCookiePlans(
+  response: NextResponse,
+  plans: CookiePlans
+): NextResponse {
+  for (const kind of COOKIE_KINDS) {
+    const plan = plans[kind]
+
+    if (plan.deleteLegacy) {
+      response.cookies.set(
+        LEGACY_COOKIE_NAMES[kind],
+        "",
+        cookieDeleteOptions(kind)
+      )
+    }
+
+    if (plan.writeNew && plan.value) {
+      response.cookies.set(
+        COOKIE_NAMES[kind],
+        plan.value,
+        cookieWriteOptions(kind)
+      )
+    }
+  }
+
+  return response
+}
+
 async function getRegionMap(cacheId: string) {
   const { regionMap, regionMapUpdated } = regionMapCache
 
   if (!BACKEND_URL) {
     throw new Error(
-      "Middleware.ts: Error fetching regions. Did you set up regions in your Medusa Admin and define a MEDUSA_BACKEND_URL environment variable? Note that the variable is no longer named NEXT_PUBLIC_MEDUSA_BACKEND_URL."
+      "Middleware.ts: Error fetching regions. Did you set up regions in the BidRoom admin and define the backend URL environment variable?"
     )
   }
 
@@ -23,7 +142,8 @@ async function getRegionMap(cacheId: string) {
     !regionMap.keys().next().value ||
     regionMapUpdated < Date.now() - 3600 * 1000
   ) {
-    // Fetch regions from Medusa. We can't use the JS client here because middleware is running on Edge and the client needs a Node environment.
+    // Fetch regions from the backend. The JS client needs a Node environment
+    // and cannot run in Edge middleware.
     const { regions } = await fetch(`${BACKEND_URL}/store/regions`, {
       headers: {
         "x-publishable-api-key": PUBLISHABLE_API_KEY!,
@@ -45,7 +165,7 @@ async function getRegionMap(cacheId: string) {
 
     if (!regions?.length) {
       throw new Error(
-        "No regions found. Please set up regions in your Medusa Admin."
+        "No regions found. Please set up regions in the BidRoom admin."
       )
     }
 
@@ -89,7 +209,7 @@ async function getCountryCode(
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error(
-        "Middleware.ts: Error getting the country code. Did you set up regions in your Medusa Admin and define a MEDUSA_BACKEND_URL environment variable? Note that the variable is no longer named NEXT_PUBLIC_MEDUSA_BACKEND_URL."
+        "Middleware.ts: Error getting the country code. Did you set up regions in the BidRoom admin and define the backend URL environment variable?"
       )
     }
   }
@@ -137,54 +257,54 @@ function isPublicIsrPath(pathname: string) {
 }
 
 export async function middleware(request: NextRequest) {
-  // Short-circuit static assets
-  if (request.nextUrl.pathname.includes(".")) {
-    return NextResponse.next()
+  const pathname = request.nextUrl.pathname
+  const basePlans = planCookieMigrations(request)
+
+  // Short-circuit static assets while still migrating legacy cookies.
+  if (pathname.includes(".")) {
+    return applyCookiePlans(NextResponse.next(), basePlans)
   }
 
   const requestHeaders = new Headers(request.headers)
-  requestHeaders.set("x-pathname", request.nextUrl.pathname)
+  requestHeaders.set("x-pathname", pathname)
 
-  const cacheIdCookie = request.cookies.get("_medusa_cache_id")
-  const urlSegment = request.nextUrl.pathname.split("/")[1]
+  // Only persist the cache id on dynamic routes. Public ISR responses must stay
+  // set-cookie free so the CDN can cache them.
+  const shouldSetCacheId = !isPublicIsrPath(pathname)
+  const plans = withDynamicCacheId(basePlans, shouldSetCacheId)
+  const cacheId = plans.cache.value || "public"
+
+  const urlSegment = pathname.split("/")[1]
   const looksLikeLocale = /^[a-z]{2}$/i.test(urlSegment || "")
 
   // Arabic locale mirrors the Egyptian region and must not be rewritten.
   if (urlSegment?.toLowerCase() === "ar") {
-    return NextResponse.next({ request: { headers: requestHeaders } })
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
+    return applyCookiePlans(response, plans)
   }
 
-  // Fast path: URL already has a locale segment and cache cookie exists
-  if (looksLikeLocale && cacheIdCookie) {
-    return NextResponse.next({ request: { headers: requestHeaders } })
+  // Fast path: URL already has a locale segment and cache cookie exists.
+  if (looksLikeLocale && plans.cache.value) {
+    const response = NextResponse.next({ request: { headers: requestHeaders } })
+    return applyCookiePlans(response, plans)
   }
 
-  let response = NextResponse.next({ request: { headers: requestHeaders } })
-
-  // Only persist the cache id on dynamic routes. Public ISR responses must stay
-  // set-cookie free so the CDN can cache them.
-  const shouldSetCacheId = !isPublicIsrPath(request.nextUrl.pathname)
-  const cacheId =
-    cacheIdCookie?.value || (shouldSetCacheId ? crypto.randomUUID() : "public")
-  if (!cacheIdCookie && shouldSetCacheId) {
-    response.cookies.set("_medusa_cache_id", cacheId, {
-      maxAge: 60 * 60 * 24,
-    })
-  }
+  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  applyCookiePlans(response, plans)
 
   const regionMap = await getRegionMap(cacheId)
   const countryCode = regionMap && (await getCountryCode(request, regionMap))
 
   const urlHasCountryCode =
-    countryCode && request.nextUrl.pathname.split("/")[1].includes(countryCode)
+    countryCode && pathname.split("/")[1].includes(countryCode)
 
-  // If no country code in URL but we can resolve one, redirect to locale-prefixed path
+  // If no country code in URL but we can resolve one, redirect to locale-prefixed path.
   if (!urlHasCountryCode && countryCode) {
-    const redirectPath =
-      request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname
+    const redirectPath = pathname === "/" ? "" : pathname
     const queryString = request.nextUrl.search ? request.nextUrl.search : ""
     const redirectUrl = `${request.nextUrl.origin}/${countryCode}${redirectPath}${queryString}`
-    return NextResponse.redirect(redirectUrl, 307)
+    const redirectResponse = NextResponse.redirect(redirectUrl, 307)
+    return applyCookiePlans(redirectResponse, plans)
   }
 
   return response
