@@ -2,8 +2,8 @@
 
 Date: 2027-01-02
 Branch: `fingerprint-medusa`
-Base: current `master` at `5ce1115f35ddff9625e347486ec75104c3f0cb3f` (`5ce1115`, merge of content-pages PR #18)
-Commits on branch: fingerprint implementation + this report; Hero CTA mobile wrap fix is a separate commit on the same branch (see "Hero CTA wrap fix").
+Base: current `origin/master` at `f160e7f8112c1ad889f4df8bf20c0f00714ef2cd` (`f160e7f`, merge of blog-skeleton PR #19)
+Commits on branch: rebased fingerprint implementation + report, plus separate Hero CTA mobile wrap commit (see "Hero CTA wrap fix"). Rebased onto `f160e7f` and all verification below re-run on the rebased tree.
 
 No new dependencies. `node_modules` was not modified. No backend source or schema changes.
 
@@ -22,6 +22,7 @@ No new dependencies. `node_modules` was not modified. No backend source or schem
   - `removeAuthToken` / `removeCartId` delete both new and legacy names with the same path/scope attributes.
   - Attribute parity preserved: auth `Path=/; Max-Age=604800; Secure; HttpOnly; SameSite=lax`; cart `Path=/; Max-Age=604800; Secure; HttpOnly; SameSite=strict`; cache `Path=/; Max-Age=86400`; deletions use the same attributes with `Max-Age=-1`.
 - `storefront/src/middleware.ts` (single write point for legacy migration):
+  - Rebase preserved the base blog public-ISR allowlist (`BLOG_POST_SLUG_PATTERN`, `route === "blog"`) alongside the cookie migration planner/applier (`planCookieMigrations`, `applyCookiePlans`) and `withDynamicCacheId`.
   - Plans auth/cart/cache migration before route handling and applies it to static short-circuit, Arabic early return, locale fast path, normal responses, and redirects.
   - New wins when both old and new exist; only the legacy cookie is deleted (new is not overwritten).
   - Legacy on any route writes the new cookie with the same value and deletes the legacy cookie (one response bypasses CDN; accepted per brief).
@@ -78,9 +79,8 @@ Separate Hero commit:
 
 TypeScript (`cd storefront && node node_modules/typescript/bin/tsc --noEmit`):
 
-- Baseline at `5ce1115` and current tree both exit `2` with `193` output lines (`191` source error lines plus 2 trailing lines); `Compare-Object` difference is `0` lines.
-- No errors are reported in `cookie-names.ts`, `cookies.ts`, `middleware.ts`, `content-pages.ts`, or `Hero.tsx`.
-- Pre-existing causes remain: incomplete installed `@medusajs/types` and existing implicit-any/type errors. `next build` is configured to ignore TypeScript/ESLint build errors.
+- Post-rebase tree exits `2` with `193` output lines; all are pre-existing errors (including middleware's existing `@medusajs/types` and region-loop implicit-any errors). No errors are reported in the changed cookie code, `content-pages.ts`, or `Hero.tsx`.
+- All three production builds above were re-run after the rebase and exit `0`.
 
 Backend tests: skipped intentionally. `git diff -- backend` is empty (`backend/static/` is pre-existing untracked output, not part of this work). The brief requires backend tests only when the backend diff is non-empty. Backend probes were run instead (see below).
 
@@ -104,12 +104,12 @@ Production storefront served with `next start` on `http://localhost:3000` agains
 | `/ar/auctions` (dynamic) | 200 | `_bidroom_cache_id` only | n/a |
 | `/eg/does-not-exist-404` | 404 | `_bidroom_cache_id` only | 0 |
 | `/ar/does-not-exist-404` | 404 | `_bidroom_cache_id` only | 0 |
-| `/eg/blog` | 404 | `_bidroom_cache_id` only | 0 |
-| `/ar/blog` | 404 | `_bidroom_cache_id` only | 0 |
-| `/eg/blog/rss.xml` | 404 | none | 0 |
-| `/ar/blog/rss.xml` | 404 | none | 0 |
+| `/eg/blog` | 200 | none | 0 |
+| `/ar/blog` | 200 | none | 0 |
+| `/eg/blog/rss.xml` | 200 | none | 0 |
+| `/ar/blog/rss.xml` | 200 | none | 0 |
 
-Deviation: `/blog` and `/blog/rss.xml` are absent on this base because `blog-skeleton` is unmerged. They return the storefront 404 page; the 404 HTML itself has zero banned hits. Home, FAQ, privacy, product, and 404 matrices are covered for EN and AR.
+Blog routes come from base `f160e7f`; both HTML pages and both RSS feeds return 200 with zero Set-Cookie and zero banned hits. Titles render as `Blog | BidRoom` and `المدونة | BidRoom`; RSS content-type is `application/rss+xml; charset=utf-8`. Home, FAQ, privacy, product, blog, and 404 matrices are covered for EN and AR.
 
 Privacy rendered checks (headless Chromium against production build; full-page screenshots at 1440x900 desktop and 390x844 mobile):
 
@@ -189,7 +189,7 @@ Storefront `.next/static` (production client bundles):
 
 | Asset | Hits | Context | Classification / disposition |
 |---|---:|---|---|
-| `chunks/3642-1c7166ace869f367.js` | 2 | SDK internal `DEFAULT_JWT_STORAGE_KEY="medusa_auth_token"`; SDK debug string `Initiating Medusa client with default headers:` | Browser-delivered bytes from frozen `@medusajs/js-sdk` package, not rendered UI; package is read-only/frozen, reported for acceptance |
+| `chunks/7557-c1cf2e9aab8edff0.js` | 2 | SDK internal `DEFAULT_JWT_STORAGE_KEY="medusa_auth_token"`; SDK debug string `Initiating Medusa client with default headers:` | Browser-delivered bytes from frozen `@medusajs/js-sdk` package, not rendered UI; package is read-only/frozen, reported for acceptance |
 | `chunks/5030-3b6d831430311f05.js` | 1 | `env.MEDUSA_BACKEND_URL` fallback | Frozen env token; report-only |
 
 No `_medusa_*` cookie names, privacy strings, titles, metadata, or other UI branding appear in storefront client assets.
@@ -207,15 +207,15 @@ Vendor panel `dist` (full build):
 
 | Asset | Hits | Context | Classification / disposition |
 |---|---:|---|---|
-| `assets/index-BAFprH_F.js` | 5 | `medusa_auth_token` SDK/localStorage key (multiple reads), SDK debug `Initiating Medusa client with default headers:`, `medusa_admin_theme` | Internal client storage keys / frozen SDK debug string; not rendered UI; package read-only |
-| `assets/index-DXX3BttQ.js` | 19 | Semicolon-delimited CSV import-template sample rows: `Medusa Coffee Mug`, `Medusa Sweatpants`, `https://medusa-public-images.s3.eu-west-1.amazonaws.com/...` | Import template; residual inventory report-only per brief (not rendered login/UI text) |
+| `assets/index-ERyVItBo.js` | 5 | `medusa_auth_token` SDK/localStorage key (multiple reads), SDK debug `Initiating Medusa client with default headers:`, `medusa_admin_theme` | Internal client storage keys / frozen SDK debug string; not rendered UI; package read-only |
+| `assets/index-B5atUID2.js` | 19 | Semicolon-delimited CSV import-template sample rows: `Medusa Coffee Mug`, `Medusa Sweatpants`, `https://medusa-public-images.s3.eu-west-1.amazonaws.com/...` | Import template; residual inventory report-only per brief (not rendered login/UI text) |
 
 Panel login screens (production preview builds: admin `http://localhost:4174/login`, vendor `http://localhost:4175/login?reason=Unauthorized`):
 
 | Screen | Title | Rendered banned hits | Served assets | Served assets with hits |
 |---|---|---:|---:|---|
 | Admin login | `Griffin Admin` | 0 | 12 | 1 (`assets/index-lNQySsDp.js`, 3 hits) |
-| Vendor login | `BidRoom Seller Panel` | 0 | 12 | 1 (`assets/index-BAFprH_F.js`, 5 hits) |
+| Vendor login | `BidRoom Seller Panel` | 0 | 12 | 1 (`assets/index-ERyVItBo.js`, 5 hits) |
 
 Rendered admin login body starts `Welcome to Griffin`; rendered vendor login body uses `BidRoom` and `BidRoom Seller Panel`; both have zero overflow and zero banned text/DOM hits. Screenshots: `admin-login-desktop.png`, `vendor-login-desktop.png`.
 
@@ -267,12 +267,11 @@ Production storefront, headless Chromium, `isMobile` contexts at widths `360`, `
 ## Deviations
 
 1. `pnpm` unusable in this environment (`untrusted mount point`); equivalent installed binaries used for `next build`, `vite build`, and `tsc`. No dependency changes.
-2. `/blog` and RSS routes are absent on base (`blog-skeleton` unmerged); verified as 404 with zero banned hits. Full blog HTML matrix cannot be exercised until that branch lands.
-3. Backend tests skipped because backend diff is empty per brief; backend probes were run instead.
-4. Admin/vendor compiled bundles retain the residual SDK storage/debug strings, plugin key, and CSV import-template sample rows listed above; rendered login screens are clean. `node_modules` was left read-only; import-template samples are report-only residual per brief.
-5. The commented-out admin usage-insights link (`medusa-resources...`) remains in source only, not shipped/rendered.
-6. Dev-mode backend malformed-query 500 exposes a stock `@medusajs` framework stack path; no backend source change made (report-only).
-7. Hero CTA fix intentionally shipped as its own commit, not inside the fingerprint commit.
+2. Backend tests skipped because backend diff is empty per brief; backend probes were run instead.
+3. Admin/vendor compiled bundles retain the residual SDK storage/debug strings, plugin key, and CSV import-template sample rows listed above; rendered login screens are clean. `node_modules` was left read-only; import-template samples are report-only residual per brief.
+4. The commented-out admin usage-insights link (`medusa-resources...`) remains in source only, not shipped/rendered.
+5. Dev-mode backend malformed-query 500 exposes a stock `@medusajs` framework stack path; no backend source change made (report-only).
+6. Hero CTA fix intentionally shipped as its own commit, not inside the fingerprint commit.
 
 ## Rollback
 
